@@ -16,12 +16,12 @@ const mix = (from: string, to: string, amount: number) => {
 /**
  * Exploded cutaway of a sandwich-glued tread.
  *
- * A 2-1/2 in tread. Faces are a thin cap with a 1/4 in nose in the wear
- * face; the core is a shallow band of strips stood on edge, not a thick beam.
+ * A 2-1/2 in tread. Each face is 1/8 in, drawn thick enough to read as solid
+ * wood, with a 1/8 in round nose cut only in the wear face.
  */
 export const SandwichTread = ({ species }: { species: Species }) => {
-  const facePx = 9
-  const corePx = 42
+  const facePx = 18
+  const corePx = 46
   const gap = 16
   const depthW = 248
   const run = 132
@@ -81,8 +81,8 @@ export const SandwichTread = ({ species }: { species: Species }) => {
     <svg viewBox={`0 0 ${width} ${height}`} role="img" className="h-auto w-full" aria-labelledby={`${prefix}-title ${prefix}-desc`}>
       <title id={`${prefix}-title`}>Sandwich-glued {species.name} tread, pulled apart</title>
       <desc id={`${prefix}-desc`}>
-        A 2-1/2 in {species.name} tread pulled apart: a 1/4 in wear face with a 1/4 in round nose, a 2 in core of{" "}
-        {STRIPS} strips stood on edge, and a matching 1/4 in balance face.
+        A 2-1/2 in {species.name} tread pulled apart: a 1/8 in wear face with a 1/8 in round nose, a core of{" "}
+        {STRIPS} strips stood on edge, and a matching 1/8 in balance face.
       </desc>
       <defs>
         <pattern id={grainId} patternUnits="userSpaceOnUse" width="128" height="84" patternTransform="rotate(-21)">
@@ -174,7 +174,7 @@ export const SandwichTread = ({ species }: { species: Species }) => {
       <polygon points={frontQuad(coreBottom, coreTop)} fill="none" stroke={edge} strokeWidth="0.8" />
       <polygon points={line([cut(0, coreTop), cut(1, coreTop), cut(1, coreBottom), cut(0, coreBottom)])} fill="none" stroke={edge} strokeWidth="1" />
 
-      {/* Wear face — 1/4 in solid cap. The nose is a 1/4 in round cut in this layer. */}
+      {/* Wear face — 1/8 in solid cap. The nose is a 1/8 in round cut in this layer. */}
       <polygon points={topQuad(0, 1 - nose / depthW, wearTop)} fill={`url(#${grainId})`} />
       {Array.from({ length: 8 }, (_, step) => {
         const pointAt = (index: number): Pt => {
