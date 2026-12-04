@@ -3,7 +3,7 @@ import { useRegionOptional } from "./region"
 
 export const SITE_URL = "https://www.stairs4u.ca"
 export const SITE_NAME = "Stairs4U"
-export const DEFAULT_OG_IMAGE = "/gallery/st-1.jpg"
+export const DEFAULT_OG_IMAGE = "/gallery/st-12a.jpg"
 
 export type SeoInput = {
   /** <title> — keep under ~60 characters where possible */

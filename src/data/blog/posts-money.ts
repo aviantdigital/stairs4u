@@ -11,8 +11,8 @@ export const moneyPosts: BlogPost[] = [
     published: "2026-10-28",
     readMinutes: 9,
     hero: {
-      src: "/photos/stringers/new-york.webp",
-      alt: "Mono stringer stair with a central steel spine and floating wood treads",
+      src: "/gallery/st-12a.jpg",
+      alt: "Timber treads on a slim black mono stringer with a glass rail",
     },
     intro:
       "A mono stringer stair is five budgets stapled together: steel, treads, railing, finish and installation. Most quotes blur them, which is why two numbers for the 'same' stair can differ by $12 000 and both be legitimate. Here is our own breakdown, and what each piece costs in Ontario in 2026.",
@@ -158,8 +158,8 @@ export const moneyPosts: BlogPost[] = [
     published: "2026-09-09",
     readMinutes: 8,
     hero: {
-      src: "/gallery/st-3.jpg",
-      alt: "Renovated wood staircase with new treads and a modern railing",
+      src: "/gallery/st-4.jpg",
+      alt: "Oak open treads on a center stringer with a glass rail beside a dining room",
     },
     intro:
       "Every week someone sends us a photo of a 1950s oak stair and asks whether it can be saved. Often it can — sanded, re-nosed and re-oiled, it will outlast the kitchen. Sometimes it cannot, and the reason is almost never cosmetic. Here is the test we run before we quote anything.",

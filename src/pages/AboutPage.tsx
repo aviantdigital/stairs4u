@@ -71,8 +71,8 @@ export function AboutPage() {
       <PageHero
         compact
         plain
-        photo="/gallery/st-1.jpg"
-        alt="Oak treads on a steel spine, photographed after fitting in a Burlington home"
+        photo="/gallery/st-8a.jpg"
+        alt="Glass rail and oak treads on a central steel mono stringer"
         eyebrow="About"
         title="We build the whole stair"
         lead="Stairs4U designs, fabricates and installs custom stairs, railings and hardwood flooring out of Burlington, Ontario, with a second studio in Miami. The same crew draws it, welds it and fits the last tread."

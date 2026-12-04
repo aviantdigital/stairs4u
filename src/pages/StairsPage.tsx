@@ -16,7 +16,7 @@ export const StairsPage = () => {
         plain
         priority
         photo="/st-8a.webp"
-        alt="A Stairs4U stair with open hardwood treads carried on a steel stringer"
+        alt="Glass rail and open oak treads on a central steel mono stringer"
         eyebrow="Stairs"
         title="Steel stringer designs"
         lead="Nine named profiles, each welded to your rise and run. Pick one and the quote covers the spine, the treads and the railing."
@@ -57,8 +57,8 @@ export const StairsPage = () => {
         <Container>
           <figure className="mx-auto max-w-[19rem] overflow-hidden rounded-[var(--radius-card)] border border-line bg-elev shadow-[var(--shadow-card)] sm:max-w-[29rem]">
             <img
-              src="/st-1.webp"
-              alt="A finished Stairs4U stair with solid hardwood treads carried on a steel stringer"
+              src="/st-12a.webp"
+              alt="Timber treads on a slim black mono stringer with a glass rail"
               width={2000}
               height={1500}
               loading="lazy"

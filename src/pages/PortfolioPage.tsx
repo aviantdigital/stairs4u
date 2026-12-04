@@ -40,81 +40,58 @@ type Shot = {
 }
 
 /**
- * Finished stairs, not the profile diagrams. The spans pack the same way as
- * the powder-coat masonry: one tall tile, a stack beside it, then a full row.
+ * Glass-rail mono-beam stairs only. Spans pack on a 6-column phone grid and
+ * a 12-column desktop grid: a tall tile, two beside it, a row of three, then
+ * two wide tiles.
  */
 const shots: Shot[] = [
   {
-    src: "/gallery/st-9a.jpg",
-    alt: "Open hardwood stair with a glass rail in a double-height room",
-    caption: "Open treads",
+    src: "/gallery/st-7a.jpg",
+    alt: "Floating oak treads on a dark mono stringer with a glass rail in a double-height room",
+    caption: "Double height",
     span: "col-span-6 row-span-2 lg:col-span-7",
   },
   {
-    src: "/photos/stringers/new-york/install-1.webp",
-    alt: "New York central steel stringer carrying floating timber treads with a glass railing",
-    caption: "New York",
-    span: "col-span-6 lg:col-span-5",
-  },
-  {
-    src: "/gallery/st-1.jpg",
-    alt: "Custom wood staircase with steel stringers built by Stairs4U",
-    caption: "Custom stair",
-    span: "col-span-6 lg:col-span-5",
-  },
-  {
     src: "/gallery/st-11a.jpg",
-    alt: "Plate stringer stair with oak treads",
+    alt: "Oak treads on a steel mono stringer with a glass rail beside a piano",
     caption: "Oak treads",
-    span: "col-span-3 lg:col-span-4",
+    span: "col-span-3 lg:col-span-5",
   },
   {
     src: "/gallery/st-8a.jpg",
-    alt: "Offset spine stair with a clear tread edge",
-    caption: "Offset spine",
-    span: "col-span-3 lg:col-span-4",
-  },
-  {
-    src: "/gallery/st-12a.jpg",
-    alt: "Timber treads on a slim steel spine",
-    caption: "Slim spine",
-    span: "col-span-6 lg:col-span-4",
-  },
-  {
-    src: "/photos/stringers/new-york/install-2.webp",
-    alt: "Floating stair on a New York recessed-tread central stringer",
-    caption: "Recessed tread",
-    span: "col-span-6 row-span-2 lg:col-span-5",
-  },
-  {
-    src: "/gallery/st-2.jpg",
-    alt: "Modern stair railing installed by Stairs4U",
-    caption: "Railing",
-    span: "col-span-6 lg:col-span-7",
-  },
-  {
-    src: "/gallery/st-3.jpg",
-    alt: "Mono-stringer staircase with wood treads",
-    caption: "Mono beam",
-    span: "col-span-3 lg:col-span-4",
-  },
-  {
-    src: "/gallery/st-10a.jpg",
-    alt: "Finished stair landing with wood treads",
-    caption: "Landing",
-    span: "col-span-3 lg:col-span-3",
-  },
-  {
-    src: "/photos/stringers/chicago/install-1.webp",
-    alt: "Chicago concealed steel stringer carrying wide floating hardwood treads",
-    caption: "Chicago",
-    span: "col-span-6 lg:col-span-5",
+    alt: "Open oak treads on a central steel mono stringer with a glass rail",
+    caption: "Center spine",
+    span: "col-span-3 lg:col-span-5",
   },
   {
     src: "/gallery/st-6.jpg",
-    alt: "Hardwood stair and landing built by Stairs4U",
-    caption: "In the house",
-    span: "col-span-6 lg:col-span-7",
+    alt: "Glass rail and open oak treads on a dark mono stringer",
+    caption: "Glass rail",
+    span: "col-span-2 lg:col-span-4",
+  },
+  {
+    src: "/gallery/st-4.jpg",
+    alt: "Oak open-riser stair on a center stringer with a glass rail beside the kitchen",
+    caption: "Kitchen",
+    span: "col-span-2 lg:col-span-4",
+  },
+  {
+    src: "/gl-77.webp",
+    alt: "Lit oak treads on a mono stringer with a glass rail",
+    caption: "Lit treads",
+    span: "col-span-2 lg:col-span-4",
+  },
+  {
+    src: "/gallery/st-3-1.jpg",
+    alt: "Light oak treads on a wood mono stringer with a glass rail",
+    caption: "Wood spine",
+    span: "col-span-3 lg:col-span-6",
+  },
+  {
+    src: "/gallery/st-12a.jpg",
+    alt: "Timber treads on a slim black mono stringer with a glass rail",
+    caption: "Slim spine",
+    span: "col-span-3 lg:col-span-6",
   },
 ]
 
@@ -123,8 +100,8 @@ const featured = [
     title: "Custom staircase renovation",
     note: "A full rebuild in Burlington — new stringer, new treads, fitted by the same crew that drew it.",
     href: "https://www.stairs4u.ca/custom-staircase-renovation-burlington",
-    image: "/gallery/st-1.jpg",
-    alt: "Custom wood staircase with steel stringers built by Stairs4U",
+    image: "/gl-77.webp",
+    alt: "Lit oak treads on a mono stringer with a glass rail",
   },
   {
     title: "Glass rail beside the kitchen",
@@ -203,8 +180,8 @@ export function PortfolioPage() {
         compact
         plain
         priority
-        photo="/gallery/st-9a.jpg"
-        alt="Custom staircase project completed by Stairs4U"
+        photo="/gallery/st-12a.jpg"
+        alt="Timber treads on a slim black mono stringer with a glass rail"
         eyebrow="Portfolio"
         title="Our work, built to last"
         lead="Stairs, railings and floors drawn, welded and fitted by the same crew. The New York profile is the one we show in full — the rest of the work sits here, by room rather than by catalogue."
@@ -216,7 +193,7 @@ export function PortfolioPage() {
             index="01"
             kicker="Gallery"
             title="Recent stairs, in the room"
-            lede="Installation photographs, not diagrams. The New York and Chicago flights are here beside the other jobs, packed so a wide stair and a detail can sit in the same wall."
+            lede="Glass rails and mono-beam stairs, photographed in the room. A wide flight and a closer view share the same wall."
           />
           <ul className="mt-10 grid grid-cols-6 auto-rows-[120px] gap-3 sm:auto-rows-[160px] lg:grid-cols-12 lg:auto-rows-[180px]">
             {shots.map((shot) => (

@@ -81,8 +81,8 @@ export function BlogPage() {
         compact
         plain
         priority
-        photo="/gallery/st-2.jpg"
-        alt="Modern custom staircase with wood treads built by Stairs4U"
+        photo="/gallery/st-4.jpg"
+        alt="Oak open treads on a center stringer with a glass rail beside a dining room"
         eyebrow="Journal"
         title="Notes from the workshop"
         lead="Stair code, wood species, railing rules and what projects actually cost in Ontario and South Florida — written by the people who cut, weld and install the stairs."

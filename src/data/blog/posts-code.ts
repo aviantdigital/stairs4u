@@ -11,8 +11,8 @@ export const codePosts: BlogPost[] = [
     published: "2026-11-04",
     readMinutes: 9,
     hero: {
-      src: "/gallery/st-1.jpg",
-      alt: "Straight hardwood stair with solid wood treads and steel stringers",
+      src: "/gallery/st-8a.jpg",
+      alt: "Glass rail and oak treads on a central steel mono stringer",
     },
     intro:
       "Most stair problems in Ontario renovations are dimensional, not cosmetic. The stair looks fine, walks fine, and still fails an inspection because one riser is 12 mm out or the run was carried over from a 1998 plan. Here are the numbers an inspector comes to measure, and how they translate into tread blanks you can order.",
