@@ -9,10 +9,16 @@ type Props = {
   /** announced to screen readers above the control */
   label?: string
   tone?: "paper" | "dark"
+  /**
+   * `choice` is a full-width pair of labelled buttons for a form or banner.
+   * `compact` is the flag chip used in the header.
+   */
+  variant?: "compact" | "choice"
 }
 
 /** Short market codes for the chip — the long names live in data/locations.ts. */
 const CODE: Record<RegionId, string> = { ontario: "CAN", florida: "USA" }
+const CHOICE: Record<RegionId, string> = { ontario: "Ontario", florida: "Miami" }
 const LONG: Record<RegionId, string> = {
   ontario: "Canada — Ontario",
   florida: "United States — Miami, Florida",
@@ -67,16 +73,27 @@ const FlagUsa = () => (
  * choice made here, so a Miami visitor never gets a Burlington phone number.
  * Lives in the header, to the right of the cart.
  */
-export const RegionSwitcher = ({ className, label = "Service region", tone = "paper" }: Props) => {
+export const RegionSwitcher = ({
+  className,
+  label = "Service region",
+  tone = "paper",
+  variant = "compact",
+}: Props) => {
   const { regionId, setRegion } = useRegion()
+  const choice = variant === "choice"
+
+  const handleSelect = (id: RegionId) => {
+    setRegion(id)
+  }
 
   return (
     <div
       role="group"
       aria-label={label}
       className={cn(
-        "inline-flex items-center gap-0.5 rounded-pill border p-0.5",
-        tone === "dark" ? "border-white/30 bg-black/25 backdrop-blur-sm" : "border-line bg-elev",
+        "flex items-center gap-1 rounded-full border p-1",
+        choice ? "max-sm:w-full sm:w-max" : "w-max",
+        tone === "dark" ? "border-white/30 bg-black/25 backdrop-blur-sm" : "border-line bg-canvas",
         className,
       )}
     >
@@ -89,19 +106,20 @@ export const RegionSwitcher = ({ className, label = "Service region", tone = "pa
             aria-pressed={active}
             aria-label={LONG[region.id]}
             title={LONG[region.id]}
-            onClick={() => setRegion(region.id)}
+            onClick={() => handleSelect(region.id)}
             className={cn(
-              "flex min-h-8 items-center gap-1.5 rounded-pill px-2 text-[11px] font-semibold uppercase leading-none tracking-[0.08em] transition-colors duration-200 sm:px-2.5",
+              "flex items-center justify-center gap-2 rounded-full font-semibold uppercase leading-none tracking-[0.08em] transition-colors duration-200",
+              choice ? "min-h-11 max-sm:flex-1 px-3 text-xs sm:px-4" : "min-h-8 px-2 text-[11px] sm:px-2.5",
               focusRing,
               active
                 ? "bg-cta text-on-cta"
                 : tone === "dark"
                   ? "text-white/80 hover:text-white"
-                  : "text-muted hover:text-ink",
+                  : "text-muted hover:bg-elev hover:text-ink",
             )}
           >
             {region.id === "ontario" ? <FlagCanada /> : <FlagUsa />}
-            <span className="hidden sm:inline">{CODE[region.id]}</span>
+            <span className={choice ? "inline" : "hidden sm:inline"}>{choice ? CHOICE[region.id] : CODE[region.id]}</span>
           </button>
         )
       })}
