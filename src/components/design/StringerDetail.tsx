@@ -63,9 +63,50 @@ const FinishGrid = ({
         return (
           <li key={color.name} className={cn("min-h-0", MASONRY_SPANS[index] ?? "col-span-2 lg:col-span-3")}>
             <div
-              className="relative h-full overflow-hidden rounded-[var(--radius-card)] border border-line"
+              className="relative h-full overflow-hidden rounded-[var(--radius-card)] border border-black/15 shadow-[inset_0_1px_0_rgb(255_255_255/0.22)]"
               style={{ backgroundColor: color.hex }}
             >
+              {/* Orange-peel of a baked powder coat, not a flat fill. */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 opacity-70 mix-blend-overlay"
+                style={{
+                  backgroundImage: "url(/textures/powder/peel.svg)",
+                  backgroundSize: "180px 180px",
+                }}
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    color.tag === "Metallic"
+                      ? "radial-gradient(90% 70% at 100% 120%, rgb(0 0 0 / 0.22), transparent 58%)"
+                      : light
+                        ? "linear-gradient(180deg, rgb(255 255 255 / 0.14), rgb(0 0 0 / 0.04))"
+                        : "linear-gradient(180deg, rgb(255 255 255 / 0.05), rgb(0 0 0 / 0.08))",
+                }}
+              />
+              {color.tag === "Metallic" && (
+                <>
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 mix-blend-soft-light"
+                    style={{
+                      backgroundImage:
+                        "linear-gradient(116deg, transparent 28%, rgb(255 255 255 / 0.08) 40%, rgb(255 255 255 / 0.72) 49%, rgb(255 255 255 / 0.08) 58%, transparent 70%)",
+                    }}
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 opacity-80 mix-blend-screen"
+                    style={{
+                      backgroundImage: "url(/textures/powder/flake.svg)",
+                      backgroundSize: "140px 140px",
+                    }}
+                  />
+                </>
+              )}
               <div
                 className={cn(
                   "absolute inset-x-0 bottom-0 px-3.5 py-3",
