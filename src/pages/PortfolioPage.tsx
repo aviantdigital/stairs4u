@@ -195,8 +195,8 @@ export function PortfolioPage() {
         compact
         plain
         priority
-        photo="/gallery/st-12a.jpg"
-        alt="Timber treads on a slim black mono stringer with a glass rail"
+        photo="/gallery/st-6.jpg"
+        alt="Glass rail and open oak treads on a dark mono stringer"
         eyebrow="Portfolio"
         title="Our work, built to last"
         lead="Stairs, railings and floors drawn, welded and fitted by the same crew. The New York profile is the one we show in full — the rest of the work sits here, by room rather than by catalogue."
