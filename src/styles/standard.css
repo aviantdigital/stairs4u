@@ -1,0 +1,432 @@
+/* Home: the "standard" band below the hero.
+   Hairline grid, brass details, one clear call to action. */
+
+.std-band {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+  padding-block: clamp(2.5rem, 4vw, 3.75rem);
+}
+
+/* A soft brass bloom so the band reads warm without a photo. */
+.std-band::before {
+  content: "";
+  position: absolute;
+  inset-inline-end: -14rem;
+  inset-block-start: -12rem;
+  width: 34rem;
+  height: 34rem;
+  border-radius: 999px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--brass) 14%, transparent) 0%, transparent 66%);
+  pointer-events: none;
+}
+
+.std-band > * {
+  position: relative;
+}
+
+/* ── Head ── */
+
+.std-head {
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.75rem);
+  align-items: end;
+}
+
+@media (min-width: 56rem) {
+  .std-head {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(1.75rem, 4vw, 3.5rem);
+  }
+}
+
+.std-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.std-kicker::before {
+  content: "";
+  width: 1.5rem;
+  height: 1px;
+  background: currentColor;
+}
+
+.std-title {
+  margin: 0.6rem 0 0;
+  max-width: 22ch;
+  font-size: clamp(1.7rem, 1.1rem + 1.9vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+
+.std-title em {
+  font-style: normal;
+  color: var(--oak);
+}
+
+.std-lede {
+  margin: 0;
+  max-width: 48ch;
+  color: var(--muted);
+  font-size: clamp(0.95rem, 0.92rem + 0.22vw, 1.05rem);
+  line-height: 1.55;
+}
+
+.std-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 1.15rem;
+}
+
+.std-footnote {
+  margin: 0.7rem 0 0;
+  font-size: 0.76rem;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+/* Hairline grid: four standards, no cards-in-cards. */
+.std-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: clamp(1.75rem, 3vw, 2.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: 1px solid var(--line);
+}
+
+@media (min-width: 40rem) {
+  .std-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .std-item:nth-child(odd) {
+    border-inline-end: 1px solid var(--line);
+  }
+}
+
+@media (min-width: 64rem) {
+  .std-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .std-item {
+    border-inline-end: 1px solid var(--line);
+  }
+
+  .std-item:nth-child(4n) {
+    border-inline-end: 0;
+  }
+}
+
+.std-item {
+  position: relative;
+  display: grid;
+  gap: 0.4rem;
+  padding: clamp(0.95rem, 1.6vw, 1.3rem) clamp(0.85rem, 1.4vw, 1.2rem) clamp(1rem, 1.7vw, 1.4rem);
+  border-block-end: 1px solid var(--line);
+  transition: background-color 0.4s var(--ease-out);
+}
+
+.std-item:hover {
+  background: color-mix(in srgb, var(--brass) 5%, transparent);
+}
+
+/* Brass rule that draws in on hover, sitting on the grid line. */
+.std-item::after {
+  content: "";
+  position: absolute;
+  inset-block-start: -1px;
+  inset-inline-start: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--brass);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.55s var(--ease-out);
+}
+
+.std-item:hover::after,
+.std-item:focus-within::after {
+  transform: scaleX(1);
+}
+
+.std-num {
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: color-mix(in srgb, var(--brass) 80%, var(--muted));
+  font-variant-numeric: tabular-nums;
+}
+
+.std-item-head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.std-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--brass) 38%, var(--line));
+  color: var(--brass);
+  transition:
+    background-color 0.4s var(--ease-out),
+    border-color 0.4s var(--ease-out);
+}
+
+.std-item:hover .std-icon {
+  background: color-mix(in srgb, var(--brass) 12%, transparent);
+  border-color: color-mix(in srgb, var(--brass) 60%, var(--line));
+}
+
+.std-item-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.008em;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.std-item-body {
+  margin: 0;
+  max-width: 34ch;
+  color: var(--muted);
+  font-size: 0.825rem;
+  line-height: 1.45;
+}
+
+/* ── Shop photo + compact spec list ── */
+
+.std-shop {
+  display: grid;
+  gap: clamp(1.25rem, 2.6vw, 2.25rem);
+  margin-top: clamp(1.9rem, 3vw, 2.6rem);
+  padding-top: clamp(1.6rem, 2.6vw, 2.2rem);
+  border-block-start: 1px solid var(--line);
+}
+
+@media (min-width: 56rem) {
+  .std-shop {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    align-items: center;
+    gap: clamp(1.75rem, 3.5vw, 3.25rem);
+  }
+}
+
+.std-shop-figure {
+  position: relative;
+  margin: 0;
+}
+
+.std-shop-figure img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--ink) 8%, var(--bg));
+}
+
+@media (min-width: 56rem) {
+  .std-shop-figure img {
+    aspect-ratio: 16 / 11;
+  }
+}
+
+/* Brass corner brackets, drawn just outside the frame. */
+.std-shop-figure::before,
+.std-shop-figure::after {
+  content: "";
+  position: absolute;
+  width: 1.35rem;
+  height: 1.35rem;
+  border: 1px solid color-mix(in srgb, var(--brass) 70%, transparent);
+  pointer-events: none;
+}
+
+.std-shop-figure::before {
+  inset-block-start: -0.5rem;
+  inset-inline-start: -0.5rem;
+  border-width: 1px 0 0 1px;
+}
+
+.std-shop-figure::after {
+  inset-block-end: -0.5rem;
+  inset-inline-end: -0.5rem;
+  border-width: 0 1px 1px 0;
+}
+
+.std-shop-cap {
+  position: absolute;
+  inset-block-end: 0.6rem;
+  inset-inline-start: 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.26rem 0.5rem;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.std-shop-title {
+  margin: 0.5rem 0 0;
+  max-width: 26ch;
+  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.7rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.014em;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+/* Two-up spec chips: compact, hairline-separated, no table feel. */
+.std-specs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: clamp(0.9rem, 1.8vw, 1.35rem) 0 0;
+  border-block-start: 1px solid var(--line);
+}
+
+@media (min-width: 34rem) {
+  .std-specs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(1rem, 2vw, 1.75rem);
+  }
+}
+
+.std-spec {
+  display: grid;
+  gap: 0.12rem;
+  padding-block: 0.62rem;
+  border-block-end: 1px solid var(--line);
+}
+
+.std-spec dt {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.std-spec dd {
+  margin: 0;
+  font-size: 0.845rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+/* ── Closing quote panel ── */
+
+.std-cta {
+  position: relative;
+  display: grid;
+  gap: 1.15rem;
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  padding: clamp(1.15rem, 2.4vw, 1.85rem);
+  border: 1px solid color-mix(in srgb, var(--brass) 32%, var(--line));
+  border-radius: 2px;
+  background:
+    radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--brass) 15%, transparent), transparent 62%),
+    color-mix(in srgb, var(--ink) 4%, var(--bg));
+}
+
+.std-cta::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -1px;
+  inset-inline: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--brass), transparent);
+}
+
+@media (min-width: 56rem) {
+  .std-cta {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 3rem);
+  }
+}
+
+.std-cta-title {
+  margin: 0.5rem 0 0;
+  max-width: 28ch;
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.7rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.014em;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+.std-cta-title em {
+  font-style: normal;
+  color: var(--oak);
+}
+
+.std-cta-line {
+  margin: 0.45rem 0 0;
+  max-width: 52ch;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.std-cta-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+
+.std-cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.std-cta-verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.std-cta-verified img {
+  height: 1.6rem;
+  width: auto;
+  flex-shrink: 0;
+}

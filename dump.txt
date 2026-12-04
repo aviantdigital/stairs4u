@@ -1,0 +1,364 @@
+import { StrictMode } from "react"
+import { createRoot } from "react-dom/client"
+import { BrowserRouter } from "react-router"
+import { App } from "./App"
+import { ThemeProvider } from "./lib/theme"
+import "./index.css"
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <ThemeProvider>
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
+    </ThemeProvider>
+  </StrictMode>,
+)
+
+====APP====
+import { Route, Routes } from "react-router"
+import { SiteFrame } from "./components/layout/SiteFrame"
+import { CartPage } from "./pages/CartPage"
+import { CheckoutPage } from "./pages/CheckoutPage"
+import { DesignPage } from "./pages/DesignPage"
+import { HomePage } from "./pages/HomePage"
+import { NotFoundPage } from "./pages/NotFoundPage"
+import { ProductPage } from "./pages/ProductPage"
+import { QuotePage } from "./pages/QuotePage"
+import { StairsPage } from "./pages/StairsPage"
+import { TreadsPage } from "./pages/TreadsPage"
+import { PortfolioPage } from "./pages/PortfolioPage"
+import { AboutPage } from "./pages/AboutPage"
+import { ContactPage } from "./pages/ContactPage"
+import { BlogPage } from "./pages/BlogPage"
+
+export const App = () => (
+  <Routes>
+    <Route element={<SiteFrame />}>
+      <Route index element={<HomePage />} />
+      <Route path="stairs" element={<StairsPage />} />
+      <Route path="stairs/:designId" element={<DesignPage />} />
+      <Route path="treads" element={<TreadsPage />} />
+      <Route path="treads/:speciesId/:thickness" element={<ProductPage />} />
+      <Route path="treads/:speciesId" element={<TreadsPage />} />
+      <Route path="portfolio" element={<PortfolioPage />} />
+      <Route path="about" element={<AboutPage />} />
+      <Route path="contact" element={<ContactPage />} />
+      <Route path="blog" element={<BlogPage />} />
+      <Route path="quote" element={<QuotePage />} />
+      <Route path="cart" element={<CartPage />} />
+      <Route path="checkout" element={<CheckoutPage />} />
+      <Route path="*" element={<NotFoundPage />} />
+    </Route>
+  </Routes>
+)
+
+====FRAME====
+import { List, Moon, ShoppingBag, Sun, X } from "@phosphor-icons/react"
+import { useEffect, useRef, useState } from "react"
+import { motion, useReducedMotion } from "motion/react"
+import { Link, NavLink, Outlet, useLocation } from "react-router"
+import { CartDrawer } from "../cart/CartDrawer"
+import { useCart, useCartCount } from "../../lib/cart"
+import { cn } from "../../lib/cn"
+import { focusRing, PrimaryLink } from "../ui/Buttons"
+import { useTheme } from "../../lib/theme"
+import { Container } from "./Container"
+import { STRINGERS } from "../../data/stringers"
+import "../../styles/hero.css"
+
+const menuLink =
+  "block min-h-12 py-2 font-display text-4xl font-semibold tracking-[-0.03em] text-ink transition-opacity duration-300 hover:opacity-70"
+
+export const SiteFrame = () => {
+  const { theme, toggle } = useTheme()
+  const count = useCartCount()
+  const cartOpen = useCart((state) => state.open)
+  const setCartOpen = useCart((state) => state.setOpen)
+  const { pathname, hash } = useLocation()
+  const reduce = useReducedMotion()
+  const previousPath = useRef(pathname)
+  const [menuPath, setMenuPath] = useState<string | null>(null)
+  // When a design is clicked in the Stairs dropdown, the pointer is still over
+  // the group, so the CSS hover would keep the menu open. Suppress it until
+  // the pointer leaves the group.
+  const [suppressDropdown, setSuppressDropdown] = useState(false)
+  const open = menuPath === pathname
+  const setOpen = (value: boolean) => setMenuPath(value ? pathname : null)
+
+  useEffect(() => {
+    const from = previousPath.current
+    previousPath.current = pathname
+    const productPath = /^\/treads\/[^/]+\/[^/]+$/
+    if (productPath.test(from) && productPath.test(pathname)) return
+    if (hash) {
+      const node = document.getElementById(hash.slice(1))
+      if (node) {
+        node.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" })
+        return
+      }
+    }
+    window.scrollTo(0, 0)
+  }, [pathname, hash, reduce])
+
+  useEffect(() => {
+    if (!open) return
+    const previous = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false)
+    }
+    window.addEventListener("keydown", onKey)
+    return () => {
+      document.body.style.overflow = previous
+      window.removeEventListener("keydown", onKey)
+    }
+  }, [open])
+
+  const navClass = ({ isActive }: { isActive: boolean }) =>
+    cn(
+      "relative px-3 py-2 text-sm font-medium transition-colors duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
+      "after:absolute after:bottom-1 after:left-3 after:h-px after:w-[calc(100%-1.5rem)] after:origin-left after:bg-current after:transition-transform after:duration-300",
+      isActive ? "after:scale-x-100" : "after:scale-x-0 hover:after:scale-x-100",
+      focusRing,
+      isActive ? "text-ink" : "text-muted hover:text-ink",
+    )
+
+  return (
+    <div className="flex min-h-[100svh] flex-col bg-canvas text-ink">
+      <a
+        href="#main"
+        className={cn(
+          "sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:bg-cta focus:px-4 focus:py-2 focus:text-on-cta",
+          focusRing,
+        )}
+      >
+        Skip to content
+      </a>
+      <header
+        data-over-hero="false"
+        className="glass-nav fixed inset-x-0 top-0 z-[55] pt-[env(safe-area-inset-top,0px)] text-ink"
+      >
+        <nav
+          aria-label="Primary"
+          className="mx-auto flex h-16 w-full max-w-[1400px] items-center justify-between gap-3 px-4 lg:px-8"
+        >
+          <div className="flex min-w-0 items-center gap-6">
+            <Link to="/" aria-label="Stairs4U" className={cn("flex min-w-0 items-center gap-2.5", focusRing)} onClick={() => setOpen(false)}>
+              <span className="h-8 w-1.5 shrink-0 bg-brass" aria-hidden="true" />
+              <img
+                src="/stairslogo.png"
+                alt="Stairs4U"
+                width={2000}
+                height={500}
+                className="logo-img h-8 w-auto max-w-[7.25rem] object-contain object-left sm:max-w-[9.5rem]"
+              />
+            </Link>
+            <div className="hidden items-center nav:flex">
+              <NavLink to="/treads" className={navClass}>
+                Treads
+              </NavLink>
+              <div
+                className="group relative"
+                onMouseLeave={() => setSuppressDropdown(false)}
+              >
+                <NavLink to="/stairs" className={navClass} aria-haspopup="true">
+                  Stairs
+                </NavLink>
+                <div
+                  className={cn(
+                    "invisible absolute left-0 top-full z-[60] pt-2 opacity-0 transition duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100",
+                    suppressDropdown && "!invisible !opacity-0",
+                  )}
+                >
+                  <div className="min-w-48 border border-line bg-canvas py-2 text-ink shadow-[0_16px_40px_rgba(0,0,0,0.12)]">
+                    {STRINGERS.map((design) => (
+                      <Link
+                        key={design.id}
+                        to={`/stairs/${design.id}`}
+                        onClick={() => setSuppressDropdown(true)}
+                        className={cn("block min-h-11 px-4 py-2 text-sm font-medium text-ink hover:bg-[#f4f4f5]", focusRing)}
+                      >
+                        {design.name}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              <NavLink to="/portfolio" className={navClass}>
+                Portfolio
+              </NavLink>
+              <NavLink to="/about" className={navClass}>
+                About
+              </NavLink>
+              <NavLink to="/blog" className={navClass}>
+                Blog
+              </NavLink>
+              <NavLink to="/contact" className={navClass}>
+                Contact
+              </NavLink>
+              <NavLink to="/quote" className={navClass}>
+                Quote
+              </NavLink>
+            </div>
+          </div>
+          <div className="flex shrink-0 items-center">
+            <div className="mr-1 hidden nav:block">
+              <PrimaryLink to="/quote">Request a quote</PrimaryLink>
+            </div>
+            <button
+              type="button"
+              onClick={toggle}
+              aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+              aria-pressed={theme === "dark"}
+              className={cn("flex size-11 items-center justify-center", focusRing)}
+            >
+              {theme === "dark" ? (
+                <Sun size={18} weight="light" aria-hidden="true" />
+              ) : (
+                <Moon size={18} weight="light" aria-hidden="true" />
+              )}
+            </button>
+            <button
+              type="button"
+              aria-label={count === 0 ? "Cart" : `Cart, ${count} ${count === 1 ? "item" : "items"}`}
+              aria-expanded={cartOpen}
+              aria-controls="cart-drawer"
+              onClick={() => {
+                setOpen(false)
+                setCartOpen(true)
+              }}
+              className={cn("relative flex size-11 items-center justify-center", focusRing)}
+            >
+              <ShoppingBag size={18} weight="light" aria-hidden="true" />
+              {count > 0 && (
+                <span className="absolute right-1 top-1 flex h-5 min-w-5 items-center justify-center rounded-[2px] bg-cta px-1 text-xs font-semibold text-on-cta">
+                  {count}
+                </span>
+              )}
+            </button>
+            <button
+              type="button"
+              className={cn("flex size-11 items-center justify-center nav:hidden", focusRing)}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={open ? "Close menu" : "Open menu"}
+              onClick={() => setOpen(!open)}
+            >
+              {open ? <X size={18} weight="light" aria-hidden="true" /> : <List size={18} weight="light" aria-hidden="true" />}
+            </button>
+          </div>
+        </nav>
+      </header>
+
+      {open && (
+        <motion.div
+          id="mobile-menu"
+          className="nav:hidden fixed inset-0 z-50 flex flex-col overflow-y-auto bg-white px-4 pt-[calc(4.5rem+env(safe-area-inset-top,0px))] pb-[max(2rem,env(safe-area-inset-bottom))]"
+          initial={reduce ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: reduce ? 0 : 0.35, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <nav aria-label="Mobile" className="relative z-10 grid">
+            <Link to="/" className={menuLink} onClick={() => setOpen(false)}>
+              Home
+            </Link>
+            <Link to="/treads" className={menuLink} onClick={() => setOpen(false)}>
+              Treads
+            </Link>
+            <Link to="/stairs" className={menuLink} onClick={() => setOpen(false)}>
+              Stairs
+            </Link>
+            <div className="mb-3 grid grid-cols-2 gap-x-4 border-b border-line pb-3">
+              {STRINGERS.map((design) => (
+                <Link
+                  key={design.id}
+                  to={`/stairs/${design.id}`}
+                  onClick={() => setOpen(false)}
+                  className={cn("flex min-h-11 items-center text-base text-muted hover:text-ink", focusRing)}
+                >
+                  {design.name}
+                </Link>
+              ))}
+            </div>
+            <Link to="/quote" className={menuLink} onClick={() => setOpen(false)}>
+              Quote
+            </Link>
+          </nav>
+          <div className="relative z-10 mt-auto flex items-center justify-between gap-4 border-t border-line pt-6">
+            <p className="text-sm text-muted">Bespoke stairs, engineered to order</p>
+            <button
+              type="button"
+              onClick={toggle}
+              aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+              className={cn("flex size-11 items-center justify-center", focusRing)}
+            >
+              {theme === "dark" ? (
+                <Sun size={18} weight="light" aria-hidden="true" />
+              ) : (
+                <Moon size={18} weight="light" aria-hidden="true" />
+              )}
+            </button>
+          </div>
+        </motion.div>
+      )}
+
+      <main id="main" className="flex-1">
+        <Outlet />
+      </main>
+      <CartDrawer />
+
+      <footer className="border-t border-line bg-canvas">
+        <Container className="grid gap-10 py-12 md:grid-cols-4">
+          <div>
+            <Link to="/" aria-label="Stairs4U" className={cn("flex items-center gap-2.5", focusRing)}>
+              <span className="h-8 w-1.5 shrink-0 bg-brass" aria-hidden="true" />
+              <img
+                src="/stairslogo.png"
+                alt="Stairs4U"
+                width={2000}
+                height={500}
+                className="logo-img h-8 w-auto max-w-[9.5rem] object-contain object-left"
+              />
+            </Link>
+            <p className="mt-4 max-w-[30ch] text-sm leading-relaxed text-muted">
+              Bespoke mono-stringer stairs and engineered steel stringers, quoted as full stairs.
+            </p>
+          </div>
+          <div>
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-muted">Shop</h2>
+            <ul className="mt-4 space-y-2 text-sm">
+              <li><Link to="/treads" className="text-ink hover:opacity-70">Treads</Link></li>
+              <li><Link to="/stairs" className="text-ink hover:opacity-70">Stairs</Link></li>
+              <li><Link to="/quote" className="text-ink hover:opacity-70">Request a quote</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-muted">Steel stringer designs</h2>
+            <ul className="mt-4 grid grid-cols-2 gap-x-4 space-y-2 text-sm">
+              {STRINGERS.map((design) => (
+                <li key={design.id}>
+                  <Link to={`/stairs/${design.id}`} className="text-ink hover:opacity-70">
+                    {design.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-muted">Company</h2>
+            <ul className="mt-4 space-y-2 text-sm">
+              <li><Link to="/quote" className="text-ink hover:opacity-70">Contact</Link></li>
+              <li><Link to="/cart" className="text-ink hover:opacity-70">Cart</Link></li>
+            </ul>
+          </div>
+        </Container>
+        <Container className="flex flex-col gap-2 border-t border-line py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} Stairs4U. All rights reserved.</p>
+          <p>Bespoke stairs, engineered to order.</p>
+        </Container>
+      </footer>
+    </div>
+  )
+}
+

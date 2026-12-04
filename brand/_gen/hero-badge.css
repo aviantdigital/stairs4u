@@ -1,0 +1,11 @@
+/* Centred at the foot of the hero, in normal flow beneath the proof row so it
+   can never overlap the headline or drift under the fixed header. */
+.hero-verified {
+  position: relative;
+  z-index: 20;
+  width: 100%;
+}
+
+.hero-verified img {
+  filter: drop-shadow(0 1px 10px rgb(0 0 0 / 0.35));
+}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stairs4U — logo sheet</title>
+    <style>
+      :root { --brass: #b98a45; --ink: #171717; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "Instrument Sans Variable", "Instrument Sans", system-ui, sans-serif;
+        color: var(--ink);
+        background: #f7f6f4;
+      }
+      .row { padding: 56px 48px; border-bottom: 1px solid #e5e7eb; }
+      .row.dark { background: #171717; color: #fff; }
+      .label {
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        opacity: 0.55;
+        margin: 0 0 28px;
+      }
+      .note { max-width: 60ch; font-size: 13px; line-height: 1.65; opacity: 0.75; margin: 24px 0 0; }
+      .lockup { display: flex; align-items: center; gap: 10px; }
+      .lockup .word { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; line-height: 1; }
+      .sizes { display: flex; align-items: flex-end; gap: 40px; margin-top: 40px; flex-wrap: wrap; }
+      .sizes figure { margin: 0; display: grid; gap: 12px; justify-items: center; }
+      .sizes figcaption { font-size: 10px; letter-spacing: 0.1em; opacity: 0.5; }
+      .mark { display: block; height: 34px; width: auto; }
+      .mark.on-dark { filter: brightness(0) invert(1); }
+      .tile { background: #171717; border-radius: 7px; display: grid; place-items: center; }
+      code { font-size: 12px; background: #00000010; padding: 1px 5px; border-radius: 3px; }
+    </style>
+  </head>
+  <body>
+    <section class="row">
+      <p class="label">Primary lockup — light</p>
+      <div class="lockup">
+        <img class="mark" src="/brand/stairs4u-mark.png" width="456" height="320" alt="" />
+        <span class="word">Stairs4U</span>
+      </div>
+      <p class="note">
+        The mark is a folded steel ribbon climbing in five steps, the top tread catching brass
+        (<code>#b98a45</code>); the wordmark stays set in the site's own display face, never baked
+        into the artwork. Artwork is a true-alpha PNG — no plate, so it lands on white, on the hero
+        photograph or on brass unchanged.
+      </p>
+    </section>
+
+    <section class="row dark">
+      <p class="label">Lockup on dark / over hero photography</p>
+      <div class="lockup">
+        <img class="mark on-dark" src="/brand/stairs4u-mark.png" width="456" height="320" alt="" />
+        <span class="word">Stairs4U</span>
+      </div>
+      <p class="note">
+        On dark ground the PNG is inverted to solid white with
+        <code>filter: brightness(0) invert(1)</code> (<code>.invert-mark</code>, and
+        <code>[data-logo-tone="on-dark"] .logo-img</code>) — one asset for both tones.
+      </p>
+    </section>
+
+    <section class="row">
+      <p class="label">Scale test — the ribbon still reads at 24 px</p>
+      <div class="sizes">
+        <figure><img class="mark" style="height: 64px" src="/brand/stairs4u-mark.png" alt="" /><figcaption>64</figcaption></figure>
+        <figure><img class="mark" style="height: 32px" src="/brand/stairs4u-mark.png" alt="" /><figcaption>32</figcaption></figure>
+        <figure><img class="mark" style="height: 20px" src="/brand/stairs4u-mark.png" alt="" /><figcaption>20</figcaption></figure>
+        <figure>
+          <div class="tile" style="width: 180px; height: 180px">
+            <img src="/brand/stairs4u-mark-square.png" width="132" height="132" alt="" />
+          </div>
+          <figcaption>apple-touch-icon · social / schema logo</figcaption>
+        </figure>
+      </div>
+    </section>
+  </body>
+</html>

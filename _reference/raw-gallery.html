@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en-CA" >
+<head><meta charset="UTF-8"><script>if(navigator.userAgent.match(/MSIE|Internet Explorer/i)||navigator.userAgent.match(/Trident\/7\..*?rv:11/i)){var href=document.location.href;if(!href.match(/[?&]nowprocket/)){if(href.indexOf("?")==-1){if(href.indexOf("#")==-1){document.location.href=href+"?nowprocket=1"}else{document.location.href=href.replace("#","?nowprocket=1#")}}else{if(href.indexOf("#")==-1){document.location.href=href+"&nowprocket=1"}else{document.location.href=href.replace("#","&nowprocket=1#")}}}}</script><script>(()=>{class RocketLazyLoadScripts{constructor(){this.v="2.0.5",this.userEvents=["keydown","keyup","mousedown","mouseup","mousemove","mouseover","mouseout","touchmove","touchstart","touchend","touchcancel","wheel","click","dblclick","input"],this.attributeEvents=["onblur","onclick","oncontextmenu","ondblclick","onfocus","onmousedown","onmouseenter","onmouseleave","onmousemove","onmouseout","onmouseover","onmouseup","onmousewheel","onscroll","onsubmit"]}async t(){this.i(),this.o(),/iP(ad|hone)/.test(navigator.userAgent)&&this.h(),this.u(),this.l(this),this.m(),this.k(this),this.p(this),this._(),await Promise.all([this.R(),this.L()]),this.lastBreath=Date.now(),this.S(this),this.P(),this.D(),this.O(),this.M(),await this.C(this.delayedScripts.normal),await this.C(this.delayedScripts.defer),await this.C(this.delayedScripts.async),await this.T(),await this.F(),await this.j(),await this.A(),window.dispatchEvent(new Event("rocket-allScriptsLoaded")),this.everythingLoaded=!0,this.lastTouchEnd&&await new Promise(t=>setTimeout(t,500-Date.now()+this.lastTouchEnd)),this.I(),this.H(),this.U(),this.W()}i(){this.CSPIssue=sessionStorage.getItem("rocketCSPIssue"),document.addEventListener("securitypolicyviolation",t=>{this.CSPIssue||"script-src-elem"!==t.violatedDirective||"data"!==t.blockedURI||(this.CSPIssue=!0,sessionStorage.setItem("rocketCSPIssue",!0))},{isRocket:!0})}o(){window.addEventListener("pageshow",t=>{this.persisted=t.persisted,this.realWindowLoadedFired=!0},{isRocket:!0}),window.addEventListener("pagehide",()=>{this.onFirstUserAction=null},{isRocket:!0})}h(){let t;function e(e){t=e}window.addEventListener("touchstart",e,{isRocket:!0}),window.addEventListener("touchend",function i(o){o.changedTouches[0]&&t.changedTouches[0]&&Math.abs(o.changedTouches[0].pageX-t.changedTouches[0].pageX)<10&&Math.abs(o.changedTouches[0].pageY-t.changedTouches[0].pageY)<10&&o.timeStamp-t.timeStamp<200&&(window.removeEventListener("touchstart",e,{isRocket:!0}),window.removeEventListener("touchend",i,{isRocket:!0}),"INPUT"===o.target.tagName&&"text"===o.target.type||(o.target.dispatchEvent(new TouchEvent("touchend",{target:o.target,bubbles:!0})),o.target.dispatchEvent(new MouseEvent("mouseover",{target:o.target,bubbles:!0})),o.target.dispatchEvent(new PointerEvent("click",{target:o.target,bubbles:!0,cancelable:!0,detail:1,clientX:o.changedTouches[0].clientX,clientY:o.changedTouches[0].clientY})),event.preventDefault()))},{isRocket:!0})}q(t){this.userActionTriggered||("mousemove"!==t.type||this.firstMousemoveIgnored?"keyup"===t.type||"mouseover"===t.type||"mouseout"===t.type||(this.userActionTriggered=!0,this.onFirstUserAction&&this.onFirstUserAction()):this.firstMousemoveIgnored=!0),"click"===t.type&&t.preventDefault(),t.stopPropagation(),t.stopImmediatePropagation(),"touchstart"===this.lastEvent&&"touchend"===t.type&&(this.lastTouchEnd=Date.now()),"click"===t.type&&(this.lastTouchEnd=0),this.lastEvent=t.type,t.composedPath&&t.composedPath()[0].getRootNode()instanceof ShadowRoot&&(t.rocketTarget=t.composedPath()[0]),this.savedUserEvents.push(t)}u(){this.savedUserEvents=[],this.userEventHandler=this.q.bind(this),this.userEvents.forEach(t=>window.addEventListener(t,this.userEventHandler,{passive:!1,isRocket:!0})),document.addEventListener("visibilitychange",this.userEventHandler,{isRocket:!0})}U(){this.userEvents.forEach(t=>window.removeEventListener(t,this.userEventHandler,{passive:!1,isRocket:!0})),document.removeEventListener("visibilitychange",this.userEventHandler,{isRocket:!0}),this.savedUserEvents.forEach(t=>{(t.rocketTarget||t.target).dispatchEvent(new window[t.constructor.name](t.type,t))})}m(){const t="return false",e=Array.from(this.attributeEvents,t=>"data-rocket-"+t),i="["+this.attributeEvents.join("],[")+"]",o="[data-rocket-"+this.attributeEvents.join("],[data-rocket-")+"]",s=(e,i,o)=>{o&&o!==t&&(e.setAttribute("data-rocket-"+i,o),e["rocket"+i]=new Function("event",o),e.setAttribute(i,t))};new MutationObserver(t=>{for(const n of t)"attributes"===n.type&&(n.attributeName.startsWith("data-rocket-")||this.everythingLoaded?n.attributeName.startsWith("data-rocket-")&&this.everythingLoaded&&this.N(n.target,n.attributeName.substring(12)):s(n.target,n.attributeName,n.target.getAttribute(n.attributeName))),"childList"===n.type&&n.addedNodes.forEach(t=>{if(t.nodeType===Node.ELEMENT_NODE)if(this.everythingLoaded)for(const i of[t,...t.querySelectorAll(o)])for(const t of i.getAttributeNames())e.includes(t)&&this.N(i,t.substring(12));else for(const e of[t,...t.querySelectorAll(i)])for(const t of e.getAttributeNames())this.attributeEvents.includes(t)&&s(e,t,e.getAttribute(t))})}).observe(document,{subtree:!0,childList:!0,attributeFilter:[...this.attributeEvents,...e]})}I(){this.attributeEvents.forEach(t=>{document.querySelectorAll("[data-rocket-"+t+"]").forEach(e=>{this.N(e,t)})})}N(t,e){const i=t.getAttribute("data-rocket-"+e);i&&(t.setAttribute(e,i),t.removeAttribute("data-rocket-"+e))}k(t){Object.defineProperty(HTMLElement.prototype,"onclick",{get(){return this.rocketonclick||null},set(e){this.rocketonclick=e,this.setAttribute(t.everythingLoaded?"onclick":"data-rocket-onclick","this.rocketonclick(event)")}})}S(t){function e(e,i){let o=e[i];e[i]=null,Object.defineProperty(e,i,{get:()=>o,set(s){t.everythingLoaded?o=s:e["rocket"+i]=o=s}})}e(document,"onreadystatechange"),e(window,"onload"),e(window,"onpageshow");try{Object.defineProperty(document,"readyState",{get:()=>t.rocketReadyState,set(e){t.rocketReadyState=e},configurable:!0}),document.readyState="loading"}catch(t){console.log("WPRocket DJE readyState conflict, bypassing")}}l(t){this.originalAddEventListener=EventTarget.prototype.addEventListener,this.originalRemoveEventListener=EventTarget.prototype.removeEventListener,this.savedEventListeners=[],EventTarget.prototype.addEventListener=function(e,i,o){o&&o.isRocket||!t.B(e,this)&&!t.userEvents.includes(e)||t.B(e,this)&&!t.userActionTriggered||e.startsWith("rocket-")||t.everythingLoaded?t.originalAddEventListener.call(this,e,i,o):(t.savedEventListeners.push({target:this,remove:!1,type:e,func:i,options:o}),"mouseenter"!==e&&"mouseleave"!==e||t.originalAddEventListener.call(this,e,t.savedUserEvents.push,o))},EventTarget.prototype.removeEventListener=function(e,i,o){o&&o.isRocket||!t.B(e,this)&&!t.userEvents.includes(e)||t.B(e,this)&&!t.userActionTriggered||e.startsWith("rocket-")||t.everythingLoaded?t.originalRemoveEventListener.call(this,e,i,o):t.savedEventListeners.push({target:this,remove:!0,type:e,func:i,options:o})}}J(t,e){this.savedEventListeners=this.savedEventListeners.filter(i=>{let o=i.type,s=i.target||window;return e!==o||t!==s||(this.B(o,s)&&(i.type="rocket-"+o),this.$(i),!1)})}H(){EventTarget.prototype.addEventListener=this.originalAddEventListener,EventTarget.prototype.removeEventListener=this.originalRemoveEventListener,this.savedEventListeners.forEach(t=>this.$(t))}$(t){t.remove?this.originalRemoveEventListener.call(t.target,t.type,t.func,t.options):this.originalAddEventListener.call(t.target,t.type,t.func,t.options)}p(t){let e;function i(e){return t.everythingLoaded?e:e.split(" ").map(t=>"load"===t||t.startsWith("load.")?"rocket-jquery-load":t).join(" ")}function o(o){function s(e){const s=o.fn[e];o.fn[e]=o.fn.init.prototype[e]=function(){return this[0]===window&&t.userActionTriggered&&("string"==typeof arguments[0]||arguments[0]instanceof String?arguments[0]=i(arguments[0]):"object"==typeof arguments[0]&&Object.keys(arguments[0]).forEach(t=>{const e=arguments[0][t];delete arguments[0][t],arguments[0][i(t)]=e})),s.apply(this,arguments),this}}if(o&&o.fn&&!t.allJQueries.includes(o)){const e={DOMContentLoaded:[],"rocket-DOMContentLoaded":[]};for(const t in e)document.addEventListener(t,()=>{e[t].forEach(t=>t())},{isRocket:!0});o.fn.ready=o.fn.init.prototype.ready=function(i){function s(){parseInt(o.fn.jquery)>2?setTimeout(()=>i.bind(document)(o)):i.bind(document)(o)}return"function"==typeof i&&(t.realDomReadyFired?!t.userActionTriggered||t.fauxDomReadyFired?s():e["rocket-DOMContentLoaded"].push(s):e.DOMContentLoaded.push(s)),this},s("on"),s("one"),s("off"),t.allJQueries.push(o)}e=o}t.allJQueries=[],o(window.jQuery),Object.defineProperty(window,"jQuery",{get:()=>e,set(t){o(t)}})}P(){const t=new Map;document.write=document.writeln=function(e){const i=document.currentScript,o=document.createRange(),s=i.parentElement;let n=t.get(i);void 0===n&&(n=i.nextSibling,t.set(i,n));const c=document.createDocumentFragment();o.setStart(c,0),c.appendChild(o.createContextualFragment(e)),s.insertBefore(c,n)}}async R(){return new Promise(t=>{this.userActionTriggered?t():this.onFirstUserAction=t})}async L(){return new Promise(t=>{document.addEventListener("DOMContentLoaded",()=>{this.realDomReadyFired=!0,t()},{isRocket:!0})})}async j(){return this.realWindowLoadedFired?Promise.resolve():new Promise(t=>{window.addEventListener("load",t,{isRocket:!0})})}M(){this.pendingScripts=[];this.scriptsMutationObserver=new MutationObserver(t=>{for(const e of t)e.addedNodes.forEach(t=>{"SCRIPT"!==t.tagName||!t.src||t.noModule||t.isWPRocket||this.pendingScripts.push({script:t,promise:new Promise(e=>{const i=()=>{const i=this.pendingScripts.findIndex(e=>e.script===t);i>=0&&this.pendingScripts.splice(i,1),e()};t.addEventListener("load",i,{isRocket:!0}),t.addEventListener("error",i,{isRocket:!0}),setTimeout(i,1e3)})})})}),this.scriptsMutationObserver.observe(document,{childList:!0,subtree:!0})}async F(){await this.X(),this.pendingScripts.length?(await this.pendingScripts[0].promise,await this.F()):this.scriptsMutationObserver.disconnect()}D(){this.delayedScripts={normal:[],async:[],defer:[]},document.querySelectorAll("script[type$=rocketlazyloadscript]").forEach(t=>{t.hasAttribute("data-rocket-src")?t.hasAttribute("async")&&!1!==t.async?this.delayedScripts.async.push(t):t.hasAttribute("defer")&&!1!==t.defer||"module"===t.getAttribute("data-rocket-type")?this.delayedScripts.defer.push(t):this.delayedScripts.normal.push(t):this.delayedScripts.normal.push(t)})}async _(){await this.L();let t=[];document.querySelectorAll("script[type$=rocketlazyloadscript][data-rocket-src]").forEach(e=>{let i=e.getAttribute("data-rocket-src");if(i&&!i.startsWith("data:")){i.startsWith("//")&&(i=location.protocol+i);try{const o=new URL(i).origin;o!==location.origin&&t.push({src:o,crossOrigin:e.crossOrigin||"module"===e.getAttribute("data-rocket-type")})}catch(t){}}}),t=[...new Map(t.map(t=>[JSON.stringify(t),t])).values()],this.Y(t,"preconnect")}async G(t){if(await this.K(),!0!==t.noModule||!("noModule"in HTMLScriptElement.prototype))return new Promise(e=>{let i;function o(){(i||t).setAttribute("data-rocket-status","executed"),e()}try{if(navigator.userAgent.includes("Firefox/")||""===navigator.vendor||this.CSPIssue)i=document.createElement("script"),[...t.attributes].forEach(t=>{let e=t.nodeName;"type"!==e&&("data-rocket-type"===e&&(e="type"),"data-rocket-src"===e&&(e="src"),i.setAttribute(e,t.nodeValue))}),t.text&&(i.text=t.text),t.nonce&&(i.nonce=t.nonce),i.hasAttribute("src")?(i.addEventListener("load",o,{isRocket:!0}),i.addEventListener("error",()=>{i.setAttribute("data-rocket-status","failed-network"),e()},{isRocket:!0}),setTimeout(()=>{i.isConnected||e()},1)):(i.text=t.text,o()),i.isWPRocket=!0,t.parentNode.replaceChild(i,t);else{const i=t.getAttribute("data-rocket-type"),s=t.getAttribute("data-rocket-src");i?(t.type=i,t.removeAttribute("data-rocket-type")):t.removeAttribute("type"),t.addEventListener("load",o,{isRocket:!0}),t.addEventListener("error",i=>{this.CSPIssue&&i.target.src.startsWith("data:")?(console.log("WPRocket: CSP fallback activated"),t.removeAttribute("src"),this.G(t).then(e)):(t.setAttribute("data-rocket-status","failed-network"),e())},{isRocket:!0}),s?(t.fetchPriority="high",t.removeAttribute("data-rocket-src"),t.src=s):t.src="data:text/javascript;base64,"+window.btoa(unescape(encodeURIComponent(t.text)))}}catch(i){t.setAttribute("data-rocket-status","failed-transform"),e()}});t.setAttribute("data-rocket-status","skipped")}async C(t){const e=t.shift();return e?(e.isConnected&&await this.G(e),this.C(t)):Promise.resolve()}O(){this.Y([...this.delayedScripts.normal,...this.delayedScripts.defer,...this.delayedScripts.async],"preload")}Y(t,e){this.trash=this.trash||[];let i=!0;var o=document.createDocumentFragment();t.forEach(t=>{const s=t.getAttribute&&t.getAttribute("data-rocket-src")||t.src;if(s&&!s.startsWith("data:")){const n=document.createElement("link");n.href=s,n.rel=e,"preconnect"!==e&&(n.as="script",n.fetchPriority=i?"high":"low"),t.getAttribute&&"module"===t.getAttribute("data-rocket-type")&&(n.crossOrigin=!0),t.crossOrigin&&(n.crossOrigin=t.crossOrigin),t.integrity&&(n.integrity=t.integrity),t.nonce&&(n.nonce=t.nonce),o.appendChild(n),this.trash.push(n),i=!1}}),document.head.appendChild(o)}W(){this.trash.forEach(t=>t.remove())}async T(){try{document.readyState="interactive"}catch(t){}this.fauxDomReadyFired=!0;try{await this.K(),this.J(document,"readystatechange"),document.dispatchEvent(new Event("rocket-readystatechange")),await this.K(),document.rocketonreadystatechange&&document.rocketonreadystatechange(),await this.K(),this.J(document,"DOMContentLoaded"),document.dispatchEvent(new Event("rocket-DOMContentLoaded")),await this.K(),this.J(window,"DOMContentLoaded"),window.dispatchEvent(new Event("rocket-DOMContentLoaded"))}catch(t){console.error(t)}}async A(){try{document.readyState="complete"}catch(t){}try{await this.K(),this.J(document,"readystatechange"),document.dispatchEvent(new Event("rocket-readystatechange")),await this.K(),document.rocketonreadystatechange&&document.rocketonreadystatechange(),await this.K(),this.J(window,"load"),window.dispatchEvent(new Event("rocket-load")),await this.K(),window.rocketonload&&window.rocketonload(),await this.K(),this.allJQueries.forEach(t=>t(window).trigger("rocket-jquery-load")),await this.K(),this.J(window,"pageshow");const t=new Event("rocket-pageshow");t.persisted=this.persisted,window.dispatchEvent(t),await this.K(),window.rocketonpageshow&&window.rocketonpageshow({persisted:this.persisted})}catch(t){console.error(t)}}async K(){Date.now()-this.lastBreath>45&&(await this.X(),this.lastBreath=Date.now())}async X(){return document.hidden?new Promise(t=>setTimeout(t)):new Promise(t=>requestAnimationFrame(t))}B(t,e=window){return e===document&&"readystatechange"===t||(e===document&&"DOMContentLoaded"===t||(e===window&&"DOMContentLoaded"===t||(e===window&&"load"===t||e===window&&"pageshow"===t)))}static run(){(new RocketLazyLoadScripts).t()}}RocketLazyLoadScripts.run()})();
+</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- WP_HEAD() START -->
+
+
+<meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+
+<!-- WebMCP Bridge: agent discovery (RFC 8288) -->
+<link rel="api-catalog" href="https://www.stairs4u.ca/.well-known/api-catalog" type="application/linkset+json">
+<link rel="service-desc" href="https://www.stairs4u.ca/wp-json/webmcp-bridge/v1/openapi" type="application/vnd.oai.openapi+json">
+<link rel="service-doc"  href="https://www.stairs4u.ca/wp-json/webmcp-bridge/v1/openapi" type="application/json">
+<link rel="webmcp-manifest" href="https://www.stairs4u.ca/wp-json/webmcp-bridge/v1/manifest">
+<link rel="mcp-server-card" href="https://www.stairs4u.ca/.well-known/mcp/server-card.json">
+<link rel="agent-skills" href="https://www.stairs4u.ca/.well-known/agent-skills/index.json">
+<!-- /WebMCP Bridge -->
+
+
+	<!-- This site is optimized with the Yoast SEO plugin v28.8 - https://yoast.com/product/yoast-seo-wordpress/ -->
+	<title>Stair railings Toronto - Stairs4 U</title>
+<link data-rocket-prefetch href="https://fonts.googleapis.com" rel="dns-prefetch">
+<link data-rocket-preload as="style" href="https://fonts.googleapis.com/css?family=Roboto%3A100%2C200%2C300%2C400%2C500%2C600%2C700%2C800%2C900%7COswald%3A100%2C200%2C300%2C400%2C500%2C600%2C700%2C800%2C900&#038;display=swap" rel="preload">
+<link href="https://fonts.googleapis.com/css?family=Roboto%3A100%2C200%2C300%2C400%2C500%2C600%2C700%2C800%2C900%7COswald%3A100%2C200%2C300%2C400%2C500%2C600%2C700%2C800%2C900&#038;display=swap" media="print" onload="this.media=&#039;all&#039;" rel="stylesheet">
+<noscript data-wpr-hosted-gf-parameters=""><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto%3A100%2C200%2C300%2C400%2C500%2C600%2C700%2C800%2C900%7COswald%3A100%2C200%2C300%2C400%2C500%2C600%2C700%2C800%2C900&#038;display=swap"></noscript><link rel="preload" data-rocket-preload as="image" href="https://www.stairs4u.ca/wp-content/uploads/bg-hero-portfolio-stairs.jpg" fetchpriority="high">
+	<meta name="description" content="Stair railings Toronto - Stairs4 U" />
+	<link rel="canonical" href="https://www.stairs4u.ca/toronto-custom-stairs/stairs-gallery" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content="Stair railings Toronto - Stairs4 U" />
+	<meta property="og:description" content="Stair railings Toronto - Stairs4 U" />
+	<meta property="og:url" content="https://www.stairs4u.ca/toronto-custom-stairs/stairs-gallery" />
+	<meta property="og:site_name" content="STAIRS4U" />
+	<meta property="article:modified_time" content="2024-10-07T15:27:39+00:00" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:label1" content="Est. reading time" />
+	<meta name="twitter:data1" content="4 minutes" />
+	<!-- / Yoast SEO plugin. -->
+
+
+<link href='https://fonts.gstatic.com' crossorigin rel='preconnect' />
+<link rel="alternate" type="application/rss+xml" title="STAIRS4U &raquo; Feed" href="https://www.stairs4u.ca/feed" />
+<link rel="alternate" type="application/rss+xml" title="STAIRS4U &raquo; Comments Feed" href="https://www.stairs4u.ca/comments/feed" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://www.stairs4u.ca/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.stairs4u.ca%2Ftoronto-custom-stairs%2Fstairs-gallery" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://www.stairs4u.ca/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.stairs4u.ca%2Ftoronto-custom-stairs%2Fstairs-gallery&#038;format=xml" />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{word-wrap:normal!important;border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--color--base: #ffffff;--wp--preset--color--contrast: #000000;--wp--preset--color--primary: #9DFF20;--wp--preset--color--secondary: #345C00;--wp--preset--color--tertiary: #F6F6F6;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: clamp(0.875rem, 0.875rem + ((1vw - 0.2rem) * 0.227), 1rem);--wp--preset--font-size--medium: clamp(1rem, 1rem + ((1vw - 0.2rem) * 0.227), 1.125rem);--wp--preset--font-size--large: clamp(1.75rem, 1.75rem + ((1vw - 0.2rem) * 0.227), 1.875rem);--wp--preset--font-size--x-large: 2.25rem;--wp--preset--font-size--xx-large: clamp(6.1rem, 6.1rem + ((1vw - 0.2rem) * 7.091), 10rem);--wp--preset--font-family--dm-sans: "DM Sans", sans-serif;--wp--preset--font-family--ibm-plex-mono: 'IBM Plex Mono', monospace;--wp--preset--font-family--inter: "Inter", sans-serif;--wp--preset--font-family--system-font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif;--wp--preset--font-family--source-serif-pro: "Source Serif Pro", serif;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: clamp(1.5rem, 5vw, 2rem);--wp--preset--spacing--40: clamp(1.8rem, 1.8rem + ((1vw - 0.48rem) * 2.885), 3rem);--wp--preset--spacing--50: clamp(2.5rem, 8vw, 4.5rem);--wp--preset--spacing--60: clamp(3.75rem, 10vw, 7rem);--wp--preset--spacing--70: clamp(5rem, 5.25rem + ((1vw - 0.48rem) * 9.096), 8rem);--wp--preset--spacing--80: clamp(7rem, 14vw, 11rem);--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:root { --wp--style--global--content-size: 650px;--wp--style--global--wide-size: 1200px; }:where(body) { margin: 0; }.wp-site-blocks { padding-top: var(--wp--style--root--padding-top); padding-bottom: var(--wp--style--root--padding-bottom); }.has-global-padding { padding-right: var(--wp--style--root--padding-right); padding-left: var(--wp--style--root--padding-left); }.has-global-padding > .alignfull { margin-right: calc(var(--wp--style--root--padding-right) * -1); margin-left: calc(var(--wp--style--root--padding-left) * -1); }.has-global-padding :where(:not(.alignfull.is-layout-flow) > .has-global-padding:not(.wp-block-block, .alignfull)) { padding-right: 0; padding-left: 0; }.has-global-padding :where(:not(.alignfull.is-layout-flow) > .has-global-padding:not(.wp-block-block, .alignfull)) > .alignfull { margin-left: 0; margin-right: 0; }.wp-site-blocks > .alignleft { float: left; margin-right: 2em; }.wp-site-blocks > .alignright { float: right; margin-left: 2em; }.wp-site-blocks > .aligncenter { justify-content: center; margin-left: auto; margin-right: auto; }:where(.wp-site-blocks) > * { margin-block-start: 1.5rem; margin-block-end: 0; }:where(.wp-site-blocks) > :first-child { margin-block-start: 0; }:where(.wp-site-blocks) > :last-child { margin-block-end: 0; }:root { --wp--style--block-gap: 1.5rem; }:root :where(.is-layout-flow) > :first-child{margin-block-start: 0;}:root :where(.is-layout-flow) > :last-child{margin-block-end: 0;}:root :where(.is-layout-flow) > *{margin-block-start: 1.5rem;margin-block-end: 0;}:root :where(.is-layout-constrained) > :first-child{margin-block-start: 0;}:root :where(.is-layout-constrained) > :last-child{margin-block-end: 0;}:root :where(.is-layout-constrained) > *{margin-block-start: 1.5rem;margin-block-end: 0;}:root :where(.is-layout-flex){gap: 1.5rem;}:root :where(.is-layout-grid){gap: 1.5rem;}.is-layout-flow > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}.is-layout-flow > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}.is-layout-flow > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}.is-layout-constrained > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}.is-layout-constrained > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)){max-width: var(--wp--style--global--content-size);margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignwide{max-width: var(--wp--style--global--wide-size);}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{background-color: var(--wp--preset--color--base);color: var(--wp--preset--color--contrast);font-family: var(--wp--preset--font-family--system-font);font-size: var(--wp--preset--font-size--medium);line-height: 1.6;--wp--style--root--padding-top: var(--wp--preset--spacing--40);--wp--style--root--padding-right: var(--wp--preset--spacing--30);--wp--style--root--padding-bottom: var(--wp--preset--spacing--40);--wp--style--root--padding-left: var(--wp--preset--spacing--30);}a:where(:not(.wp-element-button)){color: var(--wp--preset--color--contrast);text-decoration: underline;}:root :where(a:where(:not(.wp-element-button)):hover){text-decoration: none;}:root :where(a:where(:not(.wp-element-button)):focus){text-decoration: underline dashed;}:root :where(a:where(:not(.wp-element-button)):active){color: var(--wp--preset--color--secondary);text-decoration: none;}h1, h2, h3, h4, h5, h6{font-weight: 400;line-height: 1.4;}h1{font-size: clamp(2.032rem, 2.032rem + ((1vw - 0.2rem) * 2.896), 3.625rem);line-height: 1.2;}h2{font-size: clamp(2.625rem, calc(2.625rem + ((1vw - 0.48rem) * 8.4135)), 3.25rem);line-height: 1.2;}h3{font-size: var(--wp--preset--font-size--x-large);}h4{font-size: var(--wp--preset--font-size--large);}h5{font-size: var(--wp--preset--font-size--medium);font-weight: 700;text-transform: uppercase;}h6{font-size: var(--wp--preset--font-size--medium);text-transform: uppercase;}:root :where(.wp-element-button, .wp-block-button__link){background-color: var(--wp--preset--color--primary);border-radius: 0;border-width: 0;color: var(--wp--preset--color--contrast);font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}:root :where(.wp-element-button:visited, .wp-block-button__link:visited){color: var(--wp--preset--color--contrast);}:root :where(.wp-element-button:hover, .wp-block-button__link:hover){background-color: var(--wp--preset--color--contrast);color: var(--wp--preset--color--base);}:root :where(.wp-element-button:focus, .wp-block-button__link:focus){background-color: var(--wp--preset--color--contrast);color: var(--wp--preset--color--base);}:root :where(.wp-element-button:active, .wp-block-button__link:active){background-color: var(--wp--preset--color--secondary);color: var(--wp--preset--color--base);}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-base-color{color: var(--wp--preset--color--base) !important;}.has-contrast-color{color: var(--wp--preset--color--contrast) !important;}.has-primary-color{color: var(--wp--preset--color--primary) !important;}.has-secondary-color{color: var(--wp--preset--color--secondary) !important;}.has-tertiary-color{color: var(--wp--preset--color--tertiary) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-base-background-color{background-color: var(--wp--preset--color--base) !important;}.has-contrast-background-color{background-color: var(--wp--preset--color--contrast) !important;}.has-primary-background-color{background-color: var(--wp--preset--color--primary) !important;}.has-secondary-background-color{background-color: var(--wp--preset--color--secondary) !important;}.has-tertiary-background-color{background-color: var(--wp--preset--color--tertiary) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-base-border-color{border-color: var(--wp--preset--color--base) !important;}.has-contrast-border-color{border-color: var(--wp--preset--color--contrast) !important;}.has-primary-border-color{border-color: var(--wp--preset--color--primary) !important;}.has-secondary-border-color{border-color: var(--wp--preset--color--secondary) !important;}.has-tertiary-border-color{border-color: var(--wp--preset--color--tertiary) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}.has-xx-large-font-size{font-size: var(--wp--preset--font-size--xx-large) !important;}.has-dm-sans-font-family{font-family: var(--wp--preset--font-family--dm-sans) !important;}.has-ibm-plex-mono-font-family{font-family: var(--wp--preset--font-family--ibm-plex-mono) !important;}.has-inter-font-family{font-family: var(--wp--preset--font-family--inter) !important;}.has-system-font-font-family{font-family: var(--wp--preset--font-family--system-font) !important;}.has-source-serif-pro-font-family{font-family: var(--wp--preset--font-family--source-serif-pro) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+<link data-minify="1" rel='stylesheet' id='wpa-css-css' href='https://www.stairs4u.ca/wp-content/cache/min/1/wp-content/plugins/honeypot/includes/css/wpa.css?ver=1793462455' media='all' />
+<link rel='stylesheet' id='oxygen-css' href='https://www.stairs4u.ca/wp-content/plugins/oxygen/component-framework/oxygen.css?ver=4.9.8' media='all' />
+<script id="jquery-core-js" src="https://www.stairs4u.ca/wp-includes/js/jquery/jquery.min.js?ver=3.7.1" data-rocket-defer defer></script>
+<link rel="https://api.w.org/" href="https://www.stairs4u.ca/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://www.stairs4u.ca/wp-json/wp/v2/pages/131" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://www.stairs4u.ca/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.1.4" />
+<link rel='shortlink' href='https://www.stairs4u.ca/?p=131' />
+<script type="text/rocketlazyloadscript">
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window,document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+ fbq('init', '599809724149899'); 
+fbq('track', 'PageView');
+</script>
+
+<noscript>
+<img height="1" width="1" src="https://www.facebook.com/tr?id=599809724149899&ev=PageView&noscript=1"/>
+</noscript>
+<!-- Google tag (gtag.js) -->
+<script type="text/rocketlazyloadscript" async data-rocket-src="https://www.googletagmanager.com/gtag/js?id=G-2JLGKSSM02"></script>
+<script type="text/rocketlazyloadscript">
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-2JLGKSSM02');
+</script>
+<meta name="google-site-verification" content="MTqQgjLdFx8JRxaq-rB4kZZbimzhCNlMHMh53CzUS6Q" />
+
+<!-- Google Tag Manager -->
+<script type="text/rocketlazyloadscript">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KD8HR8DJ');</script>
+<!-- End Google Tag Manager --><link rel="alternate" type="text/markdown" href="https://www.stairs4u.ca/toronto-custom-stairs/stairs-gallery.md">
+<link rel="alternate" type="text/plain" href="https://www.stairs4u.ca/llms.txt">
+<link rel="alternate" type="text/plain" href="https://www.stairs4u.ca/llms-full.txt">
+<style class="wp-fonts-local">
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:400;font-display:fallback;src:url('https://www.stairs4u.ca/wp-content/themes/oxygen-is-not-a-theme/assets/fonts/dm-sans/DMSans-Regular.woff2') format('woff2');font-stretch:normal;}
+@font-face{font-family:"DM Sans";font-style:italic;font-weight:400;font-display:fallback;src:url('https://www.stairs4u.ca/wp-content/themes/oxygen-is-not-a-theme/assets/fonts/dm-sans/DMSans-Regular-Italic.woff2') format('woff2');font-stretch:normal;}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:700;font-display:fallback;src:url('https://www.stairs4u.ca/wp-content/themes/oxygen-is-not-a-theme/assets/fonts/dm-sans/DMSans-Bold.woff2') format('woff2');font-stretch:normal;}
+@font-face{font-family:"DM Sans";font-style:italic;font-weight:700;font-display:fallback;src:url('https://www.stairs4u.ca/wp-content/themes/oxygen-is-not-a-theme/assets/fonts/dm-sans/DMSans-Bold-Italic.woff2') format('woff2');font-stretch:normal;}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:300;font-display:block;src:url('https://www.stairs4u.ca/wp-content/themes/oxygen-is-not-a-theme/assets/fonts/ibm-plex-mono/IBMPlexMono-Light.woff2') format('woff2');font-stretch:normal;}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:block;src:url('https://www.stairs4u.ca/wp-content/themes/oxygen-is-not-a-theme/assets/fonts/ibm-plex-mono/IBMPlexMono-Regular.woff2') format('woff2');font-stretch:normal;}
+@font-face{font-family:"IBM Plex Mono";font-style:italic;font-weight:400;font-display:block;src:url('https://www.stairs4u.ca/wp-content/themes/oxygen-is-not-a-theme/assets/fonts/ibm-plex-mono/IBMPlexMono-Italic.woff2') format('woff2');font-stretch:normal;}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:700;font-display:block;src:url('https://www.stairs4u.ca/wp-content/themes/oxygen-is-not-a-theme/assets/fonts/ibm-plex-mono/IBMPlexMono-Bold.woff2') format('woff2');font-stretch:normal;}
+@font-face{font-family:Inter;font-style:normal;font-weight:200 900;font-display:fallback;src:url('https://www.stairs4u.ca/wp-content/themes/oxygen-is-not-a-theme/assets/fonts/inter/Inter-VariableFont_slnt,wght.ttf') format('truetype');font-stretch:normal;}
+@font-face{font-family:"Source Serif Pro";font-style:normal;font-weight:200 900;font-display:fallback;src:url('https://www.stairs4u.ca/wp-content/themes/oxygen-is-not-a-theme/assets/fonts/source-serif-pro/SourceSerif4Variable-Roman.ttf.woff2') format('woff2');font-stretch:normal;}
+@font-face{font-family:"Source Serif Pro";font-style:italic;font-weight:200 900;font-display:fallback;src:url('https://www.stairs4u.ca/wp-content/themes/oxygen-is-not-a-theme/assets/fonts/source-serif-pro/SourceSerif4Variable-Italic.ttf.woff2') format('woff2');font-stretch:normal;}
+</style>
+<link rel="icon" href="https://www.stairs4u.ca/wp-content/uploads/cropped-favicon-32x32.jpg" sizes="32x32" />
+<link rel="icon" href="https://www.stairs4u.ca/wp-content/uploads/cropped-favicon-192x192.jpg" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://www.stairs4u.ca/wp-content/uploads/cropped-favicon-180x180.jpg" />
+<meta name="msapplication-TileImage" content="https://www.stairs4u.ca/wp-content/uploads/cropped-favicon-270x270.jpg" />
+
+<!-- LLMagnet markdown alternate -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://www.stairs4u.ca/toronto-custom-stairs/stairs-gallery","datePublished":"2023-06-28T16:47:15-04:00","dateModified":"2024-10-07T11:27:39-04:00","encoding":{"@type":"MediaObject","contentUrl":"https://www.stairs4u.ca/toronto-custom-stairs/stairs-gallery.md","encodingFormat":"text/markdown"},"name":"STAIRS GALLERY"}</script>
+<link data-minify="1" rel='stylesheet' id='oxygen-cache-92-css' href='https://www.stairs4u.ca/wp-content/cache/min/1/wp-content/uploads/oxygen/css/92.css?ver=1793462455' media='all' />
+<link data-minify="1" rel='stylesheet' id='oxygen-cache-131-css' href='https://www.stairs4u.ca/wp-content/cache/background-css/1/www.stairs4u.ca/wp-content/cache/min/1/wp-content/uploads/oxygen/css/131.css?ver=1793462766&wpr_t=1793811893' media='all' />
+<link data-minify="1" rel='stylesheet' id='oxygen-universal-styles-css' href='https://www.stairs4u.ca/wp-content/cache/background-css/1/www.stairs4u.ca/wp-content/cache/min/1/wp-content/uploads/oxygen/css/universal.css?ver=1793462455&wpr_t=1793811893' media='all' />
+<noscript><style id="rocket-lazyload-nojs-css">.rll-youtube-player, [data-lazy-src]{display:none !important;}</style></noscript><!-- END OF WP_HEAD() -->
+<style id="wpr-lazyload-bg-container"></style><style id="wpr-lazyload-bg-exclusion">#section-3-131{--wpr-bg-9ce8b32d-8336-4414-9a15-91183ede1dd2: url('https://www.stairs4u.ca/wp-content/uploads/bg-hero-portfolio-stairs.jpg');}</style>
+<noscript>
+<style id="wpr-lazyload-bg-nostyle">#section-3-131{--wpr-bg-94127d1b-fd35-4e78-8dd8-34aa0eb14559: url('https://www.stairs4u.ca/wp-content/uploads/bg-hero-portfolio-stairs-m.jpg');}.oxy-pro-menu .oxy-pro-menu-off-canvas-container,.oxy-pro-menu .oxy-pro-menu-open-container{--wpr-bg-65b617b0-1b88-475b-a07f-7c1edb50f2df: url('https://www.stairs4u.ca/wp-content/cache/min/1/wp-content/uploads/oxygen/css/');}.pswp__button,.pswp__button--arrow--left:before,.pswp__button--arrow--right:before{--wpr-bg-7dc8a0bc-f57c-4a31-b9b6-42d348b59309: url('https://www.stairs4u.ca/wp-content/plugins/oxygen/component-framework/components/classes/gallery/photoswipe/default-skin/default-skin.png');}.pswp__preloader--active .pswp__preloader__icn{--wpr-bg-36d57d72-896f-4b3e-815e-b1adc152a0f0: url('https://www.stairs4u.ca/wp-content/plugins/oxygen/component-framework/components/classes/gallery/photoswipe/default-skin/preloader.gif');}.pswp--svg .pswp__button,.pswp--svg .pswp__button--arrow--left:before,.pswp--svg .pswp__button--arrow--right:before{--wpr-bg-2e0ec4ab-dc71-4a64-b6fa-da7fcc2e6ef5: url('https://www.stairs4u.ca/wp-content/plugins/oxygen/component-framework/components/classes/gallery/photoswipe/default-skin/default-skin.svg');}</style>
+</noscript>
+<script type="application/javascript">const rocket_pairs = [{"selector":"#section-3-131","style":"#section-3-131{--wpr-bg-94127d1b-fd35-4e78-8dd8-34aa0eb14559: url('https:\/\/www.stairs4u.ca\/wp-content\/uploads\/bg-hero-portfolio-stairs-m.jpg');}","hash":"94127d1b-fd35-4e78-8dd8-34aa0eb14559","url":"https:\/\/www.stairs4u.ca\/wp-content\/uploads\/bg-hero-portfolio-stairs-m.jpg"},{"selector":".oxy-pro-menu .oxy-pro-menu-off-canvas-container,.oxy-pro-menu .oxy-pro-menu-open-container","style":".oxy-pro-menu .oxy-pro-menu-off-canvas-container,.oxy-pro-menu .oxy-pro-menu-open-container{--wpr-bg-65b617b0-1b88-475b-a07f-7c1edb50f2df: url('https:\/\/www.stairs4u.ca\/wp-content\/cache\/min\/1\/wp-content\/uploads\/oxygen\/css\/');}","hash":"65b617b0-1b88-475b-a07f-7c1edb50f2df","url":"https:\/\/www.stairs4u.ca\/wp-content\/cache\/min\/1\/wp-content\/uploads\/oxygen\/css\/"},{"selector":".pswp__button,.pswp__button--arrow--left,.pswp__button--arrow--right","style":".pswp__button,.pswp__button--arrow--left:before,.pswp__button--arrow--right:before{--wpr-bg-7dc8a0bc-f57c-4a31-b9b6-42d348b59309: url('https:\/\/www.stairs4u.ca\/wp-content\/plugins\/oxygen\/component-framework\/components\/classes\/gallery\/photoswipe\/default-skin\/default-skin.png');}","hash":"7dc8a0bc-f57c-4a31-b9b6-42d348b59309","url":"https:\/\/www.stairs4u.ca\/wp-content\/plugins\/oxygen\/component-framework\/components\/classes\/gallery\/photoswipe\/default-skin\/default-skin.png"},{"selector":".pswp__preloader--active .pswp__preloader__icn","style":".pswp__preloader--active .pswp__preloader__icn{--wpr-bg-36d57d72-896f-4b3e-815e-b1adc152a0f0: url('https:\/\/www.stairs4u.ca\/wp-content\/plugins\/oxygen\/component-framework\/components\/classes\/gallery\/photoswipe\/default-skin\/preloader.gif');}","hash":"36d57d72-896f-4b3e-815e-b1adc152a0f0","url":"https:\/\/www.stairs4u.ca\/wp-content\/plugins\/oxygen\/component-framework\/components\/classes\/gallery\/photoswipe\/default-skin\/preloader.gif"},{"selector":".pswp--svg .pswp__button,.pswp--svg .pswp__button--arrow--left,.pswp--svg .pswp__button--arrow--right","style":".pswp--svg .pswp__button,.pswp--svg .pswp__button--arrow--left:before,.pswp--svg .pswp__button--arrow--right:before{--wpr-bg-2e0ec4ab-dc71-4a64-b6fa-da7fcc2e6ef5: url('https:\/\/www.stairs4u.ca\/wp-content\/plugins\/oxygen\/component-framework\/components\/classes\/gallery\/photoswipe\/default-skin\/default-skin.svg');}","hash":"2e0ec4ab-dc71-4a64-b6fa-da7fcc2e6ef5","url":"https:\/\/www.stairs4u.ca\/wp-content\/plugins\/oxygen\/component-framework\/components\/classes\/gallery\/photoswipe\/default-skin\/default-skin.svg"}]; const rocket_excluded_pairs = [{"selector":"#section-3-131","style":"#section-3-131{--wpr-bg-9ce8b32d-8336-4414-9a15-91183ede1dd2: url('https:\/\/www.stairs4u.ca\/wp-content\/uploads\/bg-hero-portfolio-stairs.jpg');}","hash":"9ce8b32d-8336-4414-9a15-91183ede1dd2","url":"https:\/\/www.stairs4u.ca\/wp-content\/uploads\/bg-hero-portfolio-stairs.jpg"}];</script><meta name="generator" content="WP Rocket 3.23.3.3" data-wpr-features="wpr_lazyload_css_bg_img wpr_delay_js wpr_defer_js wpr_minify_js wpr_lazyload_images wpr_lazyload_iframes wpr_preconnect_external_domains wpr_oci wpr_minify_css wpr_cdn wpr_preload_links wpr_desktop" /></head>
+<body class="wp-singular page-template-default page page-id-131 page-child parent-pageid-18 wp-embed-responsive wp-theme-oxygen-is-not-a-theme  oxygen-body" >
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KD8HR8DJ"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+						<header id="_header-3-92" class="oxy-header-wrapper oxy-overlay-header oxy-header" ><div id="_header_row-4-92" class="oxy-header-row" ><div class="oxy-header-container"><div id="_header_left-5-92" class="oxy-header-left" ><a id="link-115-92" class="ct-link" href="https://www.stairs4u.ca/"   ><img  id="image-8-92" alt="Stairs for you logo" src="https://www.stairs4u.ca/wp-content/uploads/S4U-Logo.png" class="ct-image" srcset="https://www.stairs4u.ca/wp-content/uploads/S4U-Logo.png 510w, https://www.stairs4u.ca/wp-content/uploads/S4U-Logo-300x42.png 300w" sizes="(max-width: 510px) 100vw, 510px"  width="255" height="36"/></a></div><div id="_header_center-6-92" class="oxy-header-center" >
+		<div id="-pro-menu-10-92" class="oxy-pro-menu " ><div class="oxy-pro-menu-mobile-open-icon  oxy-pro-menu-off-canvas-trigger oxy-pro-menu-off-canvas-right" data-off-canvas-alignment="right"><svg id="-pro-menu-10-92-open-icon"><use xlink:href="#Lineariconsicon-text-align-justify"></use></svg></div>
+
+                
+        <div class="oxy-pro-menu-container  oxy-pro-menu-dropdown-links-visible-on-mobile oxy-pro-menu-dropdown-links-toggle oxy-pro-menu-show-dropdown" data-aos-duration="400" 
+
+             data-oxy-pro-menu-dropdown-animation="fade"
+             data-oxy-pro-menu-dropdown-animation-duration=".4"
+             data-entire-parent-toggles-dropdown="false"
+
+                          data-oxy-pro-menu-off-canvas-animation="slide-left"
+             
+                          data-oxy-pro-menu-dropdown-animation-duration="0.4"
+             
+                          data-oxy-pro-menu-dropdown-links-on-mobile="toggle">
+             
+            <div class="menu-main-navigation-container"><ul id="menu-main-navigation" class="oxy-pro-menu-list"><li id="menu-item-62" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home menu-item-62"><a href="https://www.stairs4u.ca/">HOME</a></li>
+<li id="menu-item-196" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-196"><a href="#">RAILINGS</a>
+<ul class="sub-menu">
+	<li id="menu-item-64" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-64"><a href="https://www.stairs4u.ca/interior-and-exterior-wood-railings-burlington">INTERIOR AND EXTERIOR WOOD RAILINGS BURLINGTON</a></li>
+	<li id="menu-item-65" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-65"><a href="https://www.stairs4u.ca/custom-stair-nosings-installation">CUSTOM STAIR NOSINGS INSTALLATION</a></li>
+	<li id="menu-item-66" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-66"><a href="https://www.stairs4u.ca/glass-stair-railing">GLASS STAIR RAILING</a></li>
+	<li id="menu-item-67" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-67"><a href="https://www.stairs4u.ca/modern-stair-railing">MODERN STAIR RAILING</a></li>
+</ul>
+</li>
+<li id="menu-item-197" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-197"><a href="#">STAIRS</a>
+<ul class="sub-menu">
+	<li id="menu-item-71" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-71"><a href="https://www.stairs4u.ca/custom-staircase-renovation-burlington">CUSTOM STAIRCASE RENOVATION BURLINGTON</a></li>
+	<li id="menu-item-72" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-72"><a href="https://www.stairs4u.ca/metal-spiral-staircase-burlington">METAL SPIRAL STAIRCASE BURLINGTON</a></li>
+	<li id="menu-item-73" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-73"><a href="https://www.stairs4u.ca/spiral-staircase-cost-burlington">SPIRAL STAIRCASE COST BURLINGTON</a></li>
+	<li id="menu-item-74" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-74"><a href="https://www.stairs4u.ca/wooden-staircase-renovation-cost-burlington">WOODEN STAIRCASE RENOVATION COST BURLINGTON</a></li>
+	<li id="menu-item-75" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-75"><a href="https://www.stairs4u.ca/curved-staircase-construction-burlington">CURVED STAIRCASE CONSTRUCTION BURLINGTON</a></li>
+	<li id="menu-item-76" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-76"><a href="https://www.stairs4u.ca/custom-stairs-and-railings-burlington">CUSTOM STAIRS AND RAILINGS BURLINGTON</a></li>
+	<li id="menu-item-77" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-77"><a href="https://www.stairs4u.ca/staircase-installation-cost-burlington">STAIRCASE INSTALLATION COST BURLINGTON</a></li>
+	<li id="menu-item-70" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-70"><a href="https://www.stairs4u.ca/open-riser-staircase">OPEN RISER STAIRCASE</a></li>
+	<li id="menu-item-69" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-69"><a href="https://www.stairs4u.ca/modern-stairs-stainless-steel-posts-and-railings">STAINLESS STEEL POST AND RAILINGS</a></li>
+</ul>
+</li>
+<li id="menu-item-682" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-682"><a href="https://www.stairs4u.ca/mono-stringer-stairs-types">MONO BEAM</a>
+<ul class="sub-menu">
+	<li id="menu-item-683" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-683"><a href="https://www.stairs4u.ca/mono-stringer-stairs-types/paris-mono-beam-stairs">PARIS MONO BEAM STAIRS</a></li>
+	<li id="menu-item-684" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-684"><a href="https://www.stairs4u.ca/mono-stringer-stairs-types/new-york-mono-beam-stairs">NEW YORK MONO BEAM STAIRS</a></li>
+	<li id="menu-item-685" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-685"><a href="https://www.stairs4u.ca/mono-stringer-stairs-types/seattle-mono-beam-stairs">SEATTLE MONO BEAM STAIRS</a></li>
+	<li id="menu-item-688" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-688"><a href="https://www.stairs4u.ca/mono-stringer-stairs-types/oslo-mono-beam-stairs">OSLO MONO BEAM STAIRS</a></li>
+	<li id="menu-item-689" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-689"><a href="https://www.stairs4u.ca/mono-stringer-stairs-types/tokyo-mono-beam-stairs">TOKYO MONO BEAM STAIRS</a></li>
+	<li id="menu-item-690" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-690"><a href="https://www.stairs4u.ca/mono-stringer-stairs-types/burlington-mono-stairs">BURLINGTON MONO STAIRS</a></li>
+	<li id="menu-item-687" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-687"><a href="https://www.stairs4u.ca/mono-stringer-stairs-types/chicago-counter-lever-stairs">CHICAGO COUNTER LEVER STAIRS</a></li>
+	<li id="menu-item-686" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-686"><a href="https://www.stairs4u.ca/mono-stringer-stairs-types/san-diego-closed-stringer-stairs">SAN DIEGO CLOSED STRINGER STAIRS</a></li>
+</ul>
+</li>
+<li id="menu-item-198" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-198"><a href="#">FLOORING</a>
+<ul class="sub-menu">
+	<li id="menu-item-79" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-79"><a href="https://www.stairs4u.ca/hardwood-flooring-installation-burlington">HARDWOOD FLOORING INSTALLATION BURLINGTON</a></li>
+	<li id="menu-item-80" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-80"><a href="https://www.stairs4u.ca/hardwood-flooring-installation-store-mississauga">HARDWOOD FLOORING INSTALLATION STORE MISSISSAUGA</a></li>
+	<li id="menu-item-81" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-81"><a href="https://www.stairs4u.ca/hardwood-flooring-installation-store-oakville">HARDWOOD FLOORING INSTALLATION STORE OAKVILLE</a></li>
+	<li id="menu-item-82" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-82"><a href="https://www.stairs4u.ca/modern-hardwood-floors">MODERN HARDWOOD FLOORS</a></li>
+</ul>
+</li>
+<li id="menu-item-83" class="menu-item menu-item-type-post_type menu-item-object-page current-page-ancestor current-menu-ancestor current-menu-parent current-page-parent current_page_parent current_page_ancestor menu-item-has-children menu-item-83"><a href="https://www.stairs4u.ca/toronto-custom-stairs">PORTFOLIO</a>
+<ul class="sub-menu">
+	<li id="menu-item-133" class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-131 current_page_item menu-item-133"><a href="https://www.stairs4u.ca/toronto-custom-stairs/stairs-gallery" aria-current="page">STAIRS GALLERY</a></li>
+	<li id="menu-item-265" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-265"><a href="https://www.stairs4u.ca/toronto-custom-stairs/led-lit-stairs">LED-LIT STAIRS</a></li>
+	<li id="menu-item-153" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-153"><a href="https://www.stairs4u.ca/toronto-custom-stairs/railings-gallery">RAILINGS GALLERY</a></li>
+	<li id="menu-item-154" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-154"><a href="https://www.stairs4u.ca/toronto-custom-stairs/glass-railings-gallery">GLASS RAILINGS GALLERY</a></li>
+	<li id="menu-item-152" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-152"><a href="https://www.stairs4u.ca/toronto-custom-stairs/before-after-gallery">BEFORE &#038; AFTER GALLERY</a></li>
+</ul>
+</li>
+<li id="menu-item-84" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-84"><a href="https://www.stairs4u.ca/toronto-stairs-flooring">PRODUCTS</a></li>
+<li id="menu-item-85" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-85"><a href="https://www.stairs4u.ca/about-us">ABOUT US</a></li>
+<li id="menu-item-400" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-400"><a href="https://www.stairs4u.ca/blog">BLOG</a></li>
+<li id="menu-item-86" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-86"><a href="https://www.stairs4u.ca/contact">CONTACT</a></li>
+</ul></div>
+            <div class="oxy-pro-menu-mobile-close-icon"><svg id="svg--pro-menu-10-92"><use xlink:href="#Lineariconsicon-cross-circle"></use></svg></div>
+
+        </div>
+
+        </div>
+
+		<script type="text/javascript">window.addEventListener('DOMContentLoaded', function() {
+			jQuery('#-pro-menu-10-92 .oxy-pro-menu-show-dropdown .menu-item-has-children > a', 'body').each(function(){
+                jQuery(this).append('<div class="oxy-pro-menu-dropdown-icon-click-area"><svg class="oxy-pro-menu-dropdown-icon"><use xlink:href="#FontAwesomeicon-chevron-down"></use></svg></div>');
+            });
+            jQuery('#-pro-menu-10-92 .oxy-pro-menu-show-dropdown .menu-item:not(.menu-item-has-children) > a', 'body').each(function(){
+                jQuery(this).append('<div class="oxy-pro-menu-dropdown-icon-click-area"></div>');
+            });			});</script></div><div id="_header_right-7-92" class="oxy-header-right" ><a id="link-116-92" class="ct-link" href="https://homestars.com/companies/2801902-stairs4u" target="_blank"  ><img  id="image-12-92" alt="HomeStars logo" src="https://www.stairs4u.ca/wp-content/uploads/homestars-logo@2x.png" class="ct-image" srcset="" sizes="(max-width: 179px) 100vw, 179px"  width="98" height="46"/></a></div></div></div></header>
+		<main id='inner_content-13-92' class='ct-inner-content'><div id="section-3-131" class=" ct-section" ><div  class="ct-section-inner-wrap"><div id="div_block-4-131" class="ct-div-block" ><h1 id="headline-5-131" class="ct-headline">WE BUILD CUSTOM STAIRS &amp; MORE</h1><div id="div_block-6-131" class="ct-div-block" ><div id="_rich_text-7-131" class="oxy-rich-text" ><p>Impressive stairways, professionally installed floors or refinished stairs and railings is where our experience really shows.</p></div><img  id="image-14-131" alt="Arrow in a circle" src="https://www.stairs4u.ca/wp-content/uploads/Circle-arrow.png" class="ct-image" srcset="" sizes="(max-width: 132px) 100vw, 132px"  data-aos="fade-down" data-aos-delay="500" data-aos-once="true" width="66" height="66"/></div><img  id="image-16-131" alt="Our Work" src="https://www.stairs4u.ca/wp-content/uploads/OUR-WORK.png" class="ct-image" srcset="https://www.stairs4u.ca/wp-content/uploads/OUR-WORK.png 2065w, https://www.stairs4u.ca/wp-content/uploads/OUR-WORK-300x57.png 300w, https://www.stairs4u.ca/wp-content/uploads/OUR-WORK-1024x194.png 1024w, https://www.stairs4u.ca/wp-content/uploads/OUR-WORK-768x145.png 768w, https://www.stairs4u.ca/wp-content/uploads/OUR-WORK-1536x291.png 1536w, https://www.stairs4u.ca/wp-content/uploads/OUR-WORK-2048x388.png 2048w" sizes="(max-width: 2065px) 100vw, 2065px"  data-aos="fade" data-aos-delay="800" data-aos-once="true" width="1032" height="195"/></div></div></div><section id="section-17-131" class=" ct-section" ><div  class="ct-section-inner-wrap"><h2 id="headline-18-131" class="ct-headline">STAIRS AND FLOORS</h2><style>/* FLEX GALLERY */
+
+.oxy-gallery.oxy-gallery-flex {
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	justify-content: center;
+}
+
+.oxy-gallery-flex .oxy-gallery-item {
+	overflow: hidden;
+	flex: auto;
+
+}
+
+.oxy-gallery-flex .oxy-gallery-item-sizer {
+	position: relative;
+}
+
+.oxy-gallery-flex .oxy-gallery-item-contents {
+	position: absolute;
+	top: 0; bottom: 0; left: 0; right: 0;
+	background-size: cover;
+	margin: 0;
+}
+
+.oxy-gallery-flex .oxy-gallery-item-contents img {
+	width: 100%;
+	height: 100%;
+	opacity: 0;
+}
+
+
+
+/* MASONRY GALLERY */
+
+.oxy-gallery.oxy-gallery-masonry {
+	display: block;
+	overflow: auto;
+}
+
+.oxy-gallery-masonry .oxy-gallery-item {
+	break-inside: avoid;
+	display: block;
+	line-height: 0;
+	position: relative;
+}
+
+.oxy-gallery-masonry figure.oxy-gallery-item-contents {
+	margin: 0;
+}
+
+.oxy-gallery-masonry .oxy-gallery-item .oxy-gallery-item-contents img {
+	max-width: 100%;
+}
+
+.oxy-gallery-masonry .oxy-gallery-item .oxy-gallery-item-contents figcaption {
+	display: none;
+}
+
+/* GRID GALLERY */
+.oxy-gallery-grid .oxy-gallery-item {
+	overflow: hidden;
+	flex: auto;
+	position: relative;
+}
+
+.oxy-gallery-grid .oxy-gallery-item-contents {
+	margin: 0;
+}
+
+.oxy-gallery-grid .oxy-gallery-item-contents img {
+	width: 100%;
+	height: auto;
+}
+
+.oxy-gallery-grid .oxy-gallery-item .oxy-gallery-item-contents figcaption {
+	display: none;
+}</style><style data-element-id="#_gallery-20-131">            #_gallery-20-131.oxy-gallery-flex .oxy-gallery-item {
+                width: calc(33.333% - 10px - 10px);
+                margin: 10px;
+                min-width: 0px;
+                overflow: hidden;
+                flex: auto;
+            }
+
+            #_gallery-20-131.oxy-gallery-flex .oxy-gallery-item-sizer {
+                padding-bottom: 62.50%;
+                position: relative;
+            }
+        
+            #_gallery-20-131.oxy-gallery-captions .oxy-gallery-item .oxy-gallery-item-contents figcaption:not(:empty) {
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                background-color: rgba(0,0,0,0.75); /* caption background color */
+                padding: 1em;
+                color: #ffffff;  /* caption text color */
+                font-weight: bold;
+                -webkit-font-smoothing: antialiased;
+                font-size: 1em;
+                text-align: center;
+                line-height: var(--oxy-small-line-height);
+                /*pointer-events: none;*/
+                transition: 0.3s ease-in-out opacity;
+                display: block;
+            }
+
+        
+            #_gallery-20-131.oxy-gallery-captions .oxy-gallery-item .oxy-gallery-item-contents figcaption:not(:empty) {
+                opacity: 1;
+            }
+
+                    
+            /* hover effects */
+            #_gallery-20-131.oxy-gallery .oxy-gallery-item {
+              opacity: ;
+              transition: 0.3s ease-in-out opacity;
+            }
+
+            #_gallery-20-131.oxy-gallery .oxy-gallery-item:hover {
+              opacity: ;
+            }
+
+        </style>        <div id="_gallery-20-131" class="oxy-gallery oxy-gallery-captions oxy-gallery-flex" >
+        
+                
+                    <a href='https://www.stairs4u.ca/wp-content/uploads/st-1.jpg'  class='oxy-gallery-item'>
+                        <div class='oxy-gallery-item-sizer'>
+
+                            <figure data-bg="https://www.stairs4u.ca/wp-content/uploads/st-1.jpg" class='oxy-gallery-item-contents rocket-lazyload' style=''>
+
+                                <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" data-original-src="https://www.stairs4u.ca/wp-content/uploads/st-1.jpg" data-original-src-width="2000" data-original-src-height="1500" alt="custom stairs slide" data-lazy-src="https://www.stairs4u.ca/wp-content/uploads/st-1.jpg"><noscript><img loading="lazy" src="https://www.stairs4u.ca/wp-content/uploads/st-1.jpg" data-original-src="https://www.stairs4u.ca/wp-content/uploads/st-1.jpg" data-original-src-width="2000" data-original-src-height="1500" alt="custom stairs slide"></noscript>
+                                <figcaption>01</figcaption>
+
+                            </figure>
+
+                        </div>
+                    </a>
+
+                
+                    <a href='https://www.stairs4u.ca/wp-content/uploads/st-2.jpg'  class='oxy-gallery-item'>
+                        <div class='oxy-gallery-item-sizer'>
+
+                            <figure data-bg="https://www.stairs4u.ca/wp-content/uploads/st-2.jpg" class='oxy-gallery-item-contents rocket-lazyload' style=''>
+
+                                <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" data-original-src="https://www.stairs4u.ca/wp-content/uploads/st-2.jpg" data-original-src-width="2000" data-original-src-height="1500" alt="custom stairs slide" data-lazy-src="https://www.stairs4u.ca/wp-content/uploads/st-2.jpg"><noscript><img loading="lazy" src="https://www.stairs4u.ca/wp-content/uploads/st-2.jpg" data-original-src="https://www.stairs4u.ca/wp-content/uploads/st-2.jpg" data-original-src-width="2000" data-original-src-height="1500" alt="custom stairs slide"></noscript>
+                                <figcaption>02</figcaption>
+
+                            </figure>
+
+                        </div>
+                    </a>
+
+                
+                    <a href='https://www.stairs4u.ca/wp-content/uploads/st-3-1.jpg'  class='oxy-gallery-item'>
+                        <div class='oxy-gallery-item-sizer'>
+
+                            <figure data-bg="https://www.stairs4u.ca/wp-content/uploads/st-3-1.jpg" class='oxy-gallery-item-contents rocket-lazyload' style=''>
+
+                                <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" data-original-src="https://www.stairs4u.ca/wp-content/uploads/st-3-1.jpg" data-original-src-width="2000" data-original-src-height="1500" alt="custom stairs slide" data-lazy-src="https://www.stairs4u.ca/wp-content/uploads/st-3-1.jpg"><noscript><img loading="lazy" src="https://www.stairs4u.ca/wp-content/uploads/st-3-1.jpg" data-original-src="https://www.stairs4u.ca/wp-content/uploads/st-3-1.jpg" data-original-src-width="2000" data-original-src-height="1500" alt="custom stairs slide"></noscript>
+                                <figcaption>03</figcaption>
+
+                            </figure>
+
+                        </div>
+                    </a>
+
+                
+                    <a href='https://www.stairs4u.ca/wp-content/uploads/st-3.jpg'  class='oxy-gallery-item'>
+                        <div class='oxy-gallery-item-sizer'>
+
+                            <figure data-bg="https://www.stairs4u.ca/wp-content/uploads/st-3.jpg" class='oxy-gallery-item-contents rocket-lazyload' style=''>
+
+                                <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" data-original-src="https://www.stairs4u.ca/wp-content/uploads/st-3.jpg" data-original-src-width="2000" data-original-src-height="1500" alt="custom stairs slide" data-lazy-src="https://www.stairs4u.ca/wp-content/uploads/st-3.jpg"><noscript><img loading="lazy" src="https://www.stairs4u.ca/wp-content/uploads/st-3.jpg" data-original-src="https://www.stairs4u.ca/wp-content/uploads/st-3.jpg" data-original-src-width="2000" data-original-src-height="1500" alt="custom stairs slide"></noscript>
+                                <figcaption>04</figcaption>
+
+                            </figure>
+
+                        </div>
+                    </a>
+
+                
+                    <a href='https://www.stairs4u.ca/wp-content/uploads/st-4.jpg'  class='oxy-gallery-item'>
+                        <div class='oxy-gallery-item-sizer'>
+
+                            <figure data-bg="https://www.stairs4u.ca/wp-content/uploads/st-4.jpg" class='oxy-gallery-item-contents rocket-lazyload' style=''>
+
+                                <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" data-original-src="https://www.stairs4u.ca/wp-content/uploads/st-4.jpg" data-original-src-width="2000" data-original-src-height="1500" alt="custom stairs slide" data-lazy-src="https://www.stairs4u.ca/wp-content/uploads/st-4.jpg"><noscript><img loading="lazy" src="https://www.stairs4u.ca/wp-content/uploads/st-4.jpg" data-original-src="https://www.stairs4u.ca/wp-content/uploads/st-4.jpg" data-original-src-width="2000" data-original-src-height="1500" alt="custom stairs slide"></noscript>
+                                <figcaption>05</figcaption>
+
+                            </figure>
+
+                        </div>
+                    </a>
+
+                
+                    <a href='https://www.stairs4u.ca/wp-content/uploads/st-6.jpg'  class='oxy-gallery-item'>
+                        <div class='oxy-gallery-item-sizer'>
+
+                            <figure data-bg="https://www.stairs4u.ca/wp-content/uploads/st-6.jpg" class='oxy-gallery-item-contents rocket-lazyload' style=''>
+
+                                <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" data-original-src="https://www.stairs4u.ca/wp-content/uploads/st-6.jpg" data-original-src-width="2000" data-original-src-height="1500" alt="custom stairs slide" data-lazy-src="https://www.stairs4u.ca/wp-content/uploads/st-6.jpg"><noscript><img loading="lazy" src="https://www.stairs4u.ca/wp-content/uploads/st-6.jpg" data-original-src="https://www.stairs4u.ca/wp-content/uploads/st-6.jpg" data-original-src-width="2000" data-original-src-height="1500" alt="custom stairs slide"></noscript>
+                                <figcaption>06</figcaption>
+
+                            </figure>
+
+                        </div>
+                    </a>
+
+                
+                    <a href='https://www.stairs4u.ca/wp-content/uploads/st-11a.jpg'  class='oxy-gallery-item'>
+                        <div class='oxy-gallery-item-sizer'>
+
+                            <figure data-bg="https://www.stairs4u.ca/wp-content/uploads/st-11a.jpg" class='oxy-gallery-item-contents rocket-lazyload' style=''>
+
+                                <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" data-original-src="https://www.stairs4u.ca/wp-content/uploads/st-11a.jpg" data-original-src-width="2000" data-original-src-height="1500" alt="custom stairs slide" data-lazy-src="https://www.stairs4u.ca/wp-content/uploads/st-11a.jpg"><noscript><img loading="lazy" src="https://www.stairs4u.ca/wp-content/uploads/st-11a.jpg" data-original-src="https://www.stairs4u.ca/wp-content/uploads/st-11a.jpg" data-original-src-width="2000" data-original-src-height="1500" alt="custom stairs slide"></noscript>
+                                <figcaption>07</figcaption>
+
+                            </figure>
+
+                        </div>
+                    </a>
+
+                
+                    <a href='https://www.stairs4u.ca/wp-content/uploads/st-10a.jpg'  class='oxy-gallery-item'>
+                        <div class='oxy-gallery-item-sizer'>
+
+                            <figure data-bg="https://www.stairs4u.ca/wp-content/uploads/st-10a.jpg" class='oxy-gallery-item-contents rocket-lazyload' style=''>
+
+                                <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" data-original-src="https://www.stairs4u.ca/wp-content/uploads/st-10a.jpg" data-original-src-width="2000" data-original-src-height="1500" alt="custom stairs slide" data-lazy-src="https://www.stairs4u.ca/wp-content/uploads/st-10a.jpg"><noscript><img loading="lazy" src="https://www.stairs4u.ca/wp-content/uploads/st-10a.jpg" data-original-src="https://www.stairs4u.ca/wp-content/uploads/st-10a.jpg" data-original-src-width="2000" data-original-src-height="1500" alt="custom stairs slide"></noscript>
+                                <figcaption>08</figcaption>
+
+                            </figure>
+
+                        </div>
+                    </a>
+
+                
+                    <a href='https://www.stairs4u.ca/wp-content/uploads/st-9a.jpg'  class='oxy-gallery-item'>
+                        <div class='oxy-gallery-item-sizer'>
+
+                            <figure data-bg="https://www.stairs4u.ca/wp-content/uploads/st-9a.jpg" class='oxy-gallery-item-contents rocket-lazyload' style=''>
+
+                                <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" data-original-src="https://www.stairs4u.ca/wp-content/uploads/st-9a.jpg" data-original-src-width="2000" data-original-src-height="1500" alt="custom stairs slide" data-lazy-src="https://www.stairs4u.ca/wp-content/uploads/st-9a.jpg"><noscript><img loading="lazy" src="https://www.stairs4u.ca/wp-content/uploads/st-9a.jpg" data-original-src="https://www.stairs4u.ca/wp-content/uploads/st-9a.jpg" data-original-src-width="2000" data-original-src-height="1500" alt="custom stairs slide"></noscript>
+                                <figcaption>09</figcaption>
+
+                            </figure>
+
+                        </div>
+                    </a>
+
+                
+                    <a href='https://www.stairs4u.ca/wp-content/uploads/st-8a.jpg'  class='oxy-gallery-item'>
+                        <div class='oxy-gallery-item-sizer'>
+
+                            <figure data-bg="https://www.stairs4u.ca/wp-content/uploads/st-8a.jpg" class='oxy-gallery-item-contents rocket-lazyload' style=''>
+
+                                <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" data-original-src="https://www.stairs4u.ca/wp-content/uploads/st-8a.jpg" data-original-src-width="2000" data-original-src-height="1500" alt="custom stairs slide" data-lazy-src="https://www.stairs4u.ca/wp-content/uploads/st-8a.jpg"><noscript><img loading="lazy" src="https://www.stairs4u.ca/wp-content/uploads/st-8a.jpg" data-original-src="https://www.stairs4u.ca/wp-content/uploads/st-8a.jpg" data-original-src-width="2000" data-original-src-height="1500" alt="custom stairs slide"></noscript>
+                                <figcaption>10</figcaption>
+
+                            </figure>
+
+                        </div>
+                    </a>
+
+                
+                    <a href='https://www.stairs4u.ca/wp-content/uploads/st-7a.jpg'  class='oxy-gallery-item'>
+                        <div class='oxy-gallery-item-sizer'>
+
+                            <figure data-bg="https://www.stairs4u.ca/wp-content/uploads/st-7a.jpg" class='oxy-gallery-item-contents rocket-lazyload' style=''>
+
+                                <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" data-original-src="https://www.stairs4u.ca/wp-content/uploads/st-7a.jpg" data-original-src-width="2000" data-original-src-height="1500" alt="custom stairs slide" data-lazy-src="https://www.stairs4u.ca/wp-content/uploads/st-7a.jpg"><noscript><img loading="lazy" src="https://www.stairs4u.ca/wp-content/uploads/st-7a.jpg" data-original-src="https://www.stairs4u.ca/wp-content/uploads/st-7a.jpg" data-original-src-width="2000" data-original-src-height="1500" alt="custom stairs slide"></noscript>
+                                <figcaption>11</figcaption>
+
+                            </figure>
+
+                        </div>
+                    </a>
+
+                
+                    <a href='https://www.stairs4u.ca/wp-content/uploads/st-12a.jpg'  class='oxy-gallery-item'>
+                        <div class='oxy-gallery-item-sizer'>
+
+                            <figure data-bg="https://www.stairs4u.ca/wp-content/uploads/st-12a.jpg" class='oxy-gallery-item-contents rocket-lazyload' style=''>
+
+                                <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" data-original-src="https://www.stairs4u.ca/wp-content/uploads/st-12a.jpg" data-original-src-width="2000" data-original-src-height="1500" alt="custom stairs slide" data-lazy-src="https://www.stairs4u.ca/wp-content/uploads/st-12a.jpg"><noscript><img loading="lazy" src="https://www.stairs4u.ca/wp-content/uploads/st-12a.jpg" data-original-src="https://www.stairs4u.ca/wp-content/uploads/st-12a.jpg" data-original-src-width="2000" data-original-src-height="1500" alt="custom stairs slide"></noscript>
+                                <figcaption>12</figcaption>
+
+                            </figure>
+
+                        </div>
+                    </a>
+
+                
+                </div>
+                        <script type="text/rocketlazyloadscript" data-rocket-type="text/javascript">window.addEventListener('DOMContentLoaded', function() {
+                    document.addEventListener("oxygenVSBInitGalleryJs_gallery-20-131",function(){
+                        if(jQuery('#_gallery-20-131').photoSwipe) {
+                            jQuery('#_gallery-20-131').photoSwipe('.oxy-gallery-item-contents');
+                        }
+                    },false);
+                    jQuery(document).ready(function() {
+                        let event = new Event('oxygenVSBInitGalleryJs_gallery-20-131');
+                        document.dispatchEvent(event);
+                    });
+                });</script>
+            </div></section><section id="section-21-131" class=" ct-section" ><div  class="ct-section-inner-wrap"><h2 id="headline-22-131" class="ct-headline">VIEW MORE GALLERIES</h2><div id="div_block-24-131" class="ct-div-block " ><a id="div_block-25-131" class="ct-link" href="https://www.stairs4u.ca/toronto-custom-stairs/glass-railings-gallery/"   ><img  id="image-26-131" alt="glass railings gallery" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" class="ct-image" data-lazy-srcset="https://www.stairs4u.ca/wp-content/uploads/gallery-gl.jpg 881w, https://www.stairs4u.ca/wp-content/uploads/gallery-gl-225x300.jpg 225w, https://www.stairs4u.ca/wp-content/uploads/gallery-gl-768x1024.jpg 768w" data-lazy-sizes="(max-width: 881px) 100vw, 881px" data-lazy-src="https://www.stairs4u.ca/wp-content/uploads/gallery-gl.jpg" /><noscript><img  id="image-26-131" alt="glass railings gallery" src="https://www.stairs4u.ca/wp-content/uploads/gallery-gl.jpg" class="ct-image" srcset="https://www.stairs4u.ca/wp-content/uploads/gallery-gl.jpg 881w, https://www.stairs4u.ca/wp-content/uploads/gallery-gl-225x300.jpg 225w, https://www.stairs4u.ca/wp-content/uploads/gallery-gl-768x1024.jpg 768w" sizes="(max-width: 881px) 100vw, 881px" /></noscript><h2 id="headline-32-131" class="ct-headline">GLASS <br>RAILINGS<br></h2></a><a id="div_block-38-131" class="ct-link" href="https://www.stairs4u.ca/toronto-custom-stairs/railings-gallery/"   ><img  id="image-39-131" alt="traditional railings gallery" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" class="ct-image" data-lazy-srcset="https://www.stairs4u.ca/wp-content/uploads/gallery-tr.jpg 881w, https://www.stairs4u.ca/wp-content/uploads/gallery-tr-225x300.jpg 225w, https://www.stairs4u.ca/wp-content/uploads/gallery-tr-768x1024.jpg 768w" data-lazy-sizes="(max-width: 881px) 100vw, 881px" data-lazy-src="https://www.stairs4u.ca/wp-content/uploads/gallery-tr.jpg" /><noscript><img  id="image-39-131" alt="traditional railings gallery" src="https://www.stairs4u.ca/wp-content/uploads/gallery-tr.jpg" class="ct-image" srcset="https://www.stairs4u.ca/wp-content/uploads/gallery-tr.jpg 881w, https://www.stairs4u.ca/wp-content/uploads/gallery-tr-225x300.jpg 225w, https://www.stairs4u.ca/wp-content/uploads/gallery-tr-768x1024.jpg 768w" sizes="(max-width: 881px) 100vw, 881px" /></noscript><h2 id="headline-40-131" class="ct-headline">TRADITIONAL <br>RAILINGS<br></h2></a><a id="div_block-41-131" class="ct-link" href="https://www.stairs4u.ca/toronto-custom-stairs/before-after-gallery/"   ><img  id="image-42-131" alt="custom stairs before and after gallery" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" class="ct-image" data-lazy-srcset="https://www.stairs4u.ca/wp-content/uploads/gallery-ba.jpg 881w, https://www.stairs4u.ca/wp-content/uploads/gallery-ba-225x300.jpg 225w, https://www.stairs4u.ca/wp-content/uploads/gallery-ba-768x1024.jpg 768w" data-lazy-sizes="(max-width: 881px) 100vw, 881px" data-lazy-src="https://www.stairs4u.ca/wp-content/uploads/gallery-ba.jpg" /><noscript><img  id="image-42-131" alt="custom stairs before and after gallery" src="https://www.stairs4u.ca/wp-content/uploads/gallery-ba.jpg" class="ct-image" srcset="https://www.stairs4u.ca/wp-content/uploads/gallery-ba.jpg 881w, https://www.stairs4u.ca/wp-content/uploads/gallery-ba-225x300.jpg 225w, https://www.stairs4u.ca/wp-content/uploads/gallery-ba-768x1024.jpg 768w" sizes="(max-width: 881px) 100vw, 881px" /></noscript><h2 id="headline-43-131" class="ct-headline">BRFORE<br>&amp; AFTER<br></h2></a><a id="link-44-131" class="ct-link" href="https://www.stairs4u.ca/toronto-custom-stairs/led-lit-stairs/"   ><img  id="image-45-131" alt="View led-lit stairs gallery" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" class="ct-image" data-lazy-srcset="https://www.stairs4u.ca/wp-content/uploads/led-gallery-link-img.jpg 881w, https://www.stairs4u.ca/wp-content/uploads/led-gallery-link-img-225x300.jpg 225w, https://www.stairs4u.ca/wp-content/uploads/led-gallery-link-img-768x1024.jpg 768w" data-lazy-sizes="(max-width: 881px) 100vw, 881px" data-lazy-src="https://www.stairs4u.ca/wp-content/uploads/led-gallery-link-img.jpg" /><noscript><img  id="image-45-131" alt="View led-lit stairs gallery" src="https://www.stairs4u.ca/wp-content/uploads/led-gallery-link-img.jpg" class="ct-image" srcset="https://www.stairs4u.ca/wp-content/uploads/led-gallery-link-img.jpg 881w, https://www.stairs4u.ca/wp-content/uploads/led-gallery-link-img-225x300.jpg 225w, https://www.stairs4u.ca/wp-content/uploads/led-gallery-link-img-768x1024.jpg 768w" sizes="(max-width: 881px) 100vw, 881px" /></noscript><h2 id="headline-46-131" class="ct-headline">LED <br>LIGHTS<br></h2></a></div></div></section></main><footer id="section-14-92" class=" ct-section" ><div class="ct-section-inner-wrap"><div id="div_block-61-92" class="ct-div-block" ><div id="div_block-18-92" class="ct-div-block" ><img  id="image-23-92" alt="Stairs for you logo" src="https://www.stairs4u.ca/wp-content/uploads/S4U-Logo.png" class="ct-image" srcset="https://www.stairs4u.ca/wp-content/uploads/S4U-Logo.png 510w, https://www.stairs4u.ca/wp-content/uploads/S4U-Logo-300x42.png 300w" sizes="(max-width: 510px) 100vw, 510px"  width="255" height="36"/><div id="text_block-24-92" class="ct-text-block" >2408 Industrial Street<br>Burlington, ON L7P 1A5 <br><br><span id="span-27-92" class="ct-span yellow" >Office:</span> <a id="span-103-92" class="ct-link-text" href="tel:6477829827" target="_self"  >647.782.9827</a><br><span id="span-31-92" class="ct-span yellow" >Cell.:</span> <a id="span-108-92" class="ct-link-text" href="tel:4168896544" target="_self"  >416.889.6544</a><br><span id="span-34-92" class="ct-span yellow" >Email:</span> <a id="span-114-92" class="ct-link-text" href="mailto:stairs4u.ca@gmail.com" target="_self"  >stairs4u.ca@gmail.com</a></div></div><div id="div_block-19-92" class="ct-div-block" ><div id="div_block-88-92" class="ct-div-block" ><a id="link-117-92" class="ct-link" href="https://homestars.com/companies/2801902-stairs4u" target="_blank"  ><img id="image-37-92" alt="HomeStars white" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20125%20103'%3E%3C/svg%3E" class="ct-image" srcset="" data-lazy-sizes="(max-width: 250px) 100vw, 250px"  width="125" height="103" data-lazy-src="https://www.stairs4u.ca/wp-content/uploads/HomeStars-white.png"/><noscript><img loading="lazy" id="image-37-92" alt="HomeStars white" src="https://www.stairs4u.ca/wp-content/uploads/HomeStars-white.png" class="ct-image" srcset="" sizes="(max-width: 250px) 100vw, 250px"  width="125" height="103"/></noscript></a><a id="div_block-39-92" class="ct-link" href="https://www.instagram.com/stairs4u.ca/" target="_blank"  ><div id="fancy_icon-40-92" class="ct-fancy-icon" ><svg id="svg-fancy_icon-40-92"><use xlink:href="#FontAwesomeicon-instagram"></use></svg></div><div id="text_block-41-92" class="ct-text-block" >Instagram</div></a><a id="link-51-92" class="ct-link" href="https://www.youtube.com/@stairs4uteam117" target="_blank"  ><div id="fancy_icon-52-92" class="ct-fancy-icon" ><svg id="svg-fancy_icon-52-92"><use xlink:href="#FontAwesomeicon-youtube-square"></use></svg></div><div id="text_block-53-92" class="ct-text-block" >Youtube<br></div></a><a id="link-54-92" class="ct-link" href="https://www.facebook.com/stairs4u.ca/" target="_blank"  ><div id="fancy_icon-55-92" class="ct-fancy-icon" ><svg id="svg-fancy_icon-55-92"><use xlink:href="#FontAwesomeicon-facebook-square"></use></svg></div><div id="text_block-56-92" class="ct-text-block" >Facebook<br></div></a></div></div><div id="div_block-20-92" class="ct-div-block" ><nav id="_nav_menu-59-92" class="oxy-nav-menu oxy-nav-menu-dropdowns oxy-nav-menu-dropdown-arrow oxy-nav-menu-vertical" ><div class='oxy-menu-toggle'><div class='oxy-nav-menu-hamburger-wrap'><div class='oxy-nav-menu-hamburger'><div class='oxy-nav-menu-hamburger-line'></div><div class='oxy-nav-menu-hamburger-line'></div><div class='oxy-nav-menu-hamburger-line'></div></div></div></div><div class="menu-footer-navigation-container"><ul id="menu-footer-navigation" class="oxy-nav-menu-list"><li id="menu-item-87" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home menu-item-87"><a href="https://www.stairs4u.ca/">HOME</a></li>
+<li id="menu-item-88" class="menu-item menu-item-type-post_type menu-item-object-page current-page-ancestor menu-item-88"><a href="https://www.stairs4u.ca/toronto-custom-stairs">PORTFOLIO</a></li>
+<li id="menu-item-89" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-89"><a href="https://www.stairs4u.ca/toronto-stairs-flooring">PRODUCTS</a></li>
+<li id="menu-item-90" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-90"><a href="https://www.stairs4u.ca/about-us">ABOUT US</a></li>
+<li id="menu-item-91" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-91"><a href="https://www.stairs4u.ca/contact">CONTACT</a></li>
+</ul></div></nav></div><div id="div_block-21-92" class="ct-div-block" ><img id="image-60-92" alt="Stairs4U Store" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20569%20321'%3E%3C/svg%3E" class="ct-image" data-lazy-srcset="https://www.stairs4u.ca/wp-content/uploads/Stairs4U-Store.jpg 1138w, https://www.stairs4u.ca/wp-content/uploads/Stairs4U-Store-300x170.jpg 300w, https://www.stairs4u.ca/wp-content/uploads/Stairs4U-Store-1024x579.jpg 1024w, https://www.stairs4u.ca/wp-content/uploads/Stairs4U-Store-768x434.jpg 768w" data-lazy-sizes="(max-width: 1138px) 100vw, 1138px"  width="569" height="321" data-lazy-src="https://www.stairs4u.ca/wp-content/uploads/Stairs4U-Store.jpg"/><noscript><img loading="lazy" id="image-60-92" alt="Stairs4U Store" src="https://www.stairs4u.ca/wp-content/uploads/Stairs4U-Store.jpg" class="ct-image" srcset="https://www.stairs4u.ca/wp-content/uploads/Stairs4U-Store.jpg 1138w, https://www.stairs4u.ca/wp-content/uploads/Stairs4U-Store-300x170.jpg 300w, https://www.stairs4u.ca/wp-content/uploads/Stairs4U-Store-1024x579.jpg 1024w, https://www.stairs4u.ca/wp-content/uploads/Stairs4U-Store-768x434.jpg 768w" sizes="(max-width: 1138px) 100vw, 1138px"  width="569" height="321"/></noscript></div></div><div id="div_block-96-92" class="ct-div-block" ><div id="code_block-98-92" class="ct-code-block" ><p class="copyright">Copyright &copy; 2026 STAIRS4U - Toronto Custom Stairs. All rights reserved. Powered by <a class="the-link" target="_blank" title="Milton website design" href="https://www.77webz.com">77WEBZ<a/></p></div></div></div></footer>	<!-- WP_FOOTER -->
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/twentytwentythree/*","/wp-content/themes/oxygen-is-not-a-theme/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Stairs4U",
+  "image": "https://www.stairs4u.ca/wp-content/uploads/S4U.jpg",
+  "@id": "",
+  "url": "https://www.stairs4u.ca/",
+  "telephone": "416.889.6544",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "2408 Industrial Street",
+    "addressLocality": "Burlington",
+    "addressRegion": "ON",
+    "postalCode": "L7P 1A5",
+    "addressCountry": "CA"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 43.3517246,
+    "longitude": -79.8099324
+  },
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ,
+    "opens": "09:00",
+    "closes": "17:00"
+  } 
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  "name": "STAIRS4U",
+  "image": "https://stairs4u.ca/common/img/logo.png",
+  "@id": "",
+  "url": "",
+  "telephone": "",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "5125 Harvester Road #12",
+    "addressLocality": "Burlington",
+    "addressRegion": "ON",
+    "postalCode": "L7L 6A2",
+    "addressCountry": "CA"
+  },
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+    ],
+    "opens": "07:30",
+    "closes": "17:00"
+  }
+}
+</script><script type="text/rocketlazyloadscript">window.addEventListener('DOMContentLoaded', function() {jQuery(document).on('click','a[href*="#"]',function(t){if(jQuery(t.target).closest('.wc-tabs').length>0){return}if(jQuery(this).is('[href="#"]')||jQuery(this).is('[href="#0"]')||jQuery(this).is('[href*="replytocom"]')){return};if(location.pathname.replace(/^\//,"")==this.pathname.replace(/^\//,"")&&location.hostname==this.hostname){var e=jQuery(this.hash);(e=e.length?e:jQuery("[name="+this.hash.slice(1)+"]")).length&&(t.preventDefault(),jQuery("html, body").animate({scrollTop:e.offset().top-0},400))}});});</script><style>.ct-FontAwesomeicon-facebook-square{width:0.85714285714286em}</style>
+<style>.ct-FontAwesomeicon-youtube-square{width:0.85714285714286em}</style>
+<style>.ct-FontAwesomeicon-instagram{width:0.85714285714286em}</style>
+<?xml version="1.0"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="position: absolute; width: 0; height: 0; overflow: hidden;" version="1.1"><defs><symbol id="FontAwesomeicon-chevron-down" viewBox="0 0 28 28"><title>chevron-down</title><path d="M26.297 12.625l-11.594 11.578c-0.391 0.391-1.016 0.391-1.406 0l-11.594-11.578c-0.391-0.391-0.391-1.031 0-1.422l2.594-2.578c0.391-0.391 1.016-0.391 1.406 0l8.297 8.297 8.297-8.297c0.391-0.391 1.016-0.391 1.406 0l2.594 2.578c0.391 0.391 0.391 1.031 0 1.422z"/></symbol><symbol id="FontAwesomeicon-facebook-square" viewBox="0 0 24 28"><title>facebook-square</title><path d="M19.5 2c2.484 0 4.5 2.016 4.5 4.5v15c0 2.484-2.016 4.5-4.5 4.5h-2.938v-9.297h3.109l0.469-3.625h-3.578v-2.312c0-1.047 0.281-1.75 1.797-1.75l1.906-0.016v-3.234c-0.328-0.047-1.469-0.141-2.781-0.141-2.766 0-4.672 1.687-4.672 4.781v2.672h-3.125v3.625h3.125v9.297h-8.313c-2.484 0-4.5-2.016-4.5-4.5v-15c0-2.484 2.016-4.5 4.5-4.5h15z"/></symbol><symbol id="FontAwesomeicon-youtube-square" viewBox="0 0 24 28"><title>youtube-square</title><path d="M14.359 20.359v-2.453c0-0.516-0.156-0.781-0.453-0.781-0.172 0-0.344 0.078-0.516 0.25v3.5c0.172 0.172 0.344 0.25 0.516 0.25 0.297 0 0.453-0.25 0.453-0.766zM17.234 18.453h1.031v-0.531c0-0.531-0.172-0.797-0.516-0.797s-0.516 0.266-0.516 0.797v0.531zM8.313 14.297v1.094h-1.25v6.609h-1.156v-6.609h-1.219v-1.094h3.625zM11.453 16.266v5.734h-1.047v-0.625c-0.406 0.469-0.797 0.703-1.188 0.703-0.328 0-0.562-0.141-0.656-0.438-0.063-0.172-0.094-0.438-0.094-0.844v-4.531h1.031v4.219c0 0.234 0 0.375 0.016 0.406 0.016 0.156 0.094 0.234 0.234 0.234 0.219 0 0.422-0.156 0.656-0.484v-4.375h1.047zM15.391 18v2.281c0 0.516-0.031 0.906-0.109 1.141-0.125 0.438-0.406 0.656-0.828 0.656-0.359 0-0.719-0.219-1.062-0.641v0.562h-1.047v-7.703h1.047v2.516c0.328-0.406 0.688-0.625 1.062-0.625 0.422 0 0.703 0.219 0.828 0.656 0.078 0.234 0.109 0.609 0.109 1.156zM19.313 20.016v0.141c0 0.344-0.016 0.562-0.031 0.672-0.031 0.234-0.109 0.438-0.234 0.625-0.281 0.422-0.719 0.625-1.25 0.625-0.547 0-0.969-0.203-1.266-0.594-0.219-0.281-0.328-0.734-0.328-1.344v-2.016c0-0.609 0.094-1.047 0.313-1.344 0.297-0.391 0.719-0.594 1.25-0.594 0.516 0 0.938 0.203 1.219 0.594 0.219 0.297 0.328 0.734 0.328 1.344v1.188h-2.078v1.016c0 0.531 0.172 0.797 0.531 0.797 0.25 0 0.406-0.141 0.469-0.406 0-0.063 0.016-0.297 0.016-0.703h1.062zM12.266 7.141v2.438c0 0.531-0.172 0.797-0.5 0.797-0.344 0-0.5-0.266-0.5-0.797v-2.438c0-0.531 0.156-0.812 0.5-0.812 0.328 0 0.5 0.281 0.5 0.812zM20.594 18.281v0c0-1.344 0-2.766-0.297-4.062-0.219-0.922-0.969-1.594-1.859-1.687-2.125-0.234-4.281-0.234-6.438-0.234-2.141 0-4.297 0-6.422 0.234-0.906 0.094-1.656 0.766-1.859 1.687-0.297 1.297-0.313 2.719-0.313 4.062v0c0 1.328 0 2.75 0.313 4.062 0.203 0.906 0.953 1.578 1.844 1.687 2.141 0.234 4.297 0.234 6.438 0.234s4.297 0 6.438-0.234c0.891-0.109 1.641-0.781 1.844-1.687 0.313-1.313 0.313-2.734 0.313-4.062zM8.797 8.109l1.406-4.625h-1.172l-0.797 3.047-0.828-3.047h-1.219c0.234 0.719 0.5 1.437 0.734 2.156 0.375 1.094 0.609 1.906 0.719 2.469v3.141h1.156v-3.141zM13.312 9.375v-2.031c0-0.609-0.109-1.062-0.328-1.359-0.297-0.391-0.703-0.594-1.219-0.594-0.531 0-0.938 0.203-1.219 0.594-0.219 0.297-0.328 0.75-0.328 1.359v2.031c0 0.609 0.109 1.062 0.328 1.359 0.281 0.391 0.688 0.594 1.219 0.594 0.516 0 0.922-0.203 1.219-0.594 0.219-0.281 0.328-0.75 0.328-1.359zM16.141 11.25h1.047v-5.781h-1.047v4.422c-0.234 0.328-0.453 0.484-0.656 0.484-0.141 0-0.234-0.078-0.25-0.25-0.016-0.031-0.016-0.156-0.016-0.406v-4.25h-1.047v4.578c0 0.406 0.031 0.672 0.094 0.859 0.109 0.281 0.344 0.422 0.672 0.422 0.391 0 0.781-0.234 1.203-0.703v0.625zM24 6.5v15c0 2.484-2.016 4.5-4.5 4.5h-15c-2.484 0-4.5-2.016-4.5-4.5v-15c0-2.484 2.016-4.5 4.5-4.5h15c2.484 0 4.5 2.016 4.5 4.5z"/></symbol><symbol id="FontAwesomeicon-instagram" viewBox="0 0 24 28"><title>instagram</title><path d="M16 14c0-2.203-1.797-4-4-4s-4 1.797-4 4 1.797 4 4 4 4-1.797 4-4zM18.156 14c0 3.406-2.75 6.156-6.156 6.156s-6.156-2.75-6.156-6.156 2.75-6.156 6.156-6.156 6.156 2.75 6.156 6.156zM19.844 7.594c0 0.797-0.641 1.437-1.437 1.437s-1.437-0.641-1.437-1.437 0.641-1.437 1.437-1.437 1.437 0.641 1.437 1.437zM12 4.156c-1.75 0-5.5-0.141-7.078 0.484-0.547 0.219-0.953 0.484-1.375 0.906s-0.688 0.828-0.906 1.375c-0.625 1.578-0.484 5.328-0.484 7.078s-0.141 5.5 0.484 7.078c0.219 0.547 0.484 0.953 0.906 1.375s0.828 0.688 1.375 0.906c1.578 0.625 5.328 0.484 7.078 0.484s5.5 0.141 7.078-0.484c0.547-0.219 0.953-0.484 1.375-0.906s0.688-0.828 0.906-1.375c0.625-1.578 0.484-5.328 0.484-7.078s0.141-5.5-0.484-7.078c-0.219-0.547-0.484-0.953-0.906-1.375s-0.828-0.688-1.375-0.906c-1.578-0.625-5.328-0.484-7.078-0.484zM24 14c0 1.656 0.016 3.297-0.078 4.953-0.094 1.922-0.531 3.625-1.937 5.031s-3.109 1.844-5.031 1.937c-1.656 0.094-3.297 0.078-4.953 0.078s-3.297 0.016-4.953-0.078c-1.922-0.094-3.625-0.531-5.031-1.937s-1.844-3.109-1.937-5.031c-0.094-1.656-0.078-3.297-0.078-4.953s-0.016-3.297 0.078-4.953c0.094-1.922 0.531-3.625 1.937-5.031s3.109-1.844 5.031-1.937c1.656-0.094 3.297-0.078 4.953-0.078s3.297-0.016 4.953 0.078c1.922 0.094 3.625 0.531 5.031 1.937s1.844 3.109 1.937 5.031c0.094 1.656 0.078 3.297 0.078 4.953z"/></symbol></defs></svg><?xml version="1.0"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="position: absolute; width: 0; height: 0; overflow: hidden;" version="1.1"><defs><symbol id="Lineariconsicon-cross-circle" viewBox="0 0 20 20"><title>cross-circle</title><path class="path1" d="M14.332 14.126l-4.080-3.626 4.080-3.626c0.206-0.183 0.225-0.499 0.042-0.706s-0.499-0.225-0.706-0.042l-4.168 3.705-4.168-3.705c-0.206-0.183-0.522-0.165-0.706 0.042s-0.165 0.522 0.042 0.706l4.080 3.626-4.080 3.626c-0.206 0.183-0.225 0.499-0.042 0.706 0.099 0.111 0.236 0.168 0.374 0.168 0.118 0 0.237-0.042 0.332-0.126l4.168-3.705 4.168 3.705c0.095 0.085 0.214 0.126 0.332 0.126 0.138 0 0.275-0.057 0.374-0.168 0.183-0.206 0.165-0.522-0.042-0.706z"/><path class="path2" d="M9.5 20c-2.538 0-4.923-0.988-6.718-2.782s-2.782-4.18-2.782-6.717c0-2.538 0.988-4.923 2.782-6.718s4.18-2.783 6.718-2.783c2.538 0 4.923 0.988 6.718 2.783s2.782 4.18 2.782 6.718-0.988 4.923-2.782 6.717c-1.794 1.794-4.18 2.782-6.718 2.782zM9.5 2c-4.687 0-8.5 3.813-8.5 8.5s3.813 8.5 8.5 8.5 8.5-3.813 8.5-8.5-3.813-8.5-8.5-8.5z"/></symbol><symbol id="Lineariconsicon-text-align-justify" viewBox="0 0 20 20"><title>text-align-justify</title><path class="path1" d="M17.5 5h-15c-0.276 0-0.5-0.224-0.5-0.5s0.224-0.5 0.5-0.5h15c0.276 0 0.5 0.224 0.5 0.5s-0.224 0.5-0.5 0.5z"/><path class="path2" d="M17.5 8h-15c-0.276 0-0.5-0.224-0.5-0.5s0.224-0.5 0.5-0.5h15c0.276 0 0.5 0.224 0.5 0.5s-0.224 0.5-0.5 0.5z"/><path class="path3" d="M17.5 11h-15c-0.276 0-0.5-0.224-0.5-0.5s0.224-0.5 0.5-0.5h15c0.276 0 0.5 0.224 0.5 0.5s-0.224 0.5-0.5 0.5z"/><path class="path4" d="M17.5 14h-15c-0.276 0-0.5-0.224-0.5-0.5s0.224-0.5 0.5-0.5h15c0.276 0 0.5 0.224 0.5 0.5s-0.224 0.5-0.5 0.5z"/><path class="path5" d="M17.5 17h-15c-0.276 0-0.5-0.224-0.5-0.5s0.224-0.5 0.5-0.5h15c0.276 0 0.5 0.224 0.5 0.5s-0.224 0.5-0.5 0.5z"/></symbol></defs></svg>
+        <script type="text/javascript">window.addEventListener('DOMContentLoaded', function() {
+
+            function oxygen_init_pro_menu() {
+                jQuery('.oxy-pro-menu-container').each(function(){
+                    
+                    // dropdowns
+                    var menu = jQuery(this),
+                        animation = menu.data('oxy-pro-menu-dropdown-animation'),
+                        animationDuration = menu.data('oxy-pro-menu-dropdown-animation-duration');
+                    
+                    jQuery('.sub-menu', menu).attr('data-aos',animation);
+                    jQuery('.sub-menu', menu).attr('data-aos-duration',animationDuration*1000);
+
+                    oxygen_offcanvas_menu_init(menu);
+                    jQuery(window).resize(function(){
+                        oxygen_offcanvas_menu_init(menu);
+                    });
+
+                    // let certain CSS rules know menu being initialized
+                    // "10" timeout is extra just in case, "0" would be enough
+                    setTimeout(function() {menu.addClass('oxy-pro-menu-init');}, 10);
+                });
+            }
+
+            jQuery(document).ready(oxygen_init_pro_menu);
+            document.addEventListener('oxygen-ajax-element-loaded', oxygen_init_pro_menu, false);
+            
+            let proMenuMouseDown = false;
+
+            jQuery(".oxygen-body")
+            .on("mousedown", '.oxy-pro-menu-show-dropdown:not(.oxy-pro-menu-open-container) .menu-item-has-children', function(e) {
+                proMenuMouseDown = true;
+            })
+
+            .on("mouseup", '.oxy-pro-menu-show-dropdown:not(.oxy-pro-menu-open-container) .menu-item-has-children', function(e) {
+                proMenuMouseDown = false;
+            })
+
+            .on('mouseenter focusin', '.oxy-pro-menu-show-dropdown:not(.oxy-pro-menu-open-container) .menu-item-has-children', function(e) {
+                if( proMenuMouseDown ) return;
+                
+                var subMenu = jQuery(this).children('.sub-menu');
+                subMenu.addClass('aos-animate oxy-pro-menu-dropdown-animating').removeClass('sub-menu-left');
+
+                var duration = jQuery(this).parents('.oxy-pro-menu-container').data('oxy-pro-menu-dropdown-animation-duration');
+
+                setTimeout(function() {subMenu.removeClass('oxy-pro-menu-dropdown-animating')}, duration*1000);
+
+                var offset = subMenu.offset(),
+                    width = subMenu.width(),
+                    docWidth = jQuery(window).width();
+
+                    if (offset.left+width > docWidth) {
+                        subMenu.addClass('sub-menu-left');
+                    }
+            })
+            
+            .on('mouseleave focusout', '.oxy-pro-menu-show-dropdown .menu-item-has-children', function( e ) {
+                if( jQuery(this).is(':hover') ) return;
+
+                jQuery(this).children('.sub-menu').removeClass('aos-animate');
+
+                var subMenu = jQuery(this).children('.sub-menu');
+                //subMenu.addClass('oxy-pro-menu-dropdown-animating-out');
+
+                var duration = jQuery(this).parents('.oxy-pro-menu-container').data('oxy-pro-menu-dropdown-animation-duration');
+                setTimeout(function() {subMenu.removeClass('oxy-pro-menu-dropdown-animating-out')}, duration*1000);
+            })
+
+            // open icon click
+            .on('click', '.oxy-pro-menu-mobile-open-icon', function() {    
+                var menu = jQuery(this).parents('.oxy-pro-menu');
+                // off canvas
+                if (jQuery(this).hasClass('oxy-pro-menu-off-canvas-trigger')) {
+                    oxygen_offcanvas_menu_run(menu);
+                }
+                // regular
+                else {
+                    menu.addClass('oxy-pro-menu-open');
+                    jQuery(this).siblings('.oxy-pro-menu-container').addClass('oxy-pro-menu-open-container');
+                    jQuery('body').addClass('oxy-nav-menu-prevent-overflow');
+                    jQuery('html').addClass('oxy-nav-menu-prevent-overflow');
+                    
+                    oxygen_pro_menu_set_static_width(menu);
+                }
+                // remove animation and collapse
+                jQuery('.sub-menu', menu).attr('data-aos','');
+                jQuery('.oxy-pro-menu-dropdown-toggle .sub-menu', menu).slideUp(0);
+            });
+
+            function oxygen_pro_menu_set_static_width(menu) {
+                var menuItemWidth = jQuery(".oxy-pro-menu-list > .menu-item", menu).width();
+                jQuery(".oxy-pro-menu-open-container > div:first-child, .oxy-pro-menu-off-canvas-container > div:first-child", menu).width(menuItemWidth);
+            }
+
+            function oxygen_pro_menu_unset_static_width(menu) {
+                jQuery(".oxy-pro-menu-container > div:first-child", menu).width("");
+            }
+
+            // close icon click
+            jQuery('body').on('click', '.oxy-pro-menu-mobile-close-icon', function(e) {
+                
+                var menu = jQuery(this).parents('.oxy-pro-menu');
+
+                menu.removeClass('oxy-pro-menu-open');
+                jQuery(this).parents('.oxy-pro-menu-container').removeClass('oxy-pro-menu-open-container');
+                jQuery('.oxy-nav-menu-prevent-overflow').removeClass('oxy-nav-menu-prevent-overflow');
+
+                if (jQuery(this).parent('.oxy-pro-menu-container').hasClass('oxy-pro-menu-off-canvas-container')) {
+                    oxygen_offcanvas_menu_run(menu);
+                }
+
+                oxygen_pro_menu_unset_static_width(menu);
+            });
+
+            // dropdown toggle icon click
+            jQuery('body').on(
+                'touchstart click', 
+                '.oxy-pro-menu-dropdown-links-toggle.oxy-pro-menu-off-canvas-container .menu-item-has-children > a > .oxy-pro-menu-dropdown-icon-click-area,'+
+                '.oxy-pro-menu-dropdown-links-toggle.oxy-pro-menu-open-container .menu-item-has-children > a > .oxy-pro-menu-dropdown-icon-click-area', 
+                function(e) {
+                    e.preventDefault();
+
+                    // fix for iOS false triggering submenu clicks
+                    jQuery('.sub-menu').css('pointer-events', 'none');
+                    setTimeout( function() {
+                        jQuery('.sub-menu').css('pointer-events', 'initial');
+                    }, 500);
+
+                    // workaround to stop click event from triggering after touchstart
+                    if (window.oxygenProMenuIconTouched === true) {
+                        window.oxygenProMenuIconTouched = false;
+                        return;
+                    }
+                    if (e.type==='touchstart') {
+                        window.oxygenProMenuIconTouched = true;
+                    }
+                    oxygen_pro_menu_toggle_dropdown(this);
+                }
+            );
+
+            function oxygen_pro_menu_toggle_dropdown(trigger) {
+
+                var duration = jQuery(trigger).parents('.oxy-pro-menu-container').data('oxy-pro-menu-dropdown-animation-duration');
+
+                jQuery(trigger).closest('.menu-item-has-children').children('.sub-menu').slideToggle({
+                    start: function () {
+                        jQuery(this).css({
+                            display: "flex"
+                        })
+                    },
+                    duration: duration*1000
+                });
+            }
+                    
+            // fullscreen menu link click
+            var selector = '.oxy-pro-menu-open .menu-item a';
+            jQuery('body').on('click', selector, function(event){
+                
+                if (jQuery(event.target).closest('.oxy-pro-menu-dropdown-icon-click-area').length > 0) {
+                    // toggle icon clicked, no need to hide the menu
+                    return;
+                }
+                else if ((jQuery(this).attr("href") === "#" || jQuery(this).closest(".oxy-pro-menu-container").data("entire-parent-toggles-dropdown")) && 
+                         jQuery(this).parent().hasClass('menu-item-has-children')) {
+                    // empty href don't lead anywhere, treat it as toggle trigger
+                    oxygen_pro_menu_toggle_dropdown(event.target);
+                    // keep anchor links behavior as is, and prevent regular links from page reload
+                    if (jQuery(this).attr("href").indexOf("#")!==0) {
+                        return false;
+                    }
+                }
+
+                // hide the menu and follow the anchor
+                if (jQuery(this).attr("href").indexOf("#")===0) {
+                    jQuery('.oxy-pro-menu-open').removeClass('oxy-pro-menu-open');
+                    jQuery('.oxy-pro-menu-open-container').removeClass('oxy-pro-menu-open-container');
+                    jQuery('.oxy-nav-menu-prevent-overflow').removeClass('oxy-nav-menu-prevent-overflow');
+                }
+
+            });
+
+            // off-canvas menu link click
+            var selector = '.oxy-pro-menu-off-canvas .menu-item a';
+            jQuery('body').on('click', selector, function(event){
+                if (jQuery(event.target).closest('.oxy-pro-menu-dropdown-icon-click-area').length > 0) {
+                    // toggle icon clicked, no need to trigger it 
+                    return;
+                }
+                else if ((jQuery(this).attr("href") === "#" || jQuery(this).closest(".oxy-pro-menu-container").data("entire-parent-toggles-dropdown")) && 
+                    jQuery(this).parent().hasClass('menu-item-has-children')) {
+                    // empty href don't lead anywhere, treat it as toggle trigger
+                    oxygen_pro_menu_toggle_dropdown(event.target);
+                    // keep anchor links behavior as is, and prevent regular links from page reload
+                    if (jQuery(this).attr("href").indexOf("#")!==0) {
+                        return false;
+                    }
+                }
+            });
+
+            // off canvas
+            function oxygen_offcanvas_menu_init(menu) {
+
+                // only init off-canvas animation if trigger icon is visible i.e. mobile menu in action
+                var offCanvasActive = jQuery(menu).siblings('.oxy-pro-menu-off-canvas-trigger').css('display');
+                if (offCanvasActive!=='none') {
+                    var animation = menu.data('oxy-pro-menu-off-canvas-animation');
+                    setTimeout(function() {menu.attr('data-aos', animation);}, 10);
+                }
+                else {
+                    // remove AOS
+                    menu.attr('data-aos', '');
+                };
+            }
+            
+            function oxygen_offcanvas_menu_run(menu) {
+
+                var container = menu.find(".oxy-pro-menu-container");
+                
+                if (!container.attr('data-aos')) {
+                    // initialize animation
+                    setTimeout(function() {oxygen_offcanvas_menu_toggle(menu, container)}, 0);
+                }
+                else {
+                    oxygen_offcanvas_menu_toggle(menu, container);
+                }
+            }
+
+            var oxygen_offcanvas_menu_toggle_in_progress = false;
+
+            function oxygen_offcanvas_menu_toggle(menu, container) {
+
+                if (oxygen_offcanvas_menu_toggle_in_progress) {
+                    return;
+                }
+
+                container.toggleClass('aos-animate');
+
+                if (container.hasClass('oxy-pro-menu-off-canvas-container')) {
+                    
+                    oxygen_offcanvas_menu_toggle_in_progress = true;
+                    
+                    var animation = container.data('oxy-pro-menu-off-canvas-animation'),
+                        timeout = container.data('aos-duration');
+
+                    if (!animation){
+                        timeout = 0;
+                    }
+
+                    setTimeout(function() {
+                        container.removeClass('oxy-pro-menu-off-canvas-container')
+                        menu.removeClass('oxy-pro-menu-off-canvas');
+                        oxygen_offcanvas_menu_toggle_in_progress = false;
+                    }, timeout);
+                }
+                else {
+                    container.addClass('oxy-pro-menu-off-canvas-container');
+                    menu.addClass('oxy-pro-menu-off-canvas');
+                    oxygen_pro_menu_set_static_width(menu);
+                }
+            }
+        });</script>
+
+    
+		<script type="text/rocketlazyloadscript" data-rocket-type="text/javascript">window.addEventListener('DOMContentLoaded', function() {
+			jQuery(document).ready(function() {
+				jQuery('body').on('click', '.oxy-menu-toggle', function() {
+					jQuery(this).parent('.oxy-nav-menu').toggleClass('oxy-nav-menu-open');
+					jQuery('body').toggleClass('oxy-nav-menu-prevent-overflow');
+					jQuery('html').toggleClass('oxy-nav-menu-prevent-overflow');
+				});
+				var selector = '.oxy-nav-menu-open .menu-item a[href*="#"]';
+				jQuery('body').on('click', selector, function(){
+					jQuery('.oxy-nav-menu-open').removeClass('oxy-nav-menu-open');
+					jQuery('body').removeClass('oxy-nav-menu-prevent-overflow');
+					jQuery('html').removeClass('oxy-nav-menu-prevent-overflow');
+					jQuery(this).click();
+				});
+			});
+		});</script>
+
+	<link data-minify="1" rel='stylesheet' id='oxygen-aos-css' href='https://www.stairs4u.ca/wp-content/cache/min/1/wp-content/plugins/oxygen/component-framework/vendor/aos/aos.css?ver=1793462455' media='all' />
+<link data-minify="1" rel='stylesheet' id='photoswipe-css-css' href='https://www.stairs4u.ca/wp-content/cache/min/1/wp-content/plugins/oxygen/component-framework/components/classes/gallery/photoswipe/photoswipe.css?ver=1793462459' media='all' />
+<link data-minify="1" rel='stylesheet' id='photoswipe-default-skin-css-css' href='https://www.stairs4u.ca/wp-content/cache/background-css/1/www.stairs4u.ca/wp-content/cache/min/1/wp-content/plugins/oxygen/component-framework/components/classes/gallery/photoswipe/default-skin/default-skin.css?ver=1793462459&wpr_t=1793811893' media='all' />
+<script type="text/rocketlazyloadscript" data-minify="1" id="wpascript-js" data-rocket-src="https://www.stairs4u.ca/wp-content/cache/min/1/wp-content/plugins/honeypot/includes/js/wpa.js?ver=1793462455" data-rocket-defer defer></script>
+<script type="text/rocketlazyloadscript" id="wpascript-js-after">
+wpa_field_info = JSON.parse(atob("eyJ3cGFfZmllbGRfbmFtZSI6Im53cmRpaDg2NDUiLCJ3cGFfZmllbGRfdmFsdWUiOjkzNTIzNSwid3BhX2FkZF90ZXN0Ijoibm8ifQ=="));
+//# sourceURL=wpascript-js-after
+</script>
+<script id="webmcp-bridge-js-extra">
+var webmcpBridge = {"restUrl":"https://www.stairs4u.ca/wp-json/webmcp-bridge/v1","nonce":"b7098b010b","siteTitle":"STAIRS4U","options":{"enableSearch":true,"enableForms":true,"enableWoo":false,"enableNav":true}};
+//# sourceURL=webmcp-bridge-js-extra
+</script>
+<script type="text/rocketlazyloadscript" data-no-optimize="1" data-no-defer="1" data-cfasync="false" id="webmcp-bridge-js" data-rocket-src="https://www.stairs4u.ca/wp-content/plugins/webmcp-bridge/assets/js/webmcp.js?ver=1.9.3"></script>
+<script type="text/rocketlazyloadscript" id="rocket-browser-checker-js-after">
+"use strict";var _createClass=function(){function defineProperties(target,props){for(var i=0;i<props.length;i++){var descriptor=props[i];descriptor.enumerable=descriptor.enumerable||!1,descriptor.configurable=!0,"value"in descriptor&&(descriptor.writable=!0),Object.defineProperty(target,descriptor.key,descriptor)}}return function(Constructor,protoProps,staticProps){return protoProps&&defineProperties(Constructor.prototype,protoProps),staticProps&&defineProperties(Constructor,staticProps),Constructor}}();function _classCallCheck(instance,Constructor){if(!(instance instanceof Constructor))throw new TypeError("Cannot call a class as a function")}var RocketBrowserCompatibilityChecker=function(){function RocketBrowserCompatibilityChecker(options){_classCallCheck(this,RocketBrowserCompatibilityChecker),this.passiveSupported=!1,this._checkPassiveOption(this),this.options=!!this.passiveSupported&&options}return _createClass(RocketBrowserCompatibilityChecker,[{key:"_checkPassiveOption",value:function(self){try{var options={get passive(){return!(self.passiveSupported=!0)}};window.addEventListener("test",null,options),window.removeEventListener("test",null,options)}catch(err){self.passiveSupported=!1}}},{key:"initRequestIdleCallback",value:function(){!1 in window&&(window.requestIdleCallback=function(cb){var start=Date.now();return setTimeout(function(){cb({didTimeout:!1,timeRemaining:function(){return Math.max(0,50-(Date.now()-start))}})},1)}),!1 in window&&(window.cancelIdleCallback=function(id){return clearTimeout(id)})}},{key:"isDataSaverModeOn",value:function(){return"connection"in navigator&&!0===navigator.connection.saveData}},{key:"supportsLinkPrefetch",value:function(){var elem=document.createElement("link");return elem.relList&&elem.relList.supports&&elem.relList.supports("prefetch")&&window.IntersectionObserver&&"isIntersecting"in IntersectionObserverEntry.prototype}},{key:"isSlowConnection",value:function(){return"connection"in navigator&&"effectiveType"in navigator.connection&&("2g"===navigator.connection.effectiveType||"slow-2g"===navigator.connection.effectiveType)}}]),RocketBrowserCompatibilityChecker}();
+//# sourceURL=rocket-browser-checker-js-after
+</script>
+<script id="rocket-preload-links-js-extra">
+var RocketPreloadLinksConfig = {"excludeUris":"/glass-stair-railings-in-milton-quality-vs-cost-considerations|/installing-stair-railings-in-burlington-professional-advice-for-a-smooth-finish|/contact|/(?:.+/)?feed(?:/(?:.+/?)?)?$|/(?:.+/)?embed/|/(index.php/)?(.*)wp-json(/.*|$)|/refer/|/go/|/recommend/|/recommends/","usesTrailingSlash":"","imageExt":"jpg|jpeg|gif|png|tiff|bmp|webp|avif|pdf|doc|docx|xls|xlsx|php","fileExt":"jpg|jpeg|gif|png|tiff|bmp|webp|avif|pdf|doc|docx|xls|xlsx|php|html|htm","siteUrl":"https://www.stairs4u.ca","onHoverDelay":"100","rateThrottle":"3"};
+//# sourceURL=rocket-preload-links-js-extra
+</script>
+<script type="text/rocketlazyloadscript" id="rocket-preload-links-js-after">
+(function() {
+"use strict";var r="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(e){return typeof e}:function(e){return e&&"function"==typeof Symbol&&e.constructor===Symbol&&e!==Symbol.prototype?"symbol":typeof e},e=function(){function i(e,t){for(var n=0;n<t.length;n++){var i=t[n];i.enumerable=i.enumerable||!1,i.configurable=!0,"value"in i&&(i.writable=!0),Object.defineProperty(e,i.key,i)}}return function(e,t,n){return t&&i(e.prototype,t),n&&i(e,n),e}}();function i(e,t){if(!(e instanceof t))throw new TypeError("Cannot call a class as a function")}var t=function(){function n(e,t){i(this,n),this.browser=e,this.config=t,this.options=this.browser.options,this.prefetched=new Set,this.eventTime=null,this.threshold=1111,this.numOnHover=0}return e(n,[{key:"init",value:function(){!this.browser.supportsLinkPrefetch()||this.browser.isDataSaverModeOn()||this.browser.isSlowConnection()||(this.regex={excludeUris:RegExp(this.config.excludeUris,"i"),images:RegExp(".("+this.config.imageExt+")$","i"),fileExt:RegExp(".("+this.config.fileExt+")$","i")},this._initListeners(this))}},{key:"_initListeners",value:function(e){-1<this.config.onHoverDelay&&document.addEventListener("mouseover",e.listener.bind(e),e.listenerOptions),document.addEventListener("mousedown",e.listener.bind(e),e.listenerOptions),document.addEventListener("touchstart",e.listener.bind(e),e.listenerOptions)}},{key:"listener",value:function(e){var t=e.target.closest("a"),n=this._prepareUrl(t);if(null!==n)switch(e.type){case"mousedown":case"touchstart":this._addPrefetchLink(n);break;case"mouseover":this._earlyPrefetch(t,n,"mouseout")}}},{key:"_earlyPrefetch",value:function(t,e,n){var i=this,r=setTimeout(function(){if(r=null,0===i.numOnHover)setTimeout(function(){return i.numOnHover=0},1e3);else if(i.numOnHover>i.config.rateThrottle)return;i.numOnHover++,i._addPrefetchLink(e)},this.config.onHoverDelay);t.addEventListener(n,function e(){t.removeEventListener(n,e,{passive:!0}),null!==r&&(clearTimeout(r),r=null)},{passive:!0})}},{key:"_addPrefetchLink",value:function(i){return this.prefetched.add(i.href),new Promise(function(e,t){var n=document.createElement("link");n.rel="prefetch",n.href=i.href,n.onload=e,n.onerror=t,document.head.appendChild(n)}).catch(function(){})}},{key:"_prepareUrl",value:function(e){if(null===e||"object"!==(void 0===e?"undefined":r(e))||!1 in e||-1===["http:","https:"].indexOf(e.protocol))return null;var t=e.href.substring(0,this.config.siteUrl.length),n=this._getPathname(e.href,t),i={original:e.href,protocol:e.protocol,origin:t,pathname:n,href:t+n};return this._isLinkOk(i)?i:null}},{key:"_getPathname",value:function(e,t){var n=t?e.substring(this.config.siteUrl.length):e;return n.startsWith("/")||(n="/"+n),this._shouldAddTrailingSlash(n)?n+"/":n}},{key:"_shouldAddTrailingSlash",value:function(e){return this.config.usesTrailingSlash&&!e.endsWith("/")&&!this.regex.fileExt.test(e)}},{key:"_isLinkOk",value:function(e){return null!==e&&"object"===(void 0===e?"undefined":r(e))&&(!this.prefetched.has(e.href)&&e.origin===this.config.siteUrl&&-1===e.href.indexOf("?")&&-1===e.href.indexOf("#")&&!this.regex.excludeUris.test(e.href)&&!this.regex.images.test(e.href))}}],[{key:"run",value:function(){"undefined"!=typeof RocketPreloadLinksConfig&&new n(new RocketBrowserCompatibilityChecker({capture:!0,passive:!0}),RocketPreloadLinksConfig).init()}}]),n}();t.run();
+}());
+
+//# sourceURL=rocket-preload-links-js-after
+</script>
+<script id="rocket_lazyload_css-js-extra">
+var rocket_lazyload_css_data = {"threshold":"300"};
+//# sourceURL=rocket_lazyload_css-js-extra
+</script>
+<script id="rocket_lazyload_css-js-after">
+!function o(n,a,c){function l(t,e){if(!a[t]){if(!n[t]){var r="function"==typeof require&&require;if(!e&&r)return r(t,!0);if(u)return u(t,!0);throw(e=new Error("Cannot find module '"+t+"'")).code="MODULE_NOT_FOUND",e}r=a[t]={exports:{}},n[t][0].call(r.exports,function(e){return l(n[t][1][e]||e)},r,r.exports,o,n,a,c)}return a[t].exports}for(var u="function"==typeof require&&require,e=0;e<c.length;e++)l(c[e]);return l}({1:[function(e,t,r){{let r="undefined"==typeof rocket_pairs?[]:rocket_pairs,o=(("undefined"==typeof rocket_excluded_pairs?[]:rocket_excluded_pairs).map(t=>{var e=t.selector;document.querySelectorAll(e).forEach(e=>{e.setAttribute("data-rocket-lazy-bg-"+t.hash,"excluded")})}),document.querySelector("#wpr-lazyload-bg-container"));var a=rocket_lazyload_css_data.threshold||300;let n=new IntersectionObserver(e=>{e.forEach(t=>{t.isIntersecting&&r.filter(e=>t.target.matches(e.selector)).map(t=>{var e;t&&((e=document.createElement("style")).textContent=t.style,o.insertAdjacentElement("afterend",e),t.elements.forEach(e=>{n.unobserve(e),e.setAttribute("data-rocket-lazy-bg-"+t.hash,"loaded")}))})})},{rootMargin:a+"px"});function c(){0<(0<arguments.length&&void 0!==arguments[0]?arguments[0]:[]).length&&r.forEach(t=>{try{document.querySelectorAll(t.selector).forEach(e=>{"loaded"!==e.getAttribute("data-rocket-lazy-bg-"+t.hash)&&"excluded"!==e.getAttribute("data-rocket-lazy-bg-"+t.hash)&&(n.observe(e),(t.elements||=[]).push(e))})}catch(e){console.error(e)}})}c(),(()=>{let r=window.MutationObserver;return function(e,t){if(e&&1===e.nodeType)return(t=new r(t)).observe(e,{attributes:!0,childList:!0,subtree:!0}),t}})()(document.querySelector("body"),c)}},{}]},{},[1]);
+//# sourceURL=rocket_lazyload_css-js-after
+</script>
+<script id="oxygen-aos-js" src="https://www.stairs4u.ca/wp-content/plugins/oxygen/component-framework/vendor/aos/aos.js?ver=1"></script>
+<script data-minify="1" id="photoswipe-global-js-js" src="https://www.stairs4u.ca/wp-content/cache/min/1/wp-content/plugins/oxygen/component-framework/components/classes/gallery/photoswipe/jquery.photoswipe-global.js?ver=1793462459" data-rocket-defer defer></script>
+<script type="text/javascript" id="ct-footer-js">window.addEventListener('DOMContentLoaded', function() {
+	  	AOS.init({
+	  		  		  		  		  			  	once: true,
+			  		  				  			})
+		
+				jQuery('body').addClass('oxygen-aos-enabled');
+		
+				jQuery(document).ready( function() {
+			AOS.refresh();
+		})
+		
+	});</script><script>window.lazyLoadOptions=[{elements_selector:"img[data-lazy-src],.rocket-lazyload,iframe[data-lazy-src]",data_src:"lazy-src",data_srcset:"lazy-srcset",data_sizes:"lazy-sizes",class_loading:"lazyloading",class_loaded:"lazyloaded",threshold:300,callback_loaded:function(element){if(element.tagName==="IFRAME"&&element.dataset.rocketLazyload=="fitvidscompatible"){if(element.classList.contains("lazyloaded")){if(typeof window.jQuery!="undefined"){if(jQuery.fn.fitVids){jQuery(element).parent().fitVids()}}}}}},{elements_selector:".rocket-lazyload",data_src:"lazy-src",data_srcset:"lazy-srcset",data_sizes:"lazy-sizes",class_loading:"lazyloading",class_loaded:"lazyloaded",threshold:300,}];window.addEventListener('LazyLoad::Initialized',function(e){var lazyLoadInstance=e.detail.instance;if(window.MutationObserver){var observer=new MutationObserver(function(mutations){var image_count=0;var iframe_count=0;var rocketlazy_count=0;mutations.forEach(function(mutation){for(var i=0;i<mutation.addedNodes.length;i++){if(typeof mutation.addedNodes[i].getElementsByTagName!=='function'){continue}
+if(typeof mutation.addedNodes[i].getElementsByClassName!=='function'){continue}
+images=mutation.addedNodes[i].getElementsByTagName('img');is_image=mutation.addedNodes[i].tagName=="IMG";iframes=mutation.addedNodes[i].getElementsByTagName('iframe');is_iframe=mutation.addedNodes[i].tagName=="IFRAME";rocket_lazy=mutation.addedNodes[i].getElementsByClassName('rocket-lazyload');image_count+=images.length;iframe_count+=iframes.length;rocketlazy_count+=rocket_lazy.length;if(is_image){image_count+=1}
+if(is_iframe){iframe_count+=1}}});if(image_count>0||iframe_count>0||rocketlazy_count>0){lazyLoadInstance.update()}});var b=document.getElementsByTagName("body")[0];var config={childList:!0,subtree:!0};observer.observe(b,config)}},!1)</script><script data-no-minify="1" async src="https://www.stairs4u.ca/wp-content/plugins/wp-rocket/assets/js/lazyload/17.8.3/lazyload.min.js"></script><!-- /WP_FOOTER --> 
+</body>
+</html>
+
+<!-- This website is like a Rocket, isn't it? Performance optimized by WP Rocket. Learn more: https://wp-rocket.me - Debug: cached@1793829893 -->

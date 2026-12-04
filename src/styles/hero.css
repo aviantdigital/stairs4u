@@ -1,0 +1,269 @@
+/* Hero scrim: a dark wash so white copy clears the photograph. */
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgb(0 0 0 / 0.55) 0%, rgb(0 0 0 / 0.75) 100%);
+}
+
+/* Trust row at the foot of the hero: in normal flow beneath the proof row so it
+   can never overlap the headline, the CTA row, or the fixed header.
+   Phones: both badges stack and sit dead centre in the container.
+   40rem and up: one left-aligned row, matching the hero copy above it. */
+.hero-verified {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  text-align: center;
+}
+
+.hv-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+}
+
+.hv-brand-img {
+  height: 2.875rem;
+  width: auto;
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 10px rgb(0 0 0 / 0.35));
+}
+
+.hv-brand-label {
+  margin: 0;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.88);
+  text-shadow: 0 1px 8px rgb(0 0 0 / 0.45);
+}
+
+/* The Google pill is an inline-flex chip: centre it as a block on phones. */
+.hero-verified .g-badge {
+  align-self: center;
+}
+
+@media (min-width: 40rem) {
+  .hero-verified {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.75rem 1.25rem;
+    text-align: left;
+  }
+
+  .hv-brand-img {
+    height: 3.5rem;
+  }
+
+  .hv-brand-label {
+    font-size: 0.75rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .hv-brand-img {
+    height: 4rem;
+  }
+}
+
+/* Logo tone.
+   One baked artwork: pure #000000 ink on true alpha (see
+   brand/_gen/key-logo.py). The tone swap is therefore a single CSS filter and
+   NOT a second <img> — a second image is what used to render as a duplicate
+   logo to the right of the first as the header state changed on scroll.
+   Black inverted is pure white, so invert(1) is the whole dark-ground story.
+   Triggers: the dark theme, the frame's scroll state
+   (data-logo-tone="on-dark" while the header floats over the hero photo) and
+   an explicit <Stairs4ULogo tone="on-dark">. */
+.logo-ink {
+  filter: invert(0);
+  transition: filter 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.dark .logo-ink,
+[data-logo-tone="on-dark"] .logo-ink,
+[data-logo="on-dark"] .logo-ink {
+  filter: invert(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-ink {
+    transition: none;
+  }
+}
+
+/* Rest state is clear. Scroll position paints the bar from the header element. */
+.glass-nav {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 1px solid transparent;
+  box-shadow: none;
+}
+
+/* Class rules for the header and root markup the audit reported as unstyled. */
+.min-h-\[100svh\] {
+  min-height: 100svh;
+}
+
+.z-\[55\] {
+  z-index: 55;
+}
+
+.pt-\[env\(safe-area-inset-top\2c 0px\)\] {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.transition-\[background-color\2c border-color\2c color\] {
+  transition-property: background-color, border-color, color;
+  transition-duration: 280ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.max-w-\[1400px\] {
+  max-width: 1400px;
+}
+
+.gap-2\.5 {
+  gap: 0.625rem;
+}
+
+.w-1\.5 {
+  width: 0.375rem;
+}
+
+.max-w-\[7\.25rem\] {
+  max-width: 7.25rem;
+}
+
+.ease-\[cubic-bezier\(0\.16\2c 1\2c 0\.3\2c 1\)\] {
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.after\:absolute::after {
+  content: "";
+  position: absolute;
+}
+
+.after\:bottom-1::after {
+  bottom: 0.25rem;
+}
+
+.after\:left-3::after {
+  left: 0.75rem;
+}
+
+.after\:h-px::after {
+  height: 1px;
+}
+
+.after\:w-\[calc\(100\%-1\.5rem\)\]::after {
+  width: calc(100% - 1.5rem);
+}
+
+.after\:origin-left::after {
+  transform-origin: left;
+}
+
+.focus\:not-sr-only:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  margin: 0;
+}
+
+.focus\:fixed:focus {
+  position: fixed;
+}
+
+.focus\:left-4:focus {
+  left: 1rem;
+}
+
+.focus\:top-4:focus {
+  top: 1rem;
+}
+
+.focus\:z-\[80\]:focus {
+  z-index: 80;
+}
+
+.focus\:bg-cta:focus {
+  background-color: var(--cta);
+}
+
+.focus\:text-on-cta:focus {
+  color: var(--on-cta);
+}
+
+.focus\:px-4:focus {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.focus\:py-2:focus {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.focus-visible\:outline:focus-visible {
+  outline-style: solid;
+}
+
+.focus-visible\:outline-2:focus-visible {
+  outline-width: 2px;
+}
+
+.focus-visible\:outline-offset-2:focus-visible {
+  outline-offset: 2px;
+}
+
+.focus-visible\:outline-\[var\(--focus\)\]:focus-visible {
+  outline-color: var(--focus);
+}
+
+@media (min-width: 40rem) {
+  .sm\:max-w-\[9\.5rem\] {
+    max-width: 9.5rem;
+  }
+}
+
+@media (min-width: 55rem) {
+  .nav\:flex {
+    display: flex;
+  }
+}
+
+@media (min-width: 64rem) {
+  .lg\:px-8 {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* Hairline divider between the HomeStars mark and the Google reviews card. */
+.hero-trust-rule {
+  display: none;
+  width: 1px;
+  height: 2rem;
+  background-color: rgb(255 255 255 / 0.28);
+}
+
+@media (min-width: 40rem) {
+  .hero-trust-rule {
+    display: block;
+  }
+}
