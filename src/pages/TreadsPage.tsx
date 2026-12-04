@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react"
 import { Link, useParams, useSearchParams } from "react-router"
 import {
   SPECIES,
@@ -15,6 +16,15 @@ import { PageHero, SpeciesMarquee } from "../components/ui/Craft"
 import { ProductCard } from "../components/ui/ProductCard"
 import { ScrollRow } from "../components/ui/ScrollRow"
 
+const RESULTS_ID = "tread-list"
+
+const scrollToResults = () => {
+  const node = document.getElementById(RESULTS_ID)
+  if (!node) return
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  node.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" })
+}
+
 const chipClass = (selected: boolean) =>
   cn(
     "inline-flex min-h-11 shrink-0 items-center rounded-full px-3.5 text-sm font-medium transition-[transform,background-color,color] duration-300 active:scale-[0.98]",
@@ -29,7 +39,18 @@ export const TreadsPage = () => {
   const species = speciesId ? productById(speciesId) : undefined
   const thickness = thicknessFromParam(search.get("thickness") ?? undefined)
   const listing = Boolean(species || thickness)
+  const landed = useRef(true)
   usePageTitle(species ? `${species.name} treads | Stairs4U` : "Treads | Stairs4U")
+
+  // A wood chip filters the list below. Move to those products instead of
+  // leaving the shopper up at the hero.
+  useEffect(() => {
+    if (landed.current) {
+      landed.current = false
+      return
+    }
+    scrollToResults()
+  }, [speciesId])
 
   if (speciesId && !species) {
     return (
@@ -86,18 +107,28 @@ export const TreadsPage = () => {
 
           <div className="scroll-row -mx-4 mt-8 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
             <Link
-              to={thickness ? `/treads?thickness=${thickness.inches}` : "/treads"}
+              to={thickness ? `/treads?thickness=${thickness.inches}#${RESULTS_ID}` : `/treads#${RESULTS_ID}`}
               className={chipClass(!species)}
               aria-current={!species ? "page" : undefined}
+              onClick={() => {
+                if (!species) scrollToResults()
+              }}
             >
               All woods
             </Link>
             {SPECIES.map((item) => (
               <Link
                 key={item.id}
-                to={thickness ? `/treads/${item.id}?thickness=${thickness.inches}` : `/treads/${item.id}`}
+                to={
+                  thickness
+                    ? `/treads/${item.id}?thickness=${thickness.inches}#${RESULTS_ID}`
+                    : `/treads/${item.id}#${RESULTS_ID}`
+                }
                 className={chipClass(item.id === species?.id)}
                 aria-current={item.id === species?.id ? "page" : undefined}
+                onClick={() => {
+                  if (item.id === species?.id) scrollToResults()
+                }}
               >
                 {item.name}
               </Link>
@@ -121,7 +152,7 @@ export const TreadsPage = () => {
             ))}
           </div>
 
-          <div className="mt-12 min-w-0">
+          <div id={RESULTS_ID} className="mt-12 min-w-0 scroll-mt-32">
             <ScrollRow label="Treads">
               {cards.map((card) => (
                 <ProductCard
