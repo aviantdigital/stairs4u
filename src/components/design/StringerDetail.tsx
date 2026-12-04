@@ -7,6 +7,86 @@ import { Accordion } from "../ui/Accordion"
 import { PrimaryLink, SecondaryLink, focusRing } from "../ui/Buttons"
 import { Reveal } from "../ui/Reveal"
 
+/** Relative luminance, so a light powder coat keeps dark type and a dark one keeps white. */
+const swatchIsLight = (hex: string) => {
+  const value = hex.replace("#", "")
+  const channel = (start: number) => parseInt(value.slice(start, start + 2), 16) / 255
+  const r = channel(0)
+  const g = channel(2)
+  const b = channel(4)
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.62
+}
+
+/**
+ * Eight finishes do not sit in two equal columns. The two metallics take the
+ * tall tiles; the six matte colours pack around them and into the row below.
+ */
+const MASONRY_SPANS = [
+  "col-span-3 row-span-2 lg:col-span-5",
+  "col-span-3 row-span-2 lg:col-span-4",
+  "col-span-2 lg:col-span-3",
+  "col-span-2 lg:col-span-3",
+  "col-span-2 lg:col-span-3",
+  "col-span-2 lg:col-span-3",
+  "col-span-2 lg:col-span-3",
+  "col-span-2 lg:col-span-3",
+]
+
+const FinishGrid = ({
+  colors,
+  fallbackTag,
+}: {
+  colors: { name: string; hex: string; tag?: string }[]
+  fallbackTag: string
+}) => {
+  if (colors.length < 8) {
+    return (
+      <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
+        {colors.map((color) => (
+          <li key={color.name}>
+            <div
+              className="aspect-square w-full rounded-[var(--radius-card)] border border-line"
+              style={{ backgroundColor: color.hex }}
+            />
+            <p className="mt-2.5 text-sm font-medium text-ink">{color.name}</p>
+            <p className="text-xs text-muted">{color.tag ?? fallbackTag}</p>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  return (
+    <ul className="mt-10 grid grid-cols-6 auto-rows-[118px] gap-3 sm:auto-rows-[140px] lg:grid-cols-12 lg:auto-rows-[168px]">
+      {colors.map((color, index) => {
+        const light = swatchIsLight(color.hex)
+        return (
+          <li key={color.name} className={cn("min-h-0", MASONRY_SPANS[index] ?? "col-span-2 lg:col-span-3")}>
+            <div
+              className="relative h-full overflow-hidden rounded-[var(--radius-card)] border border-line"
+              style={{ backgroundColor: color.hex }}
+            >
+              <div
+                className={cn(
+                  "absolute inset-x-0 bottom-0 px-3.5 py-3",
+                  light ? "text-[#171717]" : "bg-gradient-to-t from-black/50 to-transparent text-white",
+                )}
+              >
+                <p className={cn("text-sm font-semibold tracking-tight", index < 2 && "text-base sm:text-lg")}>
+                  {color.name}
+                </p>
+                <p className={cn("text-[11px] font-semibold uppercase tracking-[0.14em]", light ? "text-[#171717]/70" : "text-white/75")}>
+                  {color.tag ?? fallbackTag}
+                </p>
+              </div>
+            </div>
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+
 const SectionHead = ({
   index,
   kicker,
@@ -317,27 +397,9 @@ export const StringerDetail = ({ detail }: { detail: Detail }) => (
     {/* -------------------------------- Finishes ------------------------------- */}
     <section className="store-section">
       <Container>
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
-            <SectionHead index="05" kicker="Finish" title={detail.finishes.heading} />
-            <p className="mt-5 max-w-[46ch] leading-relaxed text-muted">{detail.finishes.body}</p>
-          </div>
-          <div className="lg:col-span-7">
-            <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-              {detail.finishes.colors.map((color) => (
-                <li key={color.name}>
-                  <div
-                    className="aspect-square w-full rounded-[10px] border border-line"
-                    style={{ backgroundColor: color.hex }}
-                    aria-hidden="true"
-                  />
-                  <p className="mt-2.5 text-sm font-medium text-ink">{color.name}</p>
-                  <p className="text-xs text-muted">{color.tag ?? detail.finishes.tag ?? "Primer"}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+        <SectionHead index="05" kicker="Finish" title={detail.finishes.heading} />
+        <p className="mt-5 max-w-[52ch] leading-relaxed text-muted">{detail.finishes.body}</p>
+        <FinishGrid colors={detail.finishes.colors} fallbackTag={detail.finishes.tag ?? "Primer"} />
       </Container>
     </section>
 
