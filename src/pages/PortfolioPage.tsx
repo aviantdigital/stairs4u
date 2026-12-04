@@ -1,5 +1,6 @@
-import { ArrowUpRight } from "@phosphor-icons/react"
+import { ArrowRight } from "@phosphor-icons/react"
 import { Link } from "react-router"
+import { DesignConfigurations } from "../components/design/DesignConfigurations"
 import { STRINGERS } from "../data/stringers"
 import { Container } from "../components/layout/Container"
 import { PrimaryLink, focusRing } from "../components/ui/Buttons"
@@ -99,14 +100,14 @@ const featured = [
   {
     title: "Custom staircase renovation",
     note: "A full rebuild in Burlington — new stringer, new treads, fitted by the same crew that drew it.",
-    href: "https://www.stairs4u.ca/custom-staircase-renovation-burlington",
+    href: "/about",
     image: "/gl-77.webp",
     alt: "Lit oak treads on a mono stringer with a glass rail",
   },
   {
     title: "Glass rail beside the kitchen",
     note: "Oak treads and a glass guard, open to the dining room so the flight stays part of the room.",
-    href: "https://www.stairs4u.ca/glass-stair-railing",
+    href: "/blog/stair-railing-guide-ontario",
     image: "/gallery/st-4.jpg",
     alt: "Oak open-riser stair with a glass railing beside a dining room",
   },
@@ -120,15 +121,36 @@ const featured = [
 ]
 
 const moreWork = [
-  { label: "Metal spiral staircase", href: "https://www.stairs4u.ca/metal-spiral-staircase-burlington" },
-  { label: "Curved staircase", href: "https://www.stairs4u.ca/curved-staircase-construction-burlington" },
-  { label: "Open riser staircase", href: "https://www.stairs4u.ca/open-riser-staircase" },
-  { label: "Glass stair railing", href: "https://www.stairs4u.ca/glass-stair-railing" },
-  { label: "Modern stair railing", href: "https://www.stairs4u.ca/modern-stair-railing" },
-  { label: "Stainless posts and railings", href: "https://www.stairs4u.ca/modern-stairs-stainless-steel-posts-and-railings" },
-  { label: "Hardwood flooring", href: "https://www.stairs4u.ca/hardwood-flooring-installation-burlington" },
-  { label: "Modern hardwood floors", href: "https://www.stairs4u.ca/modern-hardwood-floors" },
-  { label: "Custom stair nosings", href: "https://www.stairs4u.ca/custom-stair-nosings-installation" },
+  {
+    label: "Open riser stairs",
+    note: "Floating treads, and what an open flight has to clear.",
+    to: "/blog/open-riser-stairs-ontario",
+  },
+  {
+    label: "Glass and modern railings",
+    note: "Glass guards, steel, and the heights we quote with the stair.",
+    to: "/blog/stair-railing-guide-ontario",
+  },
+  {
+    label: "Curved and spiral flights",
+    note: "A turn or a spiral is drawn from the opening. Send the measure.",
+    to: "/contact",
+  },
+  {
+    label: "Steel stringer profiles",
+    note: "Nine spines, including the New York, Chicago and Seattle layouts.",
+    to: "/stairs",
+  },
+  {
+    label: "Hardwood treads and floors",
+    note: "Fifteen species, milled for the stair and the floor beside it.",
+    to: "/treads",
+  },
+  {
+    label: "Nosings and transitions",
+    note: "Where the hardwood floor meets the top step.",
+    to: "/blog/hardwood-floor-to-stair-transition",
+  },
 ]
 
 const projectCardClass =
@@ -144,25 +166,18 @@ const ProjectCard = ({ project }: { project: (typeof featured)[number] }) => {
         className="aspect-[16/10] w-full border-b border-line object-cover"
       />
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="flex items-center gap-1.5 text-lg">
+          <h3 className="flex items-center gap-1.5 text-lg">
           {project.title}
-          <ArrowUpRight size={15} weight="light" aria-hidden="true" className="text-brass" />
+          <ArrowRight size={15} weight="light" aria-hidden="true" className="text-brass" />
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-muted">{project.note}</p>
       </div>
     </>
   )
-  if (project.href.startsWith("/")) {
-    return (
-      <Link to={project.href} className={cn(projectCardClass, focusRing)}>
-        {body}
-      </Link>
-    )
-  }
   return (
-    <a href={project.href} target="_blank" rel="noreferrer" className={cn(projectCardClass, focusRing)}>
+    <Link to={project.href} className={cn(projectCardClass, focusRing)}>
       {body}
-    </a>
+    </Link>
   )
 }
 
@@ -274,6 +289,7 @@ export function PortfolioPage() {
               )
             })}
           </ul>
+          <DesignConfigurations />
         </Container>
       </section>
 
@@ -283,23 +299,29 @@ export function PortfolioPage() {
             index="04"
             kicker="Also built"
             title="Railings, floors and the rest"
-            lede="Stairs are the centre of the shop. Railings and hardwood go in with them, on the same visit."
+            lede="Railings, floors and the odd spiral are part of the same job. Each of these stays on this site."
           />
-          <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {moreWork.map((item) => (
-              <li key={item.href}>
-                <a
-                  href={item.href}
-                  target="_blank"
-                  rel="noreferrer"
+              <li key={item.to}>
+                <Link
+                  to={item.to}
                   className={cn(
-                    "group flex items-center justify-between gap-3 rounded-[var(--radius-card)] border border-line bg-elev px-4 py-3.5 shadow-[var(--shadow-card)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-0.5 hover:border-brass/40 hover:shadow-[var(--shadow-card-hover)]",
+                    "group flex h-full flex-col rounded-[var(--radius-card)] border border-line bg-elev p-5 shadow-[var(--shadow-card)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-0.5 hover:border-brass/40 hover:shadow-[var(--shadow-card-hover)]",
                     focusRing,
                   )}
                 >
-                  <span className="text-sm font-medium text-ink">{item.label}</span>
-                  <ArrowUpRight size={14} weight="light" aria-hidden="true" className="shrink-0 text-muted transition-colors group-hover:text-brass" />
-                </a>
+                  <span className="flex items-center justify-between gap-3">
+                    <span className="text-base font-medium text-ink">{item.label}</span>
+                    <ArrowRight
+                      size={16}
+                      weight="light"
+                      aria-hidden="true"
+                      className="shrink-0 text-muted transition-transform duration-300 group-hover:translate-x-0.5 group-hover:text-brass"
+                    />
+                  </span>
+                  <span className="mt-2 text-sm leading-relaxed text-muted">{item.note}</span>
+                </Link>
               </li>
             ))}
           </ul>
@@ -318,7 +340,7 @@ export function PortfolioPage() {
               )}
             >
               Request a quote
-              <ArrowUpRight size={16} weight="light" aria-hidden="true" />
+              <ArrowRight size={16} weight="light" aria-hidden="true" />
             </Link>
           </div>
         </Container>

@@ -53,21 +53,6 @@ export const StairsPage = () => {
           </div>
         </Container>
       </section>
-      <section className="store-section">
-        <Container>
-          <figure className="mx-auto max-w-[19rem] overflow-hidden rounded-[var(--radius-card)] border border-line bg-elev shadow-[var(--shadow-card)] sm:max-w-[29rem]">
-            <img
-              src="/st-12a.webp"
-              alt="Timber treads on a slim black mono stringer with a glass rail"
-              width={2000}
-              height={1500}
-              loading="lazy"
-              decoding="async"
-              className="aspect-[4/3] w-full object-cover object-center"
-            />
-          </figure>
-        </Container>
-      </section>
     </>
   )
 }

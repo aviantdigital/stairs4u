@@ -395,3 +395,67 @@ export const STRINGER_DETAILS: Record<string, StringerDetail> = {
     ],
   },
 }
+
+export type DesignConfigurations = {
+  id: string
+  title: string
+  heading: string
+  lede: string
+  note: string
+  items: StringerConfig[]
+}
+
+/** Layout diagrams shown on the portfolio, under the design profiles. */
+export const DESIGN_CONFIGURATIONS: DesignConfigurations[] = [
+  {
+    id: "new-york",
+    title: STRINGER_DETAILS["new-york"].title,
+    ...STRINGER_DETAILS["new-york"].configs,
+  },
+  {
+    id: "chicago",
+    title: STRINGER_DETAILS.chicago.title,
+    ...STRINGER_DETAILS.chicago.configs,
+  },
+  {
+    id: "seattle",
+    title: "Seattle",
+    heading: "Five ways to turn",
+    lede:
+      "One heavy spine, with straight runs, landings and winders on the same stringer. The plan changes; the joint under the tread does not.",
+    note:
+      "16 treads per stringer where the run is under 9 in, and 15 at 9–10 in. A landing may need a bolted connection between sections.",
+    items: [
+      {
+        name: "Straight flight",
+        code: "LSE · DR",
+        note: "One straight run between floors. The clearest read of the Seattle spine, and the version we build most.",
+        image: "/photos/stringers/seattle/cfg-straight.webp",
+      },
+      {
+        name: "180° switchback with landing",
+        code: "LSE · P180",
+        note: "Up to a half-landing and straight back over itself. The two sections meet with a bolted connection.",
+        image: "/photos/stringers/seattle/cfg-180.webp",
+      },
+      {
+        name: "90° turn with landing",
+        code: "LSE · P90",
+        note: "A quarter turn on a square landing, with a run of treads on either side.",
+        image: "/photos/stringers/seattle/cfg-90.webp",
+      },
+      {
+        name: "Two-winder turn",
+        code: "LSE · 2MA",
+        note: "Two winders do the work of a landing where a platform will not fit.",
+        image: "/photos/stringers/seattle/cfg-2winders.webp",
+      },
+      {
+        name: "Three-winder turn",
+        code: "LSE · 3MA",
+        note: "Three wedge treads carry the change of direction, then the flight continues straight.",
+        image: "/photos/stringers/seattle/cfg-3winders.webp",
+      },
+    ],
+  },
+]

@@ -173,7 +173,7 @@ export const StringerDetail = ({ detail }: { detail: Detail }) => (
               <PrimaryLink to="/contact" className="w-full justify-between sm:w-auto">
                 Request a quote
               </PrimaryLink>
-              <SecondaryLink to="#configurations" className="w-full justify-center sm:w-auto">
+              <SecondaryLink to={`/portfolio#${detail.id}-configurations`} className="w-full justify-center sm:w-auto">
                 See the five layouts
               </SecondaryLink>
             </div>
@@ -298,53 +298,12 @@ export const StringerDetail = ({ detail }: { detail: Detail }) => (
       </Container>
     </section>
 
-    {/* ------------------------------ Configurations --------------------------- */}
-    <section id="configurations" className="scroll-mt-28 border-y border-line bg-warm py-[clamp(4rem,7vw,6.5rem)]">
-      <Container>
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHead index="03" kicker="Configurations" title={detail.configs.heading} lede={detail.configs.lede} />
-          <p className="max-w-[34ch] rounded-[10px] border border-line bg-elev px-4 py-3 text-sm leading-relaxed text-muted">
-            {detail.configs.note}
-          </p>
-        </div>
-
-        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {detail.configs.items.map((config, index) => (
-            <li key={config.name}>
-              <Reveal className="h-full" delay={index * 0.04}>
-                <div className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-elev shadow-[var(--shadow-card)] transition-[box-shadow,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)]">
-                  <img
-                    src={config.image}
-                    alt={`${config.name} — ${detail.title} steel stringer layout`}
-                    width={1110}
-                    height={500}
-                    loading="lazy"
-                    decoding="async"
-                    className="aspect-[111/50] w-full border-b border-line bg-white object-contain"
-                  />
-                  <div className="flex flex-1 flex-col p-5">
-                    <div className="flex items-baseline justify-between gap-3">
-                      <h3 className="text-lg">{config.name}</h3>
-                      <span className="shrink-0 font-display text-[0.7rem] font-semibold uppercase tracking-[0.1em] text-brass tabular-nums">
-                        {config.code}
-                      </span>
-                    </div>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">{config.note}</p>
-                  </div>
-                </div>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
-      </Container>
-    </section>
-
     {/* ------------------------- Measurements & wall build ---------------------- */}
     <section className="store-section">
       <Container>
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
-            <SectionHead index="04" kicker="Specification" title={detail.specs.heading} />
+            <SectionHead index="03" kicker="Specification" title={detail.specs.heading} />
             <dl className="mt-8">
               {detail.specs.rows.map((row) => (
                 <div
@@ -397,7 +356,7 @@ export const StringerDetail = ({ detail }: { detail: Detail }) => (
     {/* -------------------------------- Finishes ------------------------------- */}
     <section className="store-section">
       <Container>
-        <SectionHead index="05" kicker="Finish" title={detail.finishes.heading} />
+        <SectionHead index="04" kicker="Finish" title={detail.finishes.heading} />
         <p className="mt-5 max-w-[52ch] leading-relaxed text-muted">{detail.finishes.body}</p>
         <FinishGrid colors={detail.finishes.colors} fallbackTag={detail.finishes.tag ?? "Primer"} />
       </Container>
@@ -408,7 +367,7 @@ export const StringerDetail = ({ detail }: { detail: Detail }) => (
       <Container>
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
-            <SectionHead index="06" kicker="Questions" title="Before you commit" />
+            <SectionHead index="05" kicker="Questions" title="Before you commit" />
             <p className="mt-5 max-w-[36ch] text-sm leading-relaxed text-muted">
               The things buyers ask us before a floating stair is quoted — answered the way we answer them
               on the phone.
