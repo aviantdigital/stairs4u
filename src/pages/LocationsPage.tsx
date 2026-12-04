@@ -238,8 +238,9 @@ export const LocationsPage = () => {
                 <Truck size={20} weight="light" aria-hidden="true" className="text-brass" />
                 <h3 className="mt-2 text-sm font-semibold text-ink">Treads cross the border</h3>
                 <p className="mt-1 text-sm leading-relaxed text-muted">
-                  Solid-wood treads ship crated from Burlington to any US state. Freight and duties
-                  are quoted with the order, never billed as a surprise.
+                  Solid-wood treads ship crated from Burlington to any US state. Checkout rates
+                  the delivery ZIP code, brokerage included. Canadian-milled treads enter duty-free
+                  under CUSMA.
                 </p>
               </div>
               <div className="rounded-xl border border-line bg-canvas p-4">
