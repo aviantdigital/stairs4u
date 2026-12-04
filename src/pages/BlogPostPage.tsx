@@ -97,7 +97,44 @@ const Block = ({ block }: { block: BlogBlock }) => {
     case "table":
       return (
         <figure className="mt-7">
-          <div className="overflow-x-auto rounded-[var(--radius-card)] border border-line">
+          <ul className="grid list-none gap-3 sm:hidden" aria-label={block.caption}>
+            {block.rows.map((row) => (
+              <li
+                key={row.join("|")}
+                className="rounded-[var(--radius-card)] border border-line bg-elev px-4 py-4"
+              >
+                <p className="font-display text-base font-semibold leading-snug tracking-tight text-ink">
+                  {row[0]}
+                </p>
+                <dl className="mt-3 grid gap-3">
+                  {block.head.slice(1).map((label, index) => {
+                    const value = row[index + 1]
+                    if (!value) return null
+                    const inline = value.length <= 36
+                    return (
+                      <div
+                        key={label}
+                        className={inline ? "flex items-baseline justify-between gap-4" : undefined}
+                      >
+                        <dt className="text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-muted">
+                          {label}
+                        </dt>
+                        <dd
+                          className={cn(
+                            "text-sm leading-relaxed text-ink",
+                            inline ? "text-right font-medium" : "mt-1",
+                          )}
+                        >
+                          {value}
+                        </dd>
+                      </div>
+                    )
+                  })}
+                </dl>
+              </li>
+            ))}
+          </ul>
+          <div className="overflow-x-auto rounded-[var(--radius-card)] border border-line max-sm:hidden">
             <table className="w-full min-w-[34rem] border-collapse text-left text-sm">
               <thead>
                 <tr className="bg-elev">
