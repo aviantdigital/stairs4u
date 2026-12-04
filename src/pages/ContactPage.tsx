@@ -136,12 +136,17 @@ export function ContactPage() {
       <main className="mx-auto max-w-6xl px-4 pb-16 lg:px-8">
         {/* Which market is answering */}
         <Reveal>
-          <div className="mt-8 flex flex-col gap-4 rounded-full border border-line bg-elev px-5 py-3 shadow-[var(--shadow-card)] sm:flex-row sm:items-center sm:justify-between sm:py-2.5 sm:pl-6 sm:pr-2.5">
-            <p className="text-sm text-ink">
-              <span className="font-semibold">{region.name}</span>
-              <span className="text-muted"> · {region.place}</span>
-            </p>
-            <RegionSwitcher label="Choose your service region" />
+          <div className="mt-8 rounded-[var(--radius-card)] border border-line bg-elev p-4 shadow-[var(--shadow-card)] sm:flex sm:items-center sm:justify-between sm:gap-6 sm:rounded-full sm:py-2.5 sm:pl-6 sm:pr-2.5">
+            <div className="min-w-0">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">Service region</p>
+              <p className="mt-1 text-base font-semibold leading-snug text-ink">{region.name}</p>
+              <p className="text-sm text-muted">{region.place}</p>
+            </div>
+            <RegionSwitcher
+              variant="choice"
+              label="Choose your service region"
+              className="mt-4 sm:mt-0 sm:shrink-0"
+            />
           </div>
         </Reveal>
 
@@ -342,10 +347,10 @@ export function ContactPage() {
 
         {/* How it works */}
         <Reveal delay={0.1}>
-          <section className="mt-14" aria-labelledby="how-it-works">
+          <section className="mt-14 max-sm:text-center" aria-labelledby="how-it-works">
             <h2
               id="how-it-works"
-              className="max-w-[28ch] font-display text-[var(--step-h2)] font-bold leading-tight tracking-tight text-ink"
+              className="max-sm:mx-auto max-sm:max-w-[14ch] font-display text-[var(--step-h2)] font-bold leading-tight tracking-tight text-ink sm:max-w-[28ch]"
             >
               From first message to finished stairs
             </h2>
@@ -355,7 +360,7 @@ export function ContactPage() {
                   key={title}
                   className="rounded-[var(--radius-card)] border border-line bg-elev p-6 shadow-[var(--shadow-card)]"
                 >
-                  <span className="flex size-11 items-center justify-center rounded-full bg-canvas text-brass ring-1 ring-line">
+                  <span className="flex size-11 items-center justify-center rounded-full bg-canvas text-brass ring-1 ring-line max-sm:mx-auto">
                     <Icon size={20} weight="light" aria-hidden="true" />
                   </span>
                   <h3 className="mt-4 font-semibold text-ink">{title}</h3>
