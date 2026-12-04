@@ -12,6 +12,7 @@ import { PrimaryButton } from "../components/ui/Buttons"
 import { Reveal } from "../components/ui/Reveal"
 import { focusRing } from "../components/ui/Buttons"
 import { RegionSwitcher } from "../components/ui/RegionSwitcher"
+import { ServiceAreas } from "../components/ui/ServiceAreas"
 import { PageHero } from "../components/ui/Craft"
 import { STRINGERS } from "../data/stringers"
 import { REGION_LIST } from "../data/locations"
@@ -333,16 +334,7 @@ export function ContactPage() {
                 <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
                   Serving {region.short}
                 </h3>
-                <ul className="mt-3 flex flex-wrap gap-1.5">
-                  {region.areas.map((area) => (
-                    <li
-                      key={area}
-                      className="rounded-full bg-canvas px-2.5 py-1 text-xs font-medium text-ink ring-1 ring-line"
-                    >
-                      {area}
-                    </li>
-                  ))}
-                </ul>
+                <ServiceAreas region={region} className="mt-4" />
               </div>
             </aside>
           </Reveal>

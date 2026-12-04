@@ -13,6 +13,7 @@ import {
 import { PageHero } from "../components/ui/Craft"
 import { PrimaryLink, focusRing } from "../components/ui/Buttons"
 import { Reveal } from "../components/ui/Reveal"
+import { ServiceAreas } from "../components/ui/ServiceAreas"
 import { REGION_LIST } from "../data/locations"
 import { SITE_NAME, SITE_URL, useSeo } from "../lib/seo"
 import { useRegion } from "../lib/region"
@@ -189,16 +190,20 @@ export const LocationsPage = () => {
 
                   <div className="mt-5">
                     <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Service area</p>
-                    <ul className="mt-2 flex flex-wrap gap-1.5">
-                      {market.areas.map((area) => (
-                        <li
-                          key={area}
-                          className="rounded-pill border border-line px-2.5 py-1 text-[11px] font-medium text-muted"
-                        >
-                          {area}
-                        </li>
-                      ))}
-                    </ul>
+                    {market.areaGroups ? (
+                      <ServiceAreas region={market} className="mt-3" />
+                    ) : (
+                      <ul className="mt-2 flex flex-wrap gap-1.5">
+                        {market.areas.map((area) => (
+                          <li
+                            key={area}
+                            className="rounded-pill border border-line px-2.5 py-1 text-[11px] font-medium text-muted"
+                          >
+                            {area}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
 
                   <div className="mt-auto pt-6">
