@@ -12,7 +12,7 @@ import { NotFoundPage } from "./NotFoundPage"
 
 // Mono-stringer designs share the stair photography; steel stringers have their own photo.
 const MONO_PHOTOS: Record<string, { photo: string; alt: string }> = {
-  "design-i": { photo: "/st-1.webp", alt: "Center spine stair with open treads in a bright room" },
+  "design-i": { photo: "/gallery/st-7a.jpg", alt: "Glass rail and open oak treads on a dark mono stringer" },
   "design-ii": { photo: "/st-11a.webp", alt: "Plate stringer stair with oak treads beside a piano" },
   "design-iii": { photo: "/st-12a.webp", alt: "Timber treads on a slim steel spine" },
   "design-iv": { photo: "/st-8a.webp", alt: "Offset spine stair with clear tread edge" },

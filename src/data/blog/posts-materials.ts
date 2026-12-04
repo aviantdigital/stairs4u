@@ -136,8 +136,8 @@ export const materialPosts: BlogPost[] = [
     published: "2026-09-17",
     readMinutes: 7,
     hero: {
-      src: "/gallery/st-9a.jpg",
-      alt: "Hardwood flooring meeting the top step of a wood staircase",
+      src: "/gallery/st-11a.jpg",
+      alt: "Oak treads on a steel mono stringer with a glass rail",
     },
     intro:
       "The joint between a new hardwood floor and an existing stair is where two trades, two thicknesses and one very strict code dimension all collide. Get it right and nobody notices. Get it wrong and the top step is 19 mm taller than the rest of the flight — which is exactly what an inspector measures first.",

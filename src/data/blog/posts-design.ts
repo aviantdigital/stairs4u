@@ -11,8 +11,8 @@ export const designPosts: BlogPost[] = [
     published: "2026-09-24",
     readMinutes: 9,
     hero: {
-      src: "/gallery/st-2.jpg",
-      alt: "Modern stair railing with slim posts and a continuous handrail",
+      src: "/gallery/st-6.jpg",
+      alt: "Glass rail and open oak treads on a dark mono stringer",
     },
     intro:
       "A railing is two different things wearing one name: a guard, which stops you falling, and a handrail, which you hold. Ontario treats them separately, with separate heights and separate rules. Get those right and the rest is choosing what you want to look at for the next twenty years.",

@@ -20,8 +20,8 @@ export const STRINGERS: StringerDesign[] = [
     id: "kansas",
     name: "Kansas",
     summary: "Central mono stair stringer — one spine down the middle, treads cantilevered to both sides.",
-    photo: "/photos/stringers/kansas.webp",
-    alt: "Kansas central mono steel stair stringer",
+    photo: "/gallery/st-11a.jpg",
+    alt: "Central mono stair with a glass rail and oak treads",
   },
   {
     id: "madrid",

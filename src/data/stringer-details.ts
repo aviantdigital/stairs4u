@@ -220,8 +220,8 @@ export const STRINGER_DETAILS: Record<string, StringerDetail> = {
     lede:
       "One steel spine down the centre of the stair, with every tread set down into it. No tread plate, no bracket, no screw head on the stair side, so from the room you see a run of floating boards over a single flush line of steel.",
     hero: {
-      photo: "/photos/stringers/new-york/install-1.webp",
-      alt: "New York central steel stringer carrying floating timber treads with a glass railing",
+      photo: "/gl-77.webp",
+      alt: "Glass rail and lit oak treads on a central steel mono stringer",
     },
     facts: [
       { label: "Max tread width", value: "54 in" },
