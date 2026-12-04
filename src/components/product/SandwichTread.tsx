@@ -3,7 +3,7 @@ import { woodSwatchUrl } from "../../lib/wood"
 
 type Pt = [number, number]
 
-const STRIPS = 8
+const STRIPS = 7
 
 const channel = (hex: string, index: number) => Number.parseInt(hex.replace("#", "").slice(index, index + 2), 16)
 
