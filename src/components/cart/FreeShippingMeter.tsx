@@ -29,7 +29,7 @@ export const FreeShippingMeter = ({ className }: { className?: string }) => {
             <Truck size={16} weight="light" aria-hidden="true" className="mt-px shrink-0 text-brass" />
           )}
           <span className="min-w-0">
-            {earned ? "Free delivery unlocked" : `${remainingLabel} away from free delivery`}
+            {earned ? "Free Florida delivery unlocked" : `${remainingLabel} away from free Florida delivery`}
           </span>
         </p>
         <span className="shrink-0 text-[11px] font-semibold tabular-nums text-muted">{percent}%</span>
@@ -52,8 +52,8 @@ export const FreeShippingMeter = ({ className }: { className?: string }) => {
 
       <p className="mt-2 text-[11px] leading-relaxed text-muted">
         {earned
-          ? `This order ships free across ${FREE_DELIVERY_MARKET}.`
-          : `Orders above ${thresholdLabel} ship free across ${FREE_DELIVERY_MARKET}.`}
+          ? `Florida addresses ship free on this order. Other addresses are rated at checkout.`
+          : `Orders above ${thresholdLabel} ship free to ${FREE_DELIVERY_MARKET}. Other addresses are rated at checkout.`}
       </p>
     </div>
   )

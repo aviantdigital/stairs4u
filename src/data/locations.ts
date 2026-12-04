@@ -108,7 +108,7 @@ export const REGIONS: Record<RegionId, Region> = {
     ],
     build: "Steel bent and wood milled in Burlington, Ontario.",
     install: "Installed across Toronto, the GTA and southern Ontario.",
-    ship: "Treads ship province-wide, from Ottawa to Windsor.",
+    ship: "Treads ship anywhere in Canada, crated from Burlington. Checkout rates the delivery postal code.",
     code: "Detailing to the Ontario Building Code (OBC 2024) and local municipal inspection.",
     climate: "Stairs here live through a dry February and a humid August, so we slot fixings and leave the wood room to move.",
     areas: [
@@ -156,7 +156,7 @@ export const REGIONS: Record<RegionId, Region> = {
     ],
     build: "Treads cut in Burlington, steel fabricated to Florida shop drawings.",
     install: "Installed across Miami-Dade, Broward and Palm Beach counties.",
-    ship: "Treads ship to any US state, crated and freight-quoted.",
+    ship: "Treads ship to any US state, crated from Burlington. Checkout rates the delivery ZIP code.",
     code: "Detailing to the Florida Building Code, with Miami-Dade NOA product approvals where the High-Velocity Hurricane Zone applies.",
     climate: "Salt air, driving rain and year-round AC mean sealed end grain and stainless or powder-coated steel — not the same spec as a Toronto basement.",
     areas: FLORIDA_AREA_GROUPS.flatMap((group) => group.areas),

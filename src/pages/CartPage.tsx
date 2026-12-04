@@ -81,7 +81,9 @@ export const CartPage = () => {
             <span className="text-muted">Subtotal</span>
             <span className="store-price">{money(subtotal)}</span>
           </p>
-          <p className="mt-2 text-sm text-muted">Sample total in {currency}. Shipping is quoted with the stair.</p>
+          <p className="mt-2 text-sm text-muted">
+            Subtotal in {currency}. Shipping is calculated at checkout from the delivery address.
+          </p>
           {lines.length > 0 ? (
             <div className="mt-6">
               <PrimaryLink to="/checkout" className="w-full justify-between">

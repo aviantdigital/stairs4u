@@ -177,7 +177,9 @@ export const CartDrawer = () => {
             {lines.length > 0 && (
               <div className="border-t border-line px-5 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
                 <FreeShippingMeter className="mb-4" />
-                <p className="text-sm text-muted">Sample total in {currency}. Nothing is charged.</p>
+                <p className="text-sm text-muted">
+                  Subtotal in {currency}. Shipping is calculated at checkout. Nothing is charged.
+                </p>
                 <p className="store-price mt-2 text-[2rem]">{money(subtotal)}</p>
                 <div className="mt-5">
                   <PrimaryLink to="/checkout" onClick={handleClose} className="w-full justify-between">

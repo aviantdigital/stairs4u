@@ -58,7 +58,7 @@ export const TreadDetails = ({
     {
       icon: Truck,
       title: "Two to three weeks",
-      body: "About 2 weeks unfinished, about 3 weeks stained to match. Crating and freight quoted with your order, no surprises at the dock.",
+      body: "About 2 weeks unfinished, about 3 weeks stained to match. Freight is rated at checkout from the delivery address, crate included.",
     },
   ]
 
@@ -115,7 +115,7 @@ export const TreadDetails = ({
     },
     {
       question: "Lead time, freight and samples",
-      answer: `${leadTime(config.finish)} We can send a ${species.name} sample before you commit, and we'll quote freight against your delivery postcode — treads ship crated, not boxed.`,
+      answer: `${leadTime(config.finish)} We can send a ${species.name} sample before you commit. Checkout rates freight from the delivery postal code — treads ship crated, not boxed.`,
     },
   ]
 
