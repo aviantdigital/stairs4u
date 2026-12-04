@@ -476,7 +476,7 @@ export const ProductPage = () => {
                 {[
                   "Sandwich-glued so it stays flat",
                   "Faces, edges and ends finished",
-                  "1/8 in round-over nosing",
+                  "1/8 in round nose",
                 ].map((item) => (
                   <li key={item} className="flex items-center gap-2">
                     <Check size={14} weight="bold" aria-hidden="true" className="text-brass" />
