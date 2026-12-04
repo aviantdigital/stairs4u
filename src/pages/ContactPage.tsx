@@ -347,10 +347,10 @@ export function ContactPage() {
 
         {/* How it works */}
         <Reveal delay={0.1}>
-          <section className="mt-14" aria-labelledby="how-it-works">
+          <section className="mt-14 max-sm:text-center" aria-labelledby="how-it-works">
             <h2
               id="how-it-works"
-              className="max-w-[28ch] font-display text-[var(--step-h2)] font-bold leading-tight tracking-tight text-ink"
+              className="max-sm:mx-auto max-sm:max-w-[14ch] font-display text-[var(--step-h2)] font-bold leading-tight tracking-tight text-ink sm:max-w-[28ch]"
             >
               From first message to finished stairs
             </h2>
@@ -360,7 +360,7 @@ export function ContactPage() {
                   key={title}
                   className="rounded-[var(--radius-card)] border border-line bg-elev p-6 shadow-[var(--shadow-card)]"
                 >
-                  <span className="flex size-11 items-center justify-center rounded-full bg-canvas text-brass ring-1 ring-line">
+                  <span className="flex size-11 items-center justify-center rounded-full bg-canvas text-brass ring-1 ring-line max-sm:mx-auto">
                     <Icon size={20} weight="light" aria-hidden="true" />
                   </span>
                   <h3 className="mt-4 font-semibold text-ink">{title}</h3>
