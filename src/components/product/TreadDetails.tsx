@@ -14,6 +14,7 @@ import {
 import { useMoney } from "../../lib/region"
 import { Accordion } from "../ui/Accordion"
 import { PrimaryButton, SecondaryLink } from "../ui/Buttons"
+import { SandwichTread } from "./SandwichTread"
 
 const eyebrow = "text-xs font-semibold uppercase tracking-[0.16em] text-brass"
 
@@ -36,8 +37,6 @@ export const TreadDetails = ({
   onAdd: () => void
 }) => {
   const money = useMoney()
-  const face = `linear-gradient(92deg, ${species.base} 0%, ${species.grain} 52%, ${species.base} 100%)`
-  const core = `repeating-linear-gradient(90deg, ${species.base} 0 12px, ${species.grain} 12px 14px)`
 
   const values = [
     {
@@ -162,27 +161,14 @@ export const TreadDetails = ({
             <p className={eyebrow}>The build</p>
             <h2 className="mt-3 text-2xl sm:text-3xl">Inside the sandwich</h2>
 
-            <figure className="mt-6 rounded-[var(--radius-card)] border border-line bg-elev p-5">
-              <div className="flex items-stretch gap-4">
-                <div className="min-w-0 flex-1">
-                  <div className="h-7 rounded-t-[3px]" style={{ background: face }} />
-                  <div className="h-px bg-brass/70" />
-                  <div className="h-24" style={{ background: core }} />
-                  <div className="h-px bg-brass/70" />
-                  <div className="h-7 rounded-b-[3px]" style={{ background: face }} />
-                </div>
-                <div className="flex w-10 shrink-0 flex-col items-center justify-between border-l border-dashed border-line pl-3 text-[11px] text-muted">
-                  <span aria-hidden="true">—</span>
-                  <span className="font-semibold text-ink">{thicknessLabel(config.thickness)}</span>
-                  <span aria-hidden="true">—</span>
-                </div>
-              </div>
+            <figure className="mt-6 rounded-[var(--radius-card)] border border-line bg-elev p-4 sm:p-5">
+              <SandwichTread species={species} thickness={config.thickness} />
 
-              <dl className="mt-5 grid gap-2.5 text-sm">
+              <dl className="mt-4 grid gap-2.5 text-sm">
                 {[
-                  ["01", "Wear face", `Solid ${species.name}, grain running the length of the tread`],
-                  ["02", "Core", "Edge-glued strips set on edge — no voids, no honeycomb"],
-                  ["03", "Balance face", "Same species underneath, so the panel pulls against itself"],
+                  ["01", "Wear face", `Solid ${species.name}, grain along the length. The 1/8 in nose is cut in this layer, so the core stays hidden.`],
+                  ["02", "Core", "Narrow strips stood on edge and glued face to face. Solid wood, no voids, no honeycomb."],
+                  ["03", "Balance face", `The same thickness of ${species.name} underneath, grain the same way, so the tread pulls against itself.`],
                 ].map(([index, term, detail]) => (
                   <div key={term} className="grid grid-cols-[1.5rem_1fr] gap-3">
                     <dt className="font-display text-xs font-semibold text-brass tabular-nums">{index}</dt>
@@ -192,8 +178,9 @@ export const TreadDetails = ({
                   </div>
                 ))}
               </dl>
-              <figcaption className="mt-4 border-t border-line pt-3 text-xs text-muted">
-                Glue lines are clamped under pressure, so the bond ends up stronger than the wood either side of it.
+              <figcaption className="mt-4 border-t border-line pt-3 text-xs leading-relaxed text-muted">
+                Shown pulled apart. Clamped, the three layers are one {thicknessLabel(config.thickness)} tread. The glue
+                line cures harder than the wood on either side of it.
               </figcaption>
             </figure>
           </div>
