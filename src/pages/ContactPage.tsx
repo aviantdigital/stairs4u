@@ -5,7 +5,6 @@ import {
   MapPin,
   Clock,
   CheckCircle,
-  ArrowUpRight,
   Buildings,
   Ruler,
 } from "@phosphor-icons/react"
@@ -13,6 +12,7 @@ import { PrimaryButton } from "../components/ui/Buttons"
 import { Reveal } from "../components/ui/Reveal"
 import { focusRing } from "../components/ui/Buttons"
 import { RegionSwitcher } from "../components/ui/RegionSwitcher"
+import { ServiceAreas } from "../components/ui/ServiceAreas"
 import { PageHero } from "../components/ui/Craft"
 import { STRINGERS } from "../data/stringers"
 import { REGION_LIST } from "../data/locations"
@@ -66,29 +66,24 @@ export function ContactPage() {
     path: "/contact",
   })
 
-  const contactCards = [
+  const contactDetails = [
     {
       icon: Phone,
       label: "Call us",
-      value: region.phone,
+      lines: [region.phone],
       href: region.phoneHref,
-      note:
-        region.id === "ontario"
-          ? "Fast answers on specs, quotes & lead times"
-          : "Miami studio line — Eastern time, Mon–Fri",
     },
     {
       icon: EnvelopeSimple,
       label: "Email",
-      value: region.email,
+      lines: [region.email],
       href: `mailto:${region.email}`,
-      note: "Usually answered the same day",
     },
     {
       icon: MapPin,
       label: region.place,
-      value: region.addressLines[0],
-      note: `${region.addressLines[1]} — ${region.build}`,
+      lines: region.addressLines,
+      href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(region.maps)}`,
     },
   ]
 
@@ -141,18 +136,11 @@ export function ContactPage() {
       <main className="mx-auto max-w-6xl px-4 pb-16 lg:px-8">
         {/* Which market is answering */}
         <Reveal>
-          <div className="mt-10 flex flex-col gap-4 rounded-[var(--radius-card)] border border-line bg-elev p-5 shadow-[var(--shadow-card)] sm:flex-row sm:items-center sm:justify-between sm:p-6">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
-                You're contacting
-              </p>
-              <p className="mt-1 font-display text-lg font-bold tracking-tight text-ink">
-                {region.name} · {region.place}
-              </p>
-              <p className="mt-1 max-w-[46ch] text-sm leading-relaxed text-muted">
-                {region.install} Details, pricing and lead times below are for this market.
-              </p>
-            </div>
+          <div className="mt-8 flex flex-col gap-4 rounded-full border border-line bg-elev px-5 py-3 shadow-[var(--shadow-card)] sm:flex-row sm:items-center sm:justify-between sm:py-2.5 sm:pl-6 sm:pr-2.5">
+            <p className="text-sm text-ink">
+              <span className="font-semibold">{region.name}</span>
+              <span className="text-muted"> · {region.place}</span>
+            </p>
             <RegionSwitcher label="Choose your service region" />
           </div>
         </Reveal>
@@ -190,11 +178,11 @@ export function ContactPage() {
                 </div>
               ) : (
                 <>
-                  <h2 className="font-display text-xl font-bold tracking-tight text-ink">
+                  <h2 className="font-display text-2xl font-bold tracking-tight text-ink">
                     Request a free quote
                   </h2>
-                  <p className="mt-1 text-sm text-muted">
-                    Fields marked <span className="text-brass">*</span> are required.
+                  <p className="mt-1.5 max-w-[42ch] text-sm leading-relaxed text-muted">
+                    The stair, the address, and when you want it. We'll reply within one business day.
                   </p>
                   <form className="mt-6 space-y-5" onSubmit={onSubmit} noValidate>
                     <div className="grid gap-5 sm:grid-cols-2">
@@ -292,88 +280,64 @@ export function ContactPage() {
           </Reveal>
 
           {/* Contact details */}
-          <div className="space-y-4">
-            <Reveal delay={0.1}>
-              <div className="space-y-3">
-                {contactCards.map(({ icon: Icon, label, value, href, note }) => {
-                  const body = (
-                    <div className="flex gap-4 rounded-[var(--radius-card)] border border-line bg-elev p-5 shadow-[var(--shadow-card)] transition-[transform,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-brass/40 hover:shadow-[var(--shadow-card-hover)] group/card">
-                      <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-cta-well text-brass">
+          <Reveal delay={0.08}>
+            <aside className="overflow-hidden rounded-[var(--radius-card)] border border-line bg-elev shadow-[var(--shadow-card)] lg:sticky lg:top-28">
+              <h2 className="sr-only">Contact details</h2>
+              <ul>
+                {contactDetails.map(({ icon: Icon, label, lines, href }) => (
+                  <li key={label} className="border-b border-line">
+                    <a
+                      href={href}
+                      className={cn(
+                        "flex items-center gap-4 px-5 py-4 transition-colors duration-200 hover:bg-canvas",
+                        focusRing,
+                      )}
+                    >
+                      <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-canvas text-brass ring-1 ring-line">
                         <Icon size={20} weight="light" aria-hidden="true" />
                       </span>
-                      <div className="min-w-0">
-                        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">{label}</p>
-                        <p className="mt-1 flex items-center gap-1 font-semibold text-ink">
-                          {value}
-                          {href && (
-                            <ArrowUpRight
-                              size={14}
-                              weight="light"
-                              aria-hidden="true"
-                              className="opacity-0 transition-opacity duration-300 group-hover/card:opacity-100"
-                            />
-                          )}
-                        </p>
-                        <p className="mt-1 text-sm leading-relaxed text-muted">{note}</p>
-                      </div>
-                    </div>
-                  )
-                  return href ? (
-                    <a key={label} href={href} className={cn("block rounded-[var(--radius-card)]", focusRing)}>
-                      {body}
+                      <span className="min-w-0">
+                        <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
+                          {label}
+                        </span>
+                        {lines.map((line) => (
+                          <span key={line} className="block text-base font-semibold tracking-tight text-ink">
+                            {line}
+                          </span>
+                        ))}
+                      </span>
                     </a>
-                  ) : (
-                    <div key={label}>{body}</div>
-                  )
-                })}
-              </div>
-            </Reveal>
+                  </li>
+                ))}
+              </ul>
 
-            {/* Hours */}
-            <Reveal delay={0.15}>
-              <div className="rounded-[var(--radius-card)] border border-line bg-elev p-5 shadow-[var(--shadow-card)]">
+              <div className="border-b border-line px-5 py-5">
                 <div className="flex items-center gap-3">
-                  <span className="flex size-10 items-center justify-center rounded-lg bg-cta-well text-brass">
+                  <span className="flex size-11 items-center justify-center rounded-full bg-canvas text-brass ring-1 ring-line">
                     <Clock size={20} weight="light" aria-hidden="true" />
                   </span>
-                  <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
-                    {region.id === "ontario" ? "Showroom hours" : "Studio hours (ET)"}
-                  </h2>
+                  <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
+                    {region.id === "ontario" ? "Showroom hours" : "Studio hours"}
+                  </h3>
                 </div>
-                <dl className="mt-4 space-y-2 text-sm">
+                <dl className="mt-4 space-y-2.5 text-sm">
                   {region.hours.map(({ day, time }) => (
                     <div key={day} className="flex items-baseline justify-between gap-4">
                       <dt className="text-muted">{day}</dt>
-                      <dd className="font-medium text-ink">{time}</dd>
+                      <dd className="font-medium tabular-nums text-ink">{time}</dd>
                     </div>
                   ))}
                 </dl>
-                <p className="mt-4 border-t border-line pt-3 text-xs leading-relaxed text-muted">
-                  {region.code}
-                </p>
               </div>
-            </Reveal>
 
-            {/* Service area */}
-            <Reveal delay={0.2}>
-              <div className="rounded-[var(--radius-card)] border border-line bg-elev p-5 shadow-[var(--shadow-card)]">
-                <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
-                  Areas we serve in {region.short}
-                </h2>
-                <ul className="mt-3 flex flex-wrap gap-2">
-                  {region.areas.map((area) => (
-                    <li
-                      key={area}
-                      className="rounded-pill border border-line px-3 py-1 text-xs font-medium text-muted"
-                    >
-                      {area}
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-3 text-xs leading-relaxed text-muted">{region.ship}</p>
+              <div className="px-5 py-5">
+                <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
+                  Serving {region.short}
+                </h3>
+                <ServiceAreas region={region} className="mt-4" />
               </div>
-            </Reveal>
-          </div>
+            </aside>
+          </Reveal>
         </div>
 
         {/* How it works */}
@@ -391,7 +355,7 @@ export function ContactPage() {
                   key={title}
                   className="rounded-[var(--radius-card)] border border-line bg-elev p-6 shadow-[var(--shadow-card)]"
                 >
-                  <span className="flex size-10 items-center justify-center rounded-lg bg-cta-well text-brass">
+                  <span className="flex size-11 items-center justify-center rounded-full bg-canvas text-brass ring-1 ring-line">
                     <Icon size={20} weight="light" aria-hidden="true" />
                   </span>
                   <h3 className="mt-4 font-semibold text-ink">{title}</h3>

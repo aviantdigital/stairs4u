@@ -51,7 +51,35 @@ export type Region = {
   climate: string
   /** Service-area chips */
   areas: string[]
+  /** Cities grouped by county, when a flat list is hard to scan */
+  areaGroups?: { label: string; areas: string[] }[]
 }
+
+const FLORIDA_AREA_GROUPS: NonNullable<Region["areaGroups"]> = [
+  {
+    label: "Miami-Dade",
+    areas: [
+      "Miami",
+      "Miami Beach",
+      "Brickell",
+      "Coral Gables",
+      "Coconut Grove",
+      "North Miami",
+      "Aventura",
+      "Bal Harbour",
+      "Sunny Isles Beach",
+      "Key Biscayne",
+    ],
+  },
+  {
+    label: "Broward",
+    areas: ["Fort Lauderdale", "Hollywood"],
+  },
+  {
+    label: "Palm Beach",
+    areas: ["Boca Raton", "West Palm Beach"],
+  },
+]
 
 export const REGIONS: Record<RegionId, Region> = {
   ontario: {
@@ -131,22 +159,8 @@ export const REGIONS: Record<RegionId, Region> = {
     ship: "Treads ship to any US state, crated and freight-quoted.",
     code: "Detailing to the Florida Building Code, with Miami-Dade NOA product approvals where the High-Velocity Hurricane Zone applies.",
     climate: "Salt air, driving rain and year-round AC mean sealed end grain and stainless or powder-coated steel — not the same spec as a Toronto basement.",
-    areas: [
-      "Miami",
-      "Miami Beach",
-      "Brickell",
-      "Coral Gables",
-      "Coconut Grove",
-      "North Miami",
-      "Aventura",
-      "Bal Harbour",
-      "Sunny Isles Beach",
-      "Key Biscayne",
-      "Fort Lauderdale",
-      "Hollywood",
-      "Boca Raton",
-      "West Palm Beach",
-    ],
+    areas: FLORIDA_AREA_GROUPS.flatMap((group) => group.areas),
+    areaGroups: FLORIDA_AREA_GROUPS,
   },
 }
 

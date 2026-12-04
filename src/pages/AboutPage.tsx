@@ -11,6 +11,7 @@ import {
 import { PrimaryButton, focusRing } from "../components/ui/Buttons"
 import { Reveal } from "../components/ui/Reveal"
 import { RegionSwitcher } from "../components/ui/RegionSwitcher"
+import { ServiceAreas } from "../components/ui/ServiceAreas"
 import { PageHero } from "../components/ui/Craft"
 import { Link } from "react-router"
 import { useRegion } from "../lib/region"
@@ -188,16 +189,20 @@ export function AboutPage() {
                   </h2>
                   <RegionSwitcher label="Choose your service region" />
                 </div>
-                <ul className="mt-3 flex flex-wrap gap-2">
-                  {region.areas.map((area) => (
-                    <li
-                      key={area}
-                      className="rounded-pill border border-line px-3 py-1 text-xs font-medium text-muted"
-                    >
-                      {area}
-                    </li>
-                  ))}
-                </ul>
+                {region.areaGroups ? (
+                  <ServiceAreas region={region} className="mt-4" />
+                ) : (
+                  <ul className="mt-3 flex flex-wrap gap-2">
+                    {region.areas.map((area) => (
+                      <li
+                        key={area}
+                        className="rounded-pill border border-line px-3 py-1 text-xs font-medium text-muted"
+                      >
+                        {area}
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 <Link
                   to="/locations"
                   className={cn(
