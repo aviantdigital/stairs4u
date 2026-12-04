@@ -47,7 +47,7 @@ export const TreadDetails = ({
     {
       icon: Ruler,
       title: "Nosed, then hand-sanded",
-      body: "A 1/8 in round-over on the nose, every face and edge sanded by hand, and the underside finished too — it is the face you look at from below.",
+      body: "A 1/4 in round nose cut in the wear face, every face and edge sanded by hand, and the underside finished too — it is the face you look at from below.",
     },
     {
       icon: Scissors,
@@ -88,7 +88,7 @@ export const TreadDetails = ({
     ["Widths", WIDTHS.map((item) => item.label).join(", ")],
     ["Style", styleLabel(config.style)],
     ["Finish", config.finish === "unfinished" ? "Unfinished — ready to sand and coat" : "Stained to match your sample"],
-    ["Nosing", "1/8 in round-over, both long edges on request"],
+    ["Nosing", "1/4 in round, cut in the wear face"],
     ["Lead time", leadTime(config.finish)],
   ]
 
@@ -166,9 +166,9 @@ export const TreadDetails = ({
 
               <dl className="mt-4 grid gap-2.5 text-sm">
                 {[
-                  ["01", "Wear face", `Solid ${species.name}, grain along the length. The 1/8 in nose is cut in this layer, so the core stays hidden.`],
+                  ["01", "Wear face", `1/4 in of solid ${species.name}, grain along the length. The nose is a 1/4 in round cut in this layer, so the core stays hidden.`],
                   ["02", "Core", "Narrow strips stood on edge and glued face to face. Solid wood, no voids, no honeycomb."],
-                  ["03", "Balance face", `The same thickness of ${species.name} underneath, grain the same way, so the tread pulls against itself.`],
+                  ["03", "Balance face", `The same 1/4 in of ${species.name} underneath, grain the same way, so the tread pulls against itself.`],
                 ].map(([index, term, detail]) => (
                   <div key={term} className="grid grid-cols-[1.5rem_1fr] gap-3">
                     <dt className="font-display text-xs font-semibold text-brass tabular-nums">{index}</dt>

@@ -54,7 +54,7 @@ const specs = [
   },
   {
     label: "Sanding",
-    body: "Every face and edge, then an 1/8 in round-over on the nose.",
+    body: "Every face and edge, then a 1/4 in round nose cut in the wear face.",
   },
   {
     label: "Finishing",

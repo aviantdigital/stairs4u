@@ -16,22 +16,22 @@ const mix = (from: string, to: string, amount: number) => {
 /**
  * Exploded cutaway of a sandwich-glued tread.
  *
- * Two solid faces of equal thickness, grain running the length, with the
- * nosing rounded only in the wear face. Between them, narrow strips stand
- * on edge and are glued face to face — not a veneer skin and not a voided core.
+ * Two solid faces, each 1/4 in, grain running the length. The wear face
+ * carries a 1/4 in round nose cut in that layer only. Between them, narrow
+ * strips stand on edge and are glued face to face.
  */
 export const SandwichTread = ({ species, thickness }: { species: Species; thickness: ThicknessInches }) => {
-  const faceIn = Math.min(0.75, Math.max(0.5, thickness * 0.28))
-  const coreIn = Math.max(0.4, thickness - faceIn * 2)
-  const stack = 150
-  const unit = stack / thickness
+  const faceIn = 0.25
+  const noseIn = 0.25
+  const coreIn = Math.max(0.5, thickness - faceIn * 2)
+  const unit = 72
   const facePx = faceIn * unit
   const corePx = coreIn * unit
-  const gap = 28
+  const gap = 26
   const depthW = 148
   const run = 168
   const rise = 64
-  const nose = facePx * 0.42
+  const nose = noseIn * unit
 
   const balanceTop = facePx
   const coreBottom = balanceTop + gap
@@ -86,9 +86,9 @@ export const SandwichTread = ({ species, thickness }: { species: Species; thickn
     <svg viewBox={`0 0 ${width} ${height}`} role="img" className="h-auto w-full" aria-labelledby={`${prefix}-title ${prefix}-desc`}>
       <title id={`${prefix}-title`}>Sandwich-glued {species.name} tread, pulled apart</title>
       <desc id={`${prefix}-desc`}>
-        A solid {species.name} wear face with the nosing cut into it, a core of {STRIPS} strips stood on edge and
-        glued face to face, and a matching balance face underneath. Clamped, the three layers are one{" "}
-        {thicknessLabel(thickness)} tread.
+        A 1/4 in solid {species.name} wear face with a 1/4 in round nose cut into it, a core of {STRIPS} strips
+        stood on edge and glued face to face, and a matching 1/4 in balance face underneath. Clamped, the three
+        layers are one {thicknessLabel(thickness)} tread.
       </desc>
       <defs>
         <pattern id={grainId} patternUnits="userSpaceOnUse" width="128" height="84" patternTransform="rotate(-21)">
@@ -105,9 +105,6 @@ export const SandwichTread = ({ species, thickness }: { species: Species; thickn
         </clipPath>
         <clipPath id={`${prefix}-balance-front`}>
           <polygon points={frontQuad(0, balanceTop)} />
-        </clipPath>
-        <clipPath id={`${prefix}-wear-front`}>
-          <polygon points={frontQuad(wearBottom, wearTop - nose)} />
         </clipPath>
       </defs>
 
@@ -183,7 +180,7 @@ export const SandwichTread = ({ species, thickness }: { species: Species; thickn
       <polygon points={frontQuad(coreBottom, coreTop)} fill="none" stroke={edge} strokeWidth="0.8" />
       <polygon points={line([cut(0, coreTop), cut(1, coreTop), cut(1, coreBottom), cut(0, coreBottom)])} fill="none" stroke={edge} strokeWidth="1" />
 
-      {/* Wear face — long grain on top, quarter-round nosing cut only in this layer */}
+      {/* Wear face — 1/4 in solid cap. The nose is a 1/4 in round cut in this layer. */}
       <polygon points={topQuad(0, 1 - nose / depthW, wearTop)} fill={`url(#${grainId})`} />
       {Array.from({ length: 8 }, (_, step) => {
         const pointAt = (index: number): Pt => {
@@ -207,10 +204,6 @@ export const SandwichTread = ({ species, thickness }: { species: Species; thickn
           </g>
         )
       })}
-      <g clipPath={`url(#${prefix}-wear-front)`}>
-        <polygon points={frontQuad(wearBottom, wearTop - nose)} fill={`url(#${grainId})`} />
-        <polygon points={frontQuad(wearBottom, wearTop - nose)} fill={species.grain} opacity="0.16" />
-      </g>
       <g clipPath={`url(#${prefix}-wear)`}>
         <rect x={baseX - 1} y={baseY - wearTop - 1} width={depthW + 4} height={facePx + 4} fill={species.base} />
         <GrowthRings
