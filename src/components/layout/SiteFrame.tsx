@@ -98,8 +98,12 @@ export const SiteFrame = () => {
   useEffect(() => {
     const from = previousPath.current
     previousPath.current = pathname
+    // Wood and thickness stay on a tread URL. Keep the viewport where it is.
     const productPath = /^\/treads\/[^/]+\/[^/]+$/
-    if (productPath.test(from) && productPath.test(pathname)) return
+    const listingPath = /^\/treads(?:\/[^/]+)?$/
+    const sameConfigurator = productPath.test(from) && productPath.test(pathname)
+    const sameListing = listingPath.test(from) && listingPath.test(pathname)
+    if (sameConfigurator || sameListing) return
     if (hash) {
       const node = document.getElementById(hash.slice(1))
       if (node) {
