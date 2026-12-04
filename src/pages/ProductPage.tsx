@@ -27,6 +27,7 @@ import { usePageTitle } from "../lib/usePageTitle"
 import { preloadAllWoods, preloadWood } from "../lib/wood"
 import { Container } from "../components/layout/Container"
 import { ModelLoader } from "../components/three/ModelLoader"
+import { WebGLBoundary, canUseWebGL } from "../components/three/WebGLBoundary"
 import { PrimaryButton, PrimaryLink, focusRing } from "../components/ui/Buttons"
 import { PageHero } from "../components/ui/Craft"
 import { WoodSwatch } from "../components/ui/WoodSwatch"
@@ -149,6 +150,7 @@ export const ProductPage = () => {
   const [view, setView] = useState<"photo" | "3d">("photo")
   const [stageMounted, setStageMounted] = useState(false)
   const [modelReady, setModelReady] = useState(false)
+  const [webglFailed, setWebglFailed] = useState(false)
   const [addedSignature, setAddedSignature] = useState<string | null>(null)
   const resolvedSpecies = product?.id ?? "white-oak"
   const resolvedThickness = thickness?.inches ?? 3
@@ -168,7 +170,13 @@ export const ProductPage = () => {
 
   // Warm the WebGL stage while the shopper is still reading the photo, so tapping
   // "3D model" is instant instead of a spinner. It never competes with first paint.
+  // If this browser cannot create a context, skip the stage — mounting it throws
+  // and would blank the whole page, including Add to cart.
   useEffect(() => {
+    if (!canUseWebGL()) {
+      setWebglFailed(true)
+      return
+    }
     const mount = () => setStageMounted(true)
     const timer = window.setTimeout(mount, 1400)
     const idle = window.requestIdleCallback?.(() => {
@@ -182,6 +190,8 @@ export const ProductPage = () => {
   }, [])
 
   const handleModelReady = useCallback(() => setModelReady(true), [])
+  const handleWebGLFail = useCallback(() => setWebglFailed(true), [])
+  const handleView = (next: "photo" | "3d") => setView(next)
 
   if (!product || !thickness) {
     return (
@@ -263,7 +273,7 @@ export const ProductPage = () => {
                   key={id}
                   type="button"
                   aria-pressed={view === id}
-                  onClick={() => setView(id)}
+                  onClick={() => handleView(id)}
                   className={cn(
                     "min-h-9 rounded-full px-4 text-sm font-medium transition-colors duration-200",
                     focusRing,
@@ -271,7 +281,7 @@ export const ProductPage = () => {
                   )}
                 >
                   {label}
-                  {id === "3d" && !modelReady && (
+                  {id === "3d" && !modelReady && !webglFailed && (
                     <span className="ml-1.5 inline-block size-1.5 animate-pulse rounded-full bg-brass align-middle" aria-hidden="true" />
                   )}
                 </button>
@@ -298,7 +308,7 @@ export const ProductPage = () => {
             />
 
             {/* Mounted in the background so the model download finishes before it is asked for. */}
-            {stageMounted && (
+            {stageMounted && !webglFailed && (
               <div
                 className={cn(
                   "absolute inset-0 transition-opacity duration-500 ease-out",
@@ -307,13 +317,23 @@ export const ProductPage = () => {
                 aria-hidden={view !== "3d"}
                 inert={view !== "3d"}
               >
-                <Suspense fallback={null}>
-                  <TreadStage config={config} showChrome onReady={handleModelReady} />
-                </Suspense>
+                <WebGLBoundary onFail={handleWebGLFail}>
+                  <Suspense fallback={null}>
+                    <TreadStage config={config} showChrome onReady={handleModelReady} />
+                  </Suspense>
+                </WebGLBoundary>
               </div>
             )}
 
-            {view === "3d" && !modelReady && (
+            {view === "3d" && webglFailed && (
+              <div className="absolute inset-0 z-10 flex items-end bg-canvas/85 p-4">
+                <p className="max-w-[36ch] text-sm leading-relaxed text-ink">
+                  This browser can't start the 3D view. The photo is the tread.
+                </p>
+              </div>
+            )}
+
+            {view === "3d" && !webglFailed && !modelReady && (
               <div className="absolute inset-0 z-10 bg-canvas/80 backdrop-blur-[1px]">
                 <ModelLoader />
               </div>
