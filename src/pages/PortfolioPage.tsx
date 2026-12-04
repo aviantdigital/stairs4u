@@ -220,7 +220,7 @@ export function PortfolioPage() {
                   decoding="async"
                   className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
                 />
-                <span className="absolute bottom-3 left-3 rounded-full bg-white/92 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#171717]">
+                <span className="absolute bottom-1.5 left-1.5 whitespace-nowrap rounded-full bg-white/92 px-1.5 py-0.5 text-[10px] font-semibold uppercase leading-none tracking-[0.04em] text-[#171717] sm:bottom-3 sm:left-3 sm:px-3 sm:py-1.5 sm:text-[11px] sm:tracking-[0.14em]">
                   {shot.caption}
                 </span>
               </li>
