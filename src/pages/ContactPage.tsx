@@ -126,8 +126,8 @@ export function ContactPage() {
       <PageHero
         compact
         plain
-        photo="/gallery/st-6.jpg"
-        alt="Glass rail and open oak treads on a dark mono stringer"
+        photo="/gallery/st-7a.jpg"
+        alt="Frameless glass railing and oak treads on a dark central mono stringer"
         eyebrow="Contact"
         title="Let's build your stairs"
         lead="Staircases, railings and hardwood flooring, built and fitted by the crew that drew them, in Ontario and South Florida. Send the details and you'll hear back within one business day."
