@@ -27,26 +27,24 @@ export function AboutPage() {
     path: "/about",
   })
 
-  const contactCards = [
+  const contactDetails = [
     {
       icon: Phone,
       label: "Call us",
-      value: region.phone,
+      lines: [region.phone],
       href: region.phoneHref,
-      note: "Fast answers on specs, quotes & lead times",
     },
     {
       icon: EnvelopeSimple,
       label: "Email",
-      value: region.email,
+      lines: [region.email],
       href: `mailto:${region.email}`,
-      note: "We reply within one business day",
     },
     {
       icon: MapPin,
       label: region.place,
-      value: region.addressLines[0],
-      note: `${region.addressLines[1]} — ${region.install}`,
+      lines: region.addressLines,
+      href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(region.maps)}`,
     },
   ]
 
@@ -117,55 +115,45 @@ export function AboutPage() {
             </div>
           </Reveal>
 
-          {/* Contact / info cards */}
-          <div className="space-y-4">
-            <Reveal delay={0.1}>
-              <div className="space-y-3">
-                {contactCards.map(({ icon: Icon, label, value, href, note }) => {
-                  const body = (
-                    <div className="flex gap-4 rounded-[var(--radius-card)] border border-line bg-elev p-5 shadow-[var(--shadow-card)] transition-[transform,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-brass/40 hover:shadow-[var(--shadow-card-hover)] group/card">
-                      <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-cta-well text-brass">
+          <Reveal delay={0.08}>
+            <aside className="overflow-hidden rounded-[var(--radius-card)] border border-line bg-elev shadow-[var(--shadow-card)] lg:sticky lg:top-28">
+              <h2 className="sr-only">Contact details</h2>
+              <ul>
+                {contactDetails.map(({ icon: Icon, label, lines, href }) => (
+                  <li key={label} className="border-b border-line">
+                    <a
+                      href={href}
+                      className={cn(
+                        "flex items-center gap-4 px-5 py-4 transition-colors duration-200 hover:bg-canvas",
+                        focusRing,
+                      )}
+                    >
+                      <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-canvas text-brass ring-1 ring-line">
                         <Icon size={20} weight="light" aria-hidden="true" />
                       </span>
-                      <div className="min-w-0">
-                        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+                      <span className="min-w-0">
+                        <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
                           {label}
-                        </p>
-                        <p className="mt-1 flex items-center gap-1 font-semibold text-ink">
-                          {value}
-                          {href && (
-                            <ArrowUpRight
-                              size={14}
-                              weight="light"
-                              aria-hidden="true"
-                              className="opacity-0 transition-opacity duration-300 group-hover/card:opacity-100"
-                            />
-                          )}
-                        </p>
-                        <p className="mt-1 text-sm leading-relaxed text-muted">{note}</p>
-                      </div>
-                    </div>
-                  )
-                  return href ? (
-                    <a key={label} href={href} className={cn("block rounded-[var(--radius-card)]", focusRing)}>
-                      {body}
+                        </span>
+                        {lines.map((line) => (
+                          <span key={line} className="block text-base font-semibold tracking-tight text-ink">
+                            {line}
+                          </span>
+                        ))}
+                      </span>
                     </a>
-                  ) : (
-                    <div key={label}>{body}</div>
-                  )
-                })}
-              </div>
-            </Reveal>
+                  </li>
+                ))}
+              </ul>
 
-            <Reveal delay={0.15}>
-              <div className="rounded-[var(--radius-card)] border border-line bg-elev p-5 shadow-[var(--shadow-card)]">
+              <div className="border-b border-line px-5 py-5">
                 <div className="flex items-center gap-3">
-                  <span className="flex size-10 items-center justify-center rounded-lg bg-cta-well text-brass">
+                  <span className="flex size-11 items-center justify-center rounded-full bg-canvas text-brass ring-1 ring-line">
                     <ShieldCheck size={20} weight="light" aria-hidden="true" />
                   </span>
-                  <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+                  <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
                     Guarantees
-                  </h2>
+                  </h3>
                 </div>
                 <ul className="mt-4 space-y-2 text-sm leading-relaxed text-muted">
                   <li>
@@ -179,30 +167,15 @@ export function AboutPage() {
                   </li>
                 </ul>
               </div>
-            </Reveal>
 
-            <Reveal delay={0.2}>
-              <div className="rounded-[var(--radius-card)] border border-line bg-elev p-5 shadow-[var(--shadow-card)]">
+              <div className="px-5 py-5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
-                    Areas we serve in {region.short}
-                  </h2>
+                  <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
+                    Serving {region.short}
+                  </h3>
                   <RegionSwitcher label="Choose your service region" />
                 </div>
-                {region.areaGroups ? (
-                  <ServiceAreas region={region} className="mt-4" />
-                ) : (
-                  <ul className="mt-3 flex flex-wrap gap-2">
-                    {region.areas.map((area) => (
-                      <li
-                        key={area}
-                        className="rounded-pill border border-line px-3 py-1 text-xs font-medium text-muted"
-                      >
-                        {area}
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                <ServiceAreas region={region} className="mt-4" />
                 <Link
                   to="/locations"
                   className={cn(
@@ -210,12 +183,12 @@ export function AboutPage() {
                     focusRing,
                   )}
                 >
-                  Both workshops & full service area
+                  Both workshops and the full service area
                   <ArrowUpRight size={13} weight="light" aria-hidden="true" />
                 </Link>
               </div>
-            </Reveal>
-          </div>
+            </aside>
+          </Reveal>
         </div>
 
         {/* Capabilities */}
