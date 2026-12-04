@@ -162,7 +162,7 @@ export const TreadDetails = ({
             <h2 className="mt-3 text-2xl sm:text-3xl">Inside the sandwich</h2>
 
             <figure className="mt-6 rounded-[var(--radius-card)] border border-line bg-elev p-4 sm:p-5">
-              <SandwichTread species={species} thickness={config.thickness} />
+              <SandwichTread species={species} />
 
               <dl className="mt-4 grid gap-2.5 text-sm">
                 {[
@@ -179,8 +179,8 @@ export const TreadDetails = ({
                 ))}
               </dl>
               <figcaption className="mt-4 border-t border-line pt-3 text-xs leading-relaxed text-muted">
-                Shown pulled apart. Clamped, the three layers are one {thicknessLabel(config.thickness)} tread. The glue
-                line cures harder than the wood on either side of it.
+                Shown pulled apart. Clamped, the three layers are one 2-1/2 in tread. The glue line cures harder
+                than the wood on either side of it.
               </figcaption>
             </figure>
           </div>

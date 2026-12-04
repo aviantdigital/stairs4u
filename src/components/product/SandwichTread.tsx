@@ -1,4 +1,4 @@
-import { thicknessLabel, type Species, type ThicknessInches } from "../../data/catalog"
+import type { Species } from "../../data/catalog"
 import { woodSwatchUrl } from "../../lib/wood"
 
 type Pt = [number, number]
@@ -16,22 +16,17 @@ const mix = (from: string, to: string, amount: number) => {
 /**
  * Exploded cutaway of a sandwich-glued tread.
  *
- * Two solid faces, each 1/4 in, grain running the length. The wear face
- * carries a 1/4 in round nose cut in that layer only. Between them, narrow
- * strips stand on edge and are glued face to face.
+ * A 2-1/2 in tread. Faces are a thin cap with a 1/4 in nose in the wear
+ * face; the core is a shallow band of strips stood on edge, not a thick beam.
  */
-export const SandwichTread = ({ species, thickness }: { species: Species; thickness: ThicknessInches }) => {
-  const faceIn = 0.25
-  const noseIn = 0.25
-  const coreIn = Math.max(0.5, thickness - faceIn * 2)
-  const unit = 72
-  const facePx = faceIn * unit
-  const corePx = coreIn * unit
-  const gap = 26
-  const depthW = 148
-  const run = 168
-  const rise = 64
-  const nose = noseIn * unit
+export const SandwichTread = ({ species }: { species: Species }) => {
+  const facePx = 9
+  const corePx = 42
+  const gap = 16
+  const depthW = 248
+  const run = 132
+  const rise = 42
+  const nose = facePx
 
   const balanceTop = facePx
   const coreBottom = balanceTop + gap
@@ -86,9 +81,8 @@ export const SandwichTread = ({ species, thickness }: { species: Species; thickn
     <svg viewBox={`0 0 ${width} ${height}`} role="img" className="h-auto w-full" aria-labelledby={`${prefix}-title ${prefix}-desc`}>
       <title id={`${prefix}-title`}>Sandwich-glued {species.name} tread, pulled apart</title>
       <desc id={`${prefix}-desc`}>
-        A 1/4 in solid {species.name} wear face with a 1/4 in round nose cut into it, a core of {STRIPS} strips
-        stood on edge and glued face to face, and a matching 1/4 in balance face underneath. Clamped, the three
-        layers are one {thicknessLabel(thickness)} tread.
+        A 2-1/2 in {species.name} tread pulled apart: a 1/4 in wear face with a 1/4 in round nose, a 2 in core of{" "}
+        {STRIPS} strips stood on edge, and a matching 1/4 in balance face.
       </desc>
       <defs>
         <pattern id={grainId} patternUnits="userSpaceOnUse" width="128" height="84" patternTransform="rotate(-21)">
