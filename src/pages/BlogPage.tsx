@@ -269,7 +269,7 @@ export function BlogPage() {
                   >
                     {region.phone}
                   </a>
-                  . Someone answers during shop hours.
+                  . We answer the phone and reply to email during shop hours.
                 </p>
                 <p className="mt-3 text-sm text-muted">
                   {region.place}: {region.addressLines.join(", ")}. {region.ship}
