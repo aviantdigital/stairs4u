@@ -1,64 +1,60 @@
 import { linehaulCad, quoteShipping, type ShipPiece } from "../src/data/shipping-rates.ts"
 
-const oak: ShipPiece = {
+const oak = (qty: number, length = 42): ShipPiece => ({
   species: "white-oak",
-  length: 42,
+  length,
   width: 11.5,
   thickness: 3,
-  qty: 1,
-}
+  qty,
+})
 
-const quote = (country: "CA" | "US", province: string, postal: string, displayedSubtotal = 400) =>
+const quote = (country: "CA" | "US", province: string, postal: string, qty = 1) =>
   quoteShipping({
-    pieces: [oak],
+    pieces: [oak(qty)],
     country,
     province,
     postal,
-    displayedSubtotal,
-    floridaFreeAt: 1500,
   })
 
-const expectQuoted = (label: string, result: ReturnType<typeof quote>, cad: number, place: string) => {
+const expectQuoted = (label: string, result: ReturnType<typeof quote>, cad: number, place: string, lb: number) => {
   if (result.status !== "quoted") throw new Error(`${label} was ${result.status}`)
   if (result.cad !== cad) throw new Error(`${label} cad ${result.cad} !== ${cad} (${result.chargeableLb} lb, ${result.place})`)
   if (result.place !== place) throw new Error(`${label} place ${result.place} !== ${place}`)
-  if (result.chargeableLb !== 62) throw new Error(`${label} weight ${result.chargeableLb}`)
-  console.log("ok", label, result.cad, result.place)
+  if (result.chargeableLb !== lb) throw new Error(`${label} weight ${result.chargeableLb} !== ${lb}`)
+  console.log("ok", label, result.cad, result.place, result.chargeableLb)
 }
 
-expectQuoted("Toronto", quote("CA", "ON", "M5V 2L7"), 268, "Toronto")
-expectQuoted("Burlington", quote("CA", "ON", "L7P 1A5"), 279, "the Greater Toronto Area")
-expectQuoted("London", quote("CA", "ON", "N6A 1A1"), 268, "southwestern Ontario")
-expectQuoted("Windsor", quote("CA", "ON", "N9A 1A1"), 291, "Windsor")
-expectQuoted("Vancouver", quote("CA", "BC", "V6B 1A1"), 403, "Greater Vancouver")
-expectQuoted("Victoria", quote("CA", "BC", "V8W 1A1"), 516, "Victoria")
-expectQuoted("Halifax", quote("CA", "NS", "B3H 1A1"), 356, "Nova Scotia")
-expectQuoted("St. John's", quote("CA", "NL", "A1A 1A1"), 403, "St. John's")
-expectQuoted("Calgary", quote("CA", "AB", "T2P 1A1"), 371, "Calgary")
-expectQuoted("Whitehorse", quote("CA", "YT", "Y1A 1A1"), 538, "Whitehorse")
+expectQuoted("Toronto", quote("CA", "ON", "M5V 2L7"), 268, "Toronto", 62)
+expectQuoted("Burlington", quote("CA", "ON", "L7P 1A5"), 279, "the Greater Toronto Area", 62)
+expectQuoted("London", quote("CA", "ON", "N6A 1A1"), 268, "southwestern Ontario", 62)
+expectQuoted("Windsor", quote("CA", "ON", "N9A 1A1"), 291, "Windsor", 62)
+expectQuoted("Vancouver", quote("CA", "BC", "V6B 1A1"), 403, "Greater Vancouver", 62)
+expectQuoted("Victoria", quote("CA", "BC", "V8W 1A1"), 516, "Victoria", 62)
+expectQuoted("Halifax", quote("CA", "NS", "B3H 1A1"), 356, "Nova Scotia", 62)
+expectQuoted("St. John's", quote("CA", "NL", "A1A 1A1"), 403, "St. John's", 62)
+expectQuoted("Calgary", quote("CA", "AB", "T2P 1A1"), 371, "Calgary", 62)
+expectQuoted("Whitehorse", quote("CA", "YT", "Y1A 1A1"), 538, "Whitehorse", 62)
+expectQuoted("Florida", quote("US", "FL", "33181"), 755, "Florida", 62)
+expectQuoted("Portland", quote("US", "OR", "97201"), 865, "Oregon", 62)
+expectQuoted("New York", quote("US", "NY", "10001"), 655, "New York", 62)
 
-const florida = quote("US", "FL", "33181", 400)
-expectQuoted("Florida", florida, 755, "Florida")
+// A full stair still pays the crate. Merchandise value does not wipe the freight.
+const stair = quote("US", "FL", "33181", 14)
+expectQuoted("Florida stair", stair, 1030, "Florida", 596)
 
-const free = quote("US", "FL", "33181", 1500)
-if (free.status !== "quoted" || !free.free || free.cad !== 0 || free.ratedCad !== 755) {
-  throw new Error(`Florida free failed ${JSON.stringify(free)}`)
-}
-console.log("ok Florida free", free.ratedCad)
+const four = quote("US", "FL", "33181", 4)
+expectQuoted("Florida four", four, 865, "Florida", 180)
+if (four.cad <= 755) throw new Error("four treads should cost more to ship than one")
 
-const portland = quote("US", "OR", "97201")
-expectQuoted("Portland", portland, 865, "Oregon")
-
-const nyc = quote("US", "NY", "10001")
-expectQuoted("New York", nyc, 655, "New York")
+const torontoStair = quote("CA", "ON", "M5V 2L7", 14)
+expectQuoted("Toronto stair", torontoStair, 384, "Toronto", 596)
+if (torontoStair.cad <= 268) throw new Error("a heavier Toronto crate should cost more than one tread")
 
 const longTread = quoteShipping({
-  pieces: [{ ...oak, length: 60 }],
+  pieces: [oak(1, 60)],
   country: "CA",
   province: "ON",
   postal: "M5V 2L7",
-  displayedSubtotal: 400,
-  floridaFreeAt: 1500,
 })
 if (longTread.status !== "quoted" || longTread.cad !== 352 || !longTread.method.includes("tailgate")) {
   throw new Error(`long tread failed ${JSON.stringify(longTread)}`)

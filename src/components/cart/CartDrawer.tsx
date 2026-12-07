@@ -5,7 +5,7 @@ import { useNavigate } from "react-router"
 import { lineSummary, useCart } from "../../lib/cart"
 import { cn } from "../../lib/cn"
 import { useCurrencyCode, useMoney } from "../../lib/region"
-import { FreeShippingMeter } from "./FreeShippingMeter"
+import { FreightNote } from "./FreightNote"
 import { PrimaryButton, PrimaryLink, focusRing } from "../ui/Buttons"
 import { TreadPhoto } from "../ui/TreadPhoto"
 
@@ -185,7 +185,7 @@ export const CartDrawer = () => {
 
             {lines.length > 0 && (
               <div className="border-t border-line px-5 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
-                <FreeShippingMeter className="mb-4" />
+                <FreightNote className="mb-4" />
                 <p className="text-sm text-muted">
                   Subtotal in {currency}. Shipping is calculated at checkout. Nothing is charged.
                 </p>
