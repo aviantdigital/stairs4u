@@ -1,6 +1,6 @@
 import { Minus, Plus, Stack, X } from "@phosphor-icons/react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react"
 import { useNavigate } from "react-router"
 import { lineSummary, useCart } from "../../lib/cart"
 import { cn } from "../../lib/cn"
@@ -155,9 +155,11 @@ export const CartDrawer = () => {
                         >
                           <Minus size={16} weight="light" aria-hidden="true" />
                         </button>
-                        <span className="w-6 text-center font-medium tabular-nums" aria-live="polite">
-                          {line.qty}
-                        </span>
+                        <CartQtyField
+                          qty={line.qty}
+                          name={line.name}
+                          onCommit={(qty) => setQty(line.id, qty)}
+                        />
                         <button
                           type="button"
                           aria-label={`Increase ${line.name} quantity`}
@@ -199,5 +201,62 @@ export const CartDrawer = () => {
         </motion.div>
       )}
     </AnimatePresence>
+  )
+}
+
+const MAX_QTY = 24
+
+const CartQtyField = ({
+  qty,
+  name,
+  onCommit,
+}: {
+  qty: number
+  name: string
+  onCommit: (qty: number) => void
+}) => {
+  const [draft, setDraft] = useState<string | null>(null)
+  const value = draft ?? String(qty)
+
+  const handleChange = (next: string) => {
+    setDraft(next.replace(/\D/g, "").slice(0, 2))
+  }
+
+  const handleCommit = () => {
+    if (draft === null) return
+    if (draft === "") {
+      setDraft(null)
+      return
+    }
+    const parsed = Number.parseInt(draft, 10)
+    if (!Number.isFinite(parsed)) {
+      setDraft(null)
+      return
+    }
+    onCommit(Math.min(MAX_QTY, parsed))
+    setDraft(null)
+  }
+
+  const handleKeyDown = (event: ReactKeyboardEvent<HTMLInputElement>) => {
+    if (event.key !== "Enter") return
+    event.preventDefault()
+    event.currentTarget.blur()
+  }
+
+  return (
+    <input
+      type="text"
+      inputMode="numeric"
+      pattern="[0-9]*"
+      aria-label={`${name} quantity`}
+      value={value}
+      onChange={(event) => handleChange(event.target.value)}
+      onBlur={handleCommit}
+      onKeyDown={handleKeyDown}
+      className={cn(
+        "h-11 w-12 rounded-full border border-line bg-elev text-center text-sm font-medium tabular-nums text-ink",
+        focusRing,
+      )}
+    />
   )
 }
