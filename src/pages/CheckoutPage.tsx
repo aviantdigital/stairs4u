@@ -2,9 +2,7 @@ import { useState, type FormEvent } from "react"
 import { CaretDown } from "@phosphor-icons/react"
 import { lineSummary, useCart } from "../lib/cart"
 import { cn } from "../lib/cn"
-import { rateFor } from "../data/locations"
 import { useCurrencyCode, useMoney, useRegion } from "../lib/region"
-import { FREE_DELIVERY_THRESHOLD } from "../lib/shipping"
 import { usePageTitle } from "../lib/usePageTitle"
 import {
   PROVINCES,
@@ -64,7 +62,6 @@ export const CheckoutPage = () => {
   const money = useMoney()
   const currency = useCurrencyCode()
   const subtotal = lines.reduce((sum, line) => sum + line.unitPrice * line.qty, 0)
-  const displayedSubtotal = Math.round(subtotal * rateFor(currency))
   const quote = quoteShipping({
     pieces: lines.map((line) => ({
       species: line.species,
@@ -76,8 +73,6 @@ export const CheckoutPage = () => {
     country: form.country,
     province: form.province,
     postal: form.postal,
-    displayedSubtotal,
-    floridaFreeAt: FREE_DELIVERY_THRESHOLD,
   })
   const shippingCad = quote.status === "quoted" ? quote.cad : 0
   const total = subtotal + shippingCad
@@ -339,14 +334,6 @@ const ShippingAmount = ({
   quote: ShippingQuote
   money: (value: number) => string
 }) => {
-  if (quote.status === "quoted" && quote.free) {
-    return (
-      <span className="inline-flex flex-wrap items-center justify-end gap-2">
-        <span className="text-sm font-medium text-muted line-through">{money(quote.ratedCad)}</span>
-        <span>Free</span>
-      </span>
-    )
-  }
   if (quote.status === "quoted") return <span>{money(quote.cad)}</span>
   if (quote.status === "manual") return <span className="text-sm font-medium text-muted">Confirmed later</span>
   return <span className="text-muted">—</span>
@@ -366,10 +353,10 @@ const ShippingNote = ({
       <p
         className="text-sm leading-relaxed text-muted"
         aria-live={summary ? undefined : "polite"}
-        data-shipping-quote={summary ? (quote.free ? "free" : "rated") : undefined}
+        data-shipping-quote={summary ? "rated" : undefined}
       >
         <span className="font-medium text-ink">
-          {summary ? `${quote.detail}.` : quote.free ? `Free delivery. ${quote.detail}.` : `${money(quote.cad)} to ship. ${quote.detail}.`}
+          {summary ? `${quote.detail}.` : `${money(quote.cad)} to ship. ${quote.detail}.`}
         </span>{" "}
         {summary ? quote.method : null}
       </p>
@@ -392,7 +379,7 @@ const ShippingNote = ({
   if (!summary) return null
   return (
     <p className="text-sm leading-relaxed text-muted" data-shipping-quote="incomplete">
-      Enter a delivery postal code and the freight rate fills in. Florida orders of $1,500 or more ship free.
+      Enter a delivery postal code and the freight rate fills in from the weight of the treads.
     </p>
   )
 }
