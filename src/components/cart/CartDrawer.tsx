@@ -1,11 +1,12 @@
 import { Minus, Plus, Stack, X } from "@phosphor-icons/react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { useEffect, useRef } from "react"
+import { useNavigate } from "react-router"
 import { lineSummary, useCart } from "../../lib/cart"
 import { cn } from "../../lib/cn"
 import { useCurrencyCode, useMoney } from "../../lib/region"
 import { FreeShippingMeter } from "./FreeShippingMeter"
-import { PrimaryLink, focusRing } from "../ui/Buttons"
+import { PrimaryButton, PrimaryLink, focusRing } from "../ui/Buttons"
 import { TreadPhoto } from "../ui/TreadPhoto"
 
 const focusable = "a[href], button:not(:disabled), [tabindex]:not([tabindex='-1'])"
@@ -17,12 +18,18 @@ export const CartDrawer = () => {
   const setQty = useCart((state) => state.setQty)
   const remove = useCart((state) => state.remove)
   const reduce = useReducedMotion()
+  const navigate = useNavigate()
   const panelRef = useRef<HTMLElement>(null)
   const money = useMoney()
   const currency = useCurrencyCode()
   const subtotal = lines.reduce((sum, line) => sum + line.unitPrice * line.qty, 0)
 
   const handleClose = () => setOpen(false)
+
+  const handleCheckout = () => {
+    setOpen(false)
+    navigate("/checkout")
+  }
 
   useEffect(() => {
     if (!open) return
@@ -76,7 +83,7 @@ export const CartDrawer = () => {
           <motion.button
             type="button"
             aria-label="Close cart"
-            className="absolute inset-0 bg-[#14161a]/55"
+            className="absolute inset-0 z-0 bg-[#14161a]/55"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -89,7 +96,7 @@ export const CartDrawer = () => {
             role="dialog"
             aria-modal="true"
             aria-labelledby="cart-title"
-            className="absolute inset-y-0 right-0 z-10 flex w-full max-w-md flex-col border-l border-line bg-canvas shadow-[-24px_0_60px_rgb(0_0_0/0.35)]"
+            className="absolute inset-y-0 right-0 z-10 flex w-full max-w-md flex-col border-l border-line bg-canvas shadow-[-24px_0_60px_rgb(0_0_0/0.35)] pointer-events-auto"
             initial={reduce ? false : { x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
@@ -182,9 +189,9 @@ export const CartDrawer = () => {
                 </p>
                 <p className="store-price mt-2 text-[2rem]">{money(subtotal)}</p>
                 <div className="mt-5">
-                  <PrimaryLink to="/checkout" onClick={handleClose} className="w-full justify-between">
+                  <PrimaryButton onClick={handleCheckout} className="w-full justify-between">
                     Checkout
-                  </PrimaryLink>
+                  </PrimaryButton>
                 </div>
               </div>
             )}
