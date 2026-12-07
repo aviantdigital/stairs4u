@@ -151,12 +151,9 @@ export const ProductPage = () => {
   const [stageMounted, setStageMounted] = useState(false)
   const [modelReady, setModelReady] = useState(false)
   const [webglFailed, setWebglFailed] = useState(false)
-  const [addedSignature, setAddedSignature] = useState<string | null>(null)
   const resolvedSpecies = product?.id ?? "white-oak"
   const resolvedThickness = thickness?.inches ?? 3
   const config: TreadConfig = { ...cut, species: resolvedSpecies, thickness: resolvedThickness }
-  const signature = `${config.species}|${config.length}|${config.width}|${config.thickness}|${config.style}|${config.finish}|${qty}`
-  const added = addedSignature === signature
   const species = speciesById(config.species)
   usePageTitle(
     product && thickness ? `${thicknessLabel(config.thickness)} ${species.name} tread | Stairs4U` : "Page not found | Stairs4U",
@@ -228,7 +225,7 @@ export const ProductPage = () => {
       unitPrice: price,
       qty,
     })
-    setAddedSignature(signature)
+    setCartOpen(true)
   }
 
   return (
@@ -450,41 +447,18 @@ export const ProductPage = () => {
               </PrimaryButton>
             </div>
 
-            {added ? (
-              <div
-                role="status"
-                className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-card)] border border-line bg-elev px-4 py-3 text-sm"
-              >
-                <p className="font-medium text-ink">
-                  Added {qty} × {name} to your cart.
-                </p>
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setCartOpen(true)}
-                    className={cn("min-h-10 px-2 font-medium text-ink underline underline-offset-4", focusRing)}
-                  >
-                    View cart
-                  </button>
-                  <PrimaryLink to="/checkout" className="min-h-10 py-1 pl-4 pr-1 text-sm">
-                    Checkout
-                  </PrimaryLink>
-                </div>
-              </div>
-            ) : (
-              <ul className="grid gap-2 text-sm text-muted">
-                {[
-                  "Sandwich-glued so it stays flat",
-                  "Faces, edges and ends finished",
-                  "1/8 in round-over nosing",
-                ].map((item) => (
-                  <li key={item} className="flex items-center gap-2">
-                    <Check size={14} weight="bold" aria-hidden="true" className="text-brass" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            )}
+            <ul className="grid gap-2 text-sm text-muted">
+              {[
+                "Sandwich-glued so it stays flat",
+                "Faces, edges and ends finished",
+                "1/8 in round nose",
+              ].map((item) => (
+                <li key={item} className="flex items-center gap-2">
+                  <Check size={14} weight="bold" aria-hidden="true" className="text-brass" />
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </Container>
