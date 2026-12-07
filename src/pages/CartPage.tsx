@@ -53,7 +53,7 @@ export const CartPage = () => {
                       >
                         <Minus size={16} weight="light" aria-hidden="true" />
                       </button>
-                      <span className="w-6 text-center font-medium tabular-nums" aria-live="polite">
+                      <span className="min-w-6 px-1 text-center font-medium tabular-nums" aria-live="polite">
                         {line.qty}
                       </span>
                       <button

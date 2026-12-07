@@ -430,13 +430,13 @@ export const ProductPage = () => {
                 >
                   <Minus size={16} weight="light" aria-hidden="true" />
                 </button>
-                <span className="w-8 text-center font-medium tabular-nums" aria-live="polite">
+                <span className="min-w-8 px-1 text-center font-medium tabular-nums" aria-live="polite">
                   {qty}
                 </span>
                 <button
                   type="button"
                   aria-label="Increase quantity"
-                  onClick={() => setQty((value) => Math.min(24, value + 1))}
+                  onClick={() => setQty((value) => value + 1)}
                   className={cn("flex size-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-ink/5", focusRing)}
                 >
                   <Plus size={16} weight="light" aria-hidden="true" />

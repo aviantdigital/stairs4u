@@ -63,12 +63,12 @@ export const useCart = create<CartState>()(
         if (existing) {
           set({
             lines: get().lines.map((line) =>
-              line.id === id ? { ...line, qty: Math.min(24, line.qty + qty) } : line,
+              line.id === id ? { ...line, qty: line.qty + qty } : line,
             ),
           })
           return
         }
-        set({ lines: [...get().lines, { ...input, id, qty: Math.min(24, qty) }] })
+        set({ lines: [...get().lines, { ...input, id, qty }] })
       },
       setQty: (id, qty) => {
         if (qty <= 0) {
@@ -77,7 +77,7 @@ export const useCart = create<CartState>()(
         }
         set({
           lines: get().lines.map((line) =>
-            line.id === id ? { ...line, qty: Math.min(24, qty) } : line,
+            line.id === id ? { ...line, qty } : line,
           ),
         })
       },
