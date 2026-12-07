@@ -1,5 +1,5 @@
 import { Check, Minus, Plus } from "@phosphor-icons/react"
-import { lazy, Suspense, useCallback, useEffect, useState, type ReactNode } from "react"
+import { lazy, Suspense, useCallback, useEffect, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react"
 import { Link, useNavigate, useParams } from "react-router"
 import {
   FINISHES,
@@ -127,6 +127,60 @@ const WoodRail = ({ active, onPick }: { active: TreadConfig["species"]; onPick: 
     })}
   </div>
 )
+
+const ProductQtyField = ({
+  qty,
+  onChange,
+}: {
+  qty: number
+  onChange: (qty: number) => void
+}) => {
+  const [draft, setDraft] = useState<string | null>(null)
+  const value = draft ?? String(qty)
+
+  const handleChange = (next: string) => {
+    setDraft(next.replace(/\D/g, ""))
+  }
+
+  const handleBlur = () => {
+    if (draft === null) return
+    if (draft === "") {
+      setDraft(null)
+      return
+    }
+    const parsed = Number.parseInt(draft, 10)
+    if (!Number.isFinite(parsed) || parsed < 1) {
+      setDraft(null)
+      return
+    }
+    onChange(parsed)
+    setDraft(null)
+  }
+
+  const handleKeyDown = (event: ReactKeyboardEvent<HTMLInputElement>) => {
+    if (event.key !== "Enter") return
+    event.preventDefault()
+    event.currentTarget.blur()
+  }
+
+  return (
+    <input
+      type="text"
+      inputMode="numeric"
+      pattern="[0-9]*"
+      aria-label="Quantity"
+      value={value}
+      onChange={(event) => handleChange(event.target.value)}
+      onBlur={handleBlur}
+      onKeyDown={handleKeyDown}
+      style={{ width: `calc(${Math.max(2, value.length)}ch + 1.25rem)` }}
+      className={cn(
+        "h-11 min-w-8 bg-transparent px-1 text-center font-medium tabular-nums text-ink",
+        focusRing,
+      )}
+    />
+  )
+}
 
 /* --------------------------------- Page ----------------------------------- */
 
@@ -430,9 +484,7 @@ export const ProductPage = () => {
                 >
                   <Minus size={16} weight="light" aria-hidden="true" />
                 </button>
-                <span className="min-w-8 px-1 text-center font-medium tabular-nums" aria-live="polite">
-                  {qty}
-                </span>
+                <ProductQtyField qty={qty} onChange={setQty} />
                 <button
                   type="button"
                   aria-label="Increase quantity"
