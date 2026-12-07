@@ -8,12 +8,14 @@ const oak = (qty: number, length = 42): ShipPiece => ({
   qty,
 })
 
-const quote = (country: "CA" | "US", province: string, postal: string, qty = 1) =>
+const quote = (country: "CA" | "US", province: string, postal: string, qty = 1, displayedSubtotal = 400) =>
   quoteShipping({
     pieces: [oak(qty)],
     country,
     province,
     postal,
+    displayedSubtotal,
+    floridaFreeAt: 1500,
   })
 
 const expectQuoted = (label: string, result: ReturnType<typeof quote>, cad: number, place: string, lb: number) => {
@@ -38,9 +40,28 @@ expectQuoted("Florida", quote("US", "FL", "33181"), 755, "Florida", 62)
 expectQuoted("Portland", quote("US", "OR", "97201"), 865, "Oregon", 62)
 expectQuoted("New York", quote("US", "NY", "10001"), 655, "New York", 62)
 
-// A full stair still pays the crate. Merchandise value does not wipe the freight.
+// Under $1,500 the stair still pays the crate. At $1,500 Florida delivery is free
+// and the rated amount stays on the quote so checkout can show it struck through.
 const stair = quote("US", "FL", "33181", 14)
 expectQuoted("Florida stair", stair, 1030, "Florida", 596)
+
+const free = quote("US", "FL", "33181", 1, 1500)
+if (free.status !== "quoted" || !free.free || free.cad !== 0 || free.ratedCad !== 755) {
+  throw new Error(`Florida free failed ${JSON.stringify(free)}`)
+}
+console.log("ok Florida free", free.ratedCad)
+
+const freeStair = quote("US", "FL", "33181", 14, 1500)
+if (freeStair.status !== "quoted" || !freeStair.free || freeStair.cad !== 0 || freeStair.ratedCad !== 1030) {
+  throw new Error(`Florida free stair failed ${JSON.stringify(freeStair)}`)
+}
+console.log("ok Florida free stair", freeStair.ratedCad)
+
+const almost = quote("US", "FL", "33181", 14, 1499)
+if (almost.status !== "quoted" || almost.free || almost.cad !== 1030) {
+  throw new Error(`Florida just under failed ${JSON.stringify(almost)}`)
+}
+console.log("ok Florida just under", almost.cad)
 
 const four = quote("US", "FL", "33181", 4)
 expectQuoted("Florida four", four, 865, "Florida", 180)
@@ -55,6 +76,8 @@ const longTread = quoteShipping({
   country: "CA",
   province: "ON",
   postal: "M5V 2L7",
+  displayedSubtotal: 400,
+  floridaFreeAt: 1500,
 })
 if (longTread.status !== "quoted" || longTread.cad !== 352 || !longTread.method.includes("tailgate")) {
   throw new Error(`long tread failed ${JSON.stringify(longTread)}`)

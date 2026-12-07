@@ -454,8 +454,11 @@ export type ShippingQuote =
   | { status: "manual"; place: string; message: string }
   | {
       status: "quoted"
-      /** What the customer pays, in CAD. Always the rated freight — a merchandise total never waives the crate. */
+      /** What the customer pays, in CAD. Zero when Florida free delivery applies. */
       cad: number
+      /** Rated freight before a free-delivery waiver, in CAD. */
+      ratedCad: number
+      free: boolean
       place: string
       chargeableLb: number
       skids: number
@@ -468,6 +471,10 @@ export type QuoteInput = {
   country: ShipCountry
   province: string
   postal: string
+  /** Cart subtotal already converted into the currency on screen. */
+  displayedSubtotal: number
+  /** Free-delivery threshold in that same currency. */
+  floridaFreeAt: number
 }
 
 const canadaMethod = (tailgate: boolean) =>
@@ -584,21 +591,32 @@ export const quoteShipping = (input: QuoteInput): ShippingQuote => {
   if (input.pieces.length === 0) return { status: "incomplete" }
   const shipment = packShipment(input.pieces)
   const tailgate = needsTailgate(input.pieces, shipment.chargeableLb, shipment.skids)
-  // Weight already includes every tread. The customer pays that freight in full.
-  // A dollar threshold used to waive Florida delivery, which cost more than the treads earned.
-  const cad =
+  const ratedCad =
     input.country === "CA"
       ? canadaAllIn(shipment.chargeableLb, row, tailgate)
       : usAllIn(shipment.chargeableLb, row, tailgate)
+  // Florida orders at the advertised threshold ship free. Every other lane, and
+  // Florida orders under that amount, still pay the crate.
+  const free =
+    input.country === "US" &&
+    detected === "FL" &&
+    input.floridaFreeAt > 0 &&
+    input.displayedSubtotal >= input.floridaFreeAt
   const place = input.country === "CA" ? row.label : regionName("US", detected)
 
   return {
     status: "quoted",
-    cad,
+    cad: free ? 0 : ratedCad,
+    ratedCad,
+    free,
     place,
     chargeableLb: shipment.chargeableLb,
     skids: shipment.skids,
     detail: `${shipment.skids === 1 ? "1 crate" : `${shipment.skids} crates`}, ${shipment.chargeableLb.toLocaleString("en-US")} lb, to ${place}`,
-    method: input.country === "CA" ? canadaMethod(tailgate) : usMethod(tailgate),
+    method: free
+      ? `Free delivery to Florida on orders of $${input.floridaFreeAt.toLocaleString("en-US")} or more.`
+      : input.country === "CA"
+        ? canadaMethod(tailgate)
+        : usMethod(tailgate),
   }
 }
