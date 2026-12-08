@@ -51,13 +51,20 @@ export const PrimaryButton = ({
   type = "button",
   onClick,
   className,
+  disabled = false,
 }: {
   children: ReactNode
   type?: "button" | "submit"
   onClick?: () => void
   className?: string
+  disabled?: boolean
 }) => (
-  <button type={type} onClick={onClick} className={cn(primaryClass, focusRing, className)}>
+  <button
+    type={type}
+    onClick={onClick}
+    disabled={disabled}
+    className={cn(primaryClass, focusRing, "disabled:cursor-not-allowed disabled:opacity-60", className)}
+  >
     {children}
     <IconWell />
   </button>
