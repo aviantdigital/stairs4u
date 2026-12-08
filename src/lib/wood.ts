@@ -210,16 +210,22 @@ const prepareMap = (texture: THREE.Texture, colorSpace: THREE.ColorSpace, anisot
 
 const blendByte = (from: number, to: number, amount: number) => Math.round(from + (to - from) * amount)
 
+const END_BLOCKS = 3
+
 const createEndGrain = (faceHex: string, seed: number) => {
   const size = 1024
   const face = hexToRgb(faceHex)
   const early: [number, number, number] = [face[0], face[1], face[2]]
   const late: [number, number, number] = [
-    Math.round(face[0] * 0.74),
-    Math.round(face[1] * 0.7),
-    Math.round(face[2] * 0.66),
+    Math.round(face[0] * 0.55),
+    Math.round(face[1] * 0.48),
+    Math.round(face[2] * 0.4),
   ]
-  const rings = 7 + (seed % 3)
+  const glue: [number, number, number] = [
+    Math.round(face[0] * 0.38),
+    Math.round(face[1] * 0.32),
+    Math.round(face[2] * 0.26),
+  ]
   const color = new Uint8ClampedArray(size * size * 4)
   const height = new Float32Array(size * size)
 
@@ -227,16 +233,33 @@ const createEndGrain = (faceHex: string, seed: number) => {
     for (let x = 0; x < size; x += 1) {
       const across = x / (size - 1)
       const up = y / (size - 1)
-      const bow = Math.sin(across * Math.PI) * 0.06
-      const drift = Math.sin(across * 11 + seed) * 0.015 + Math.sin(up * 7 + seed * 0.2) * 0.01
-      const wave = Math.sin((up + bow + drift) * rings * Math.PI * 2)
-      const line = Math.pow(Math.max(0, wave), 8)
+      const block = Math.min(END_BLOCKS - 1, Math.floor(across * END_BLOCKS))
+      const local = across * END_BLOCKS - block
+      const seam = 0.045
+      const glued = (block > 0 && local < seam) || (block < END_BLOCKS - 1 && local > 1 - seam)
+      const tone = 0.94 + ((seed + block * 4) % 4) * 0.03
+      const side = (seed + block) % 2 === 0 ? -0.55 : 1.55
+      const center = 0.15 + ((seed + block * 3) % 5) * 0.16
+      const dx = (local - side) * (0.72 + (block % 2) * 0.08)
+      const dy = (up - center) * 1.15
+      const wobble = Math.sin(up * 5.5 + seed + block) * 0.05
+      const radius = Math.hypot(dx, dy) + wobble
+      const rings = 2.6 + (block % 3) * 0.25
+      const phase = (radius * rings) % 1
+      const distance = Math.abs(phase - 0.86) / 0.07
+      const line = distance >= 1 ? 0 : (1 - distance) ** 2
       const index = y * size + x
-      height[index] = 0.5 - line * 0.06
+      height[index] = glued ? 0.32 : 0.5 - line * 0.08
       const pixel = index * 4
-      color[pixel] = blendByte(early[0], late[0], line)
-      color[pixel + 1] = blendByte(early[1], late[1], line)
-      color[pixel + 2] = blendByte(early[2], late[2], line)
+      if (glued) {
+        color[pixel] = glue[0]
+        color[pixel + 1] = glue[1]
+        color[pixel + 2] = glue[2]
+      } else {
+        color[pixel] = Math.min(255, Math.round(blendByte(early[0], late[0], line) * tone))
+        color[pixel + 1] = Math.min(255, Math.round(blendByte(early[1], late[1], line) * tone))
+        color[pixel + 2] = Math.min(255, Math.round(blendByte(early[2], late[2], line) * tone))
+      }
       color[pixel + 3] = 255
     }
   }
@@ -301,10 +324,11 @@ vec2 woodEdgeUv(vec3 p) {
 }
 
 vec2 woodEndUv(vec3 p) {
-  float across = p.z / max(uWidth, 0.05) + 0.5;
-  float up = p.y / max(uThick, 0.01);
+  float across = clamp(p.z / max(uWidth, 0.05) + 0.5, 0.0, 1.0);
+  float up = clamp(p.y / max(uThick, 0.01), 0.0, 1.0);
   if (uStyle > 0.5 && uStyle < 1.5) {
-    return vec2(fract(across * 10.0), up);
+    float local = fract(across * 10.0);
+    return vec2(local * 0.30 + 0.015, clamp(up, 0.02, 0.98));
   }
   return vec2(across, up);
 }
@@ -419,7 +443,7 @@ const bindWoodShader = (material: THREE.MeshPhysicalMaterial, uniforms: WoodUnif
     )
     material.userData.shader = shader
   }
-  material.customProgramCacheKey = () => "stairs4u-wood-v18"
+  material.customProgramCacheKey = () => "stairs4u-wood-v19"
 }
 
 type WoodMaps = {
