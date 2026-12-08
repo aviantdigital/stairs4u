@@ -210,30 +210,21 @@ const prepareMap = (texture: THREE.Texture, colorSpace: THREE.ColorSpace, anisot
 
 const blendByte = (from: number, to: number, amount: number) => Math.round(from + (to - from) * amount)
 
-const staveTones = [0.84, 1, 0.76]
+const END_COLUMNS = 6
+const END_ROWS = 2
+const blockTones = [0.94, 1, 0.9, 0.97, 0.88]
 
-const endBlock = (across: number, up: number, brick: boolean) => {
-  if (!brick) {
-    const block = Math.min(2, Math.floor(across * 3))
-    const local = across * 3 - block
-    const seam = 0.02
-    const glued = (block > 0 && local < seam) || (block < 2 && local > 1 - seam)
-    return { localX: local, localY: up, toneIndex: block, glued }
-  }
-  const columns = 4
-  const row = Math.min(1, Math.floor(up * 2))
-  const localY = up * 2 - row
-  const shifted = across * columns + (row === 1 ? 0.5 : 0)
-  const column = Math.floor(shifted) % columns
-  const localX = shifted - Math.floor(shifted)
-  const seam = 0.03
-  const glued =
-    ((localX < seam || localX > 1 - seam) && across > 0.015 && across < 0.985) ||
-    ((localY < seam || localY > 1 - seam) && up > 0.02 && up < 0.98)
-  return { localX, localY, toneIndex: row * 3 + column, glued }
+const endBlock = (across: number, up: number) => {
+  const column = Math.min(END_COLUMNS - 1, Math.floor(across * END_COLUMNS))
+  const row = Math.min(END_ROWS - 1, Math.floor(up * END_ROWS))
+  const localX = across * END_COLUMNS - column
+  const localY = up * END_ROWS - row
+  const seam = 0.035
+  const glued = (column > 0 && localX < seam) || (row > 0 && localY < seam)
+  return { localX, localY, toneIndex: row * END_COLUMNS + column, glued }
 }
 
-const createEndGrain = (faceHex: string, seed: number, brick: boolean) => {
+const createEndGrain = (faceHex: string, seed: number) => {
   const size = 1024
   const face = hexToRgb(faceHex)
   const late: [number, number, number] = [
@@ -242,11 +233,10 @@ const createEndGrain = (faceHex: string, seed: number, brick: boolean) => {
     Math.round(face[2] * 0.48),
   ]
   const glue: [number, number, number] = [
-    Math.round(face[0] * 0.5),
-    Math.round(face[1] * 0.44),
-    Math.round(face[2] * 0.38),
+    Math.round(face[0] * 0.9),
+    Math.round(face[1] * 0.88),
+    Math.round(face[2] * 0.84),
   ]
-  const brickTones = [0.62, 0.98, 0.74, 1.06, 0.68]
   const color = new Uint8ClampedArray(size * size * 4)
   const height = new Float32Array(size * size)
 
@@ -254,17 +244,15 @@ const createEndGrain = (faceHex: string, seed: number, brick: boolean) => {
     for (let x = 0; x < size; x += 1) {
       const across = x / (size - 1)
       const up = y / (size - 1)
-      const block = endBlock(across, up, brick)
-      const tone = brick
-        ? brickTones[(block.toneIndex + seed) % brickTones.length]
-        : staveTones[(block.toneIndex + seed) % staveTones.length]
+      const block = endBlock(across, up)
+      const tone = blockTones[(block.toneIndex + seed) % blockTones.length]
       const bow = Math.sin(block.localY * Math.PI + block.toneIndex * 0.6) * 0.1
       const column = block.localX * 0.9 + bow + Math.sin(block.localY * 4.2 + seed + block.toneIndex) * 0.025
       const phase = (column * (7 + ((seed + block.toneIndex) % 3))) % 1
       const distance = Math.abs(phase - 0.9) / 0.045
       const line = distance >= 1 ? 0 : (1 - distance) ** 2 * 0.55
       const index = y * size + x
-      height[index] = block.glued ? 0.36 : 0.5 - line * 0.08
+      height[index] = block.glued ? 0.48 : 0.5 - line * 0.08
       const pixel = index * 4
       if (block.glued) {
         color[pixel] = glue[0]
@@ -597,7 +585,7 @@ const createWoodMaterial = (
   prepareMap(maps.roughnessMap, THREE.NoColorSpace, anisotropy)
   const species = speciesById(speciesId)
   const surface = FINISH_SURFACE[finish]
-  const end = createEndGrain(FACE_COLOR[speciesId], species.seed, speciesId === "walnut")
+  const end = createEndGrain(FACE_COLOR[speciesId], species.seed)
   const material = new THREE.MeshPhysicalMaterial({
     map: maps.map,
     normalMap: maps.normalMap,
@@ -662,7 +650,7 @@ const applyWoodMaterial = (
   const surface = FINISH_SURFACE[finish]
   if (material.userData.speciesId !== speciesId) {
     const species = speciesById(speciesId)
-    const end = createEndGrain(FACE_COLOR[speciesId], species.seed, speciesId === "walnut")
+    const end = createEndGrain(FACE_COLOR[speciesId], species.seed)
     const previous = material.userData.end as { colorTexture: THREE.Texture; normalTexture: THREE.Texture } | undefined
     previous?.colorTexture.dispose()
     previous?.normalTexture.dispose()
