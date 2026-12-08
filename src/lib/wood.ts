@@ -328,8 +328,8 @@ vec3 woodGrade(vec3 color) {
 }
 
 vec4 woodAlbedo(vec3 p, vec3 n) {
-  vec4 topColor = woodSample(map, woodFaceUv(p), -0.9);
-  vec4 edgeColor = woodSample(map, woodEdgeUv(p), -1.35);
+  vec4 topColor = woodSample(map, woodFaceUv(p), -0.25);
+  vec4 edgeColor = woodSample(map, woodEdgeUv(p), -0.45);
   vec4 endColor = texture2D(uEndMap, woodEndUv(p));
   // The photo already includes studio light. Pull the albedo down so the
   // stage lights land on that same color instead of washing it out.
@@ -352,8 +352,8 @@ vec4 woodAlbedo(vec3 p, vec3 n) {
 }
 
 vec3 woodPerturb(vec3 p, vec3 n) {
-  vec3 topN = woodSample(normalMap, woodFaceUv(p), -0.2).xyz * 2.0 - 1.0;
-  vec3 edgeN = woodSample(normalMap, woodEdgeUv(p), -0.8).xyz * 2.0 - 1.0;
+  vec3 topN = woodSample(normalMap, woodFaceUv(p), 0.0).xyz * 2.0 - 1.0;
+  vec3 edgeN = woodSample(normalMap, woodEdgeUv(p), 0.0).xyz * 2.0 - 1.0;
   vec3 endN = texture2D(uEndNormal, woodEndUv(p)).xyz * 2.0 - 1.0;
   vec3 tangentN = mix(topN, edgeN, woodEdgeMask(n));
   tangentN = mix(tangentN, endN, woodEndMask(n));
@@ -419,7 +419,7 @@ const bindWoodShader = (material: THREE.MeshPhysicalMaterial, uniforms: WoodUnif
     )
     material.userData.shader = shader
   }
-  material.customProgramCacheKey = () => "stairs4u-wood-v17"
+  material.customProgramCacheKey = () => "stairs4u-wood-v18"
 }
 
 type WoodMaps = {

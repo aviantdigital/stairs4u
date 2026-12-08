@@ -29,7 +29,10 @@ SPECIES = [
     "cumaru",
 ]
 W = H = 1080
+# Warp at the photo's own pixel size, then Lanczos-scale to 2K so the tread
+# stays sharp on a 1080p screen and on a 2x display.
 OW, OH = 1024, 2048
+TARGET = 2048
 
 
 def load(path: Path) -> bytes:
@@ -142,7 +145,7 @@ def sample(raw: bytes, x: float, y: float) -> tuple[float, float, float]:
 
 
 def box_blur(src: bytearray) -> list[float]:
-    radius = 28
+    radius = max(8, min(OW, OH) // 18)
     horizontal = [0.0] * (OW * OH)
     window = radius * 2 + 1
     for y in range(OH):
@@ -213,28 +216,31 @@ def warp(raw: bytes, quad: list[tuple[float, float]]) -> tuple[bytes, list[int]]
     return bytes(buf), mean
 
 
-def normals(diffuse: bytes) -> bytes:
+def normals(diffuse: bytes, width: int = 0, height: int = 0) -> bytes:
+    width = width or OW
+    height = height or OH
+
     def level(x: int, y: int) -> float:
-        xx = min(OW - 1, max(0, x))
-        yy = min(OH - 1, max(0, y))
-        i = (yy * OW + xx) * 3
+        xx = min(width - 1, max(0, x))
+        yy = min(height - 1, max(0, y))
+        i = (yy * width + xx) * 3
         return 0.299 * diffuse[i] + 0.587 * diffuse[i + 1] + 0.114 * diffuse[i + 2]
 
-    out = bytearray(OW * OH * 3)
-    strength = 3.2
-    for y in range(OH):
-        for x in range(OW):
+    out = bytearray(width * height * 3)
+    strength = 2.4
+    for y in range(height):
+        for x in range(width):
             dx = (level(x - 1, y) - level(x + 1, y)) / 255 * strength
             dy = (level(x, y - 1) - level(x, y + 1)) / 255 * strength
             length = (dx * dx + dy * dy + 1) ** 0.5
-            i = (y * OW + x) * 3
+            i = (y * width + x) * 3
             out[i] = int(dx / length * 127 + 128)
             out[i + 1] = int(dy / length * 127 + 128)
             out[i + 2] = int(1 / length * 127 + 128)
     return bytes(out)
 
 
-def write_jpg(raw: bytes, size: str, dest: Path) -> None:
+def write_native(raw: bytes, size: str, dest: Path) -> None:
     subprocess.run(
         [
             "ffmpeg",
@@ -250,7 +256,9 @@ def write_jpg(raw: bytes, size: str, dest: Path) -> None:
             "-i",
             "pipe:0",
             "-q:v",
-            "3",
+            "2",
+            "-pix_fmt",
+            "yuvj444p",
             str(dest),
         ],
         input=raw,
@@ -258,16 +266,53 @@ def write_jpg(raw: bytes, size: str, dest: Path) -> None:
     )
 
 
+def to_2k_raw(src: Path, sharpen: bool) -> bytes:
+    filters = [f"scale={TARGET}:{TARGET}:flags=lanczos"]
+    if sharpen:
+        filters.append("cas=0.55")
+    return subprocess.check_output(
+        [
+            "ffmpeg",
+            "-v",
+            "error",
+            "-i",
+            str(src),
+            "-vf",
+            ",".join(filters),
+            "-f",
+            "rawvideo",
+            "-pix_fmt",
+            "rgb24",
+            "-",
+        ],
+    )
+
+
+def native_size(quad: list[tuple[float, float]]) -> tuple[int, int]:
+    def span(a: tuple[float, float], b: tuple[float, float]) -> float:
+        return ((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2) ** 0.5
+
+    across = max(span(quad[0], quad[1]), span(quad[3], quad[2]))
+    along = max(span(quad[0], quad[3]), span(quad[1], quad[2]))
+    return max(96, round(across)), max(96, round(along))
+
+
 def main() -> None:
-    print("species".ljust(20), "mean")
+    global OW, OH
+    print("species".ljust(20), "native", "mean")
+    scratch = OUT / "_native.jpg"
     for species in SPECIES:
         raw = load(PHOTOS / f"{species}.jpg")
-        image, mean = warp(raw, face_quad(raw))
+        quad = face_quad(raw)
+        OW, OH = native_size(quad)
+        image, mean = warp(raw, quad)
         stem = "photo_" + species.replace("-", "_")
-        write_jpg(image, f"{OW}x{OH}", OUT / f"{stem}_diff_4k.jpg")
-        write_jpg(normals(image), f"{OW}x{OH}", OUT / f"{stem}_nor_4k.jpg")
-        rough = bytes([214, 214, 214]) * (OW * OH)
-        write_jpg(rough, f"{OW}x{OH}", OUT / f"{stem}_rough_4k.jpg")
+        write_native(image, f"{OW}x{OH}", scratch)
+        sharp = to_2k_raw(scratch, sharpen=True)
+        write_native(sharp, f"{TARGET}x{TARGET}", OUT / f"{stem}_diff_4k.jpg")
+        write_native(normals(sharp, TARGET, TARGET), f"{TARGET}x{TARGET}", OUT / f"{stem}_nor_4k.jpg")
+        rough = bytes([214, 214, 214]) * (64 * 64)
+        write_native(rough, "64x64", OUT / f"{stem}_rough_4k.jpg")
         subprocess.run(
             [
                 "ffmpeg",
@@ -277,14 +322,17 @@ def main() -> None:
                 "-i",
                 str(OUT / f"{stem}_diff_4k.jpg"),
                 "-vf",
-                "scale=768:768:force_original_aspect_ratio=increase,crop=768:768",
+                "scale=1024:1024:flags=lanczos",
                 "-q:v",
-                "3",
+                "2",
+                "-pix_fmt",
+                "yuvj444p",
                 str(OUT / f"{stem}_diff.jpg"),
             ],
             check=True,
         )
-        print(species.ljust(20), mean, "#" + "".join(f"{c:02x}" for c in mean))
+        print(species.ljust(20), f"{OW}x{OH}", mean, "#" + "".join(f"{c:02x}" for c in mean))
+    scratch.unlink(missing_ok=True)
 
 
 if __name__ == "__main__":
