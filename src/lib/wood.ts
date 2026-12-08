@@ -288,12 +288,6 @@ vec2 woodFaceUv(vec3 p) {
   if (uStyle > 1.5) {
     return woodOrient(vec2(p.z * 0.7 + sin(p.x * 6.0) * 0.02 + 0.33, p.x * 0.28 + p.z * 0.18 + 0.55));
   }
-  if (uStyle > 0.5) {
-    float across = p.z / max(uWidth, 0.05) + 0.5;
-    float strip = floor(across * 10.0);
-    float local = fract(across * 10.0);
-    return woodOrient(vec2(local * 0.16 + strip * 0.083, p.x * 0.28 + strip * 0.17 + 0.2));
-  }
   float cathedral = sin(p.x * 4.2) * 0.016 + sin(p.x * 10.5 + 0.7) * 0.005;
   return woodOrient(vec2(p.z * 0.58 + cathedral + 0.36, p.x * 0.26 + 0.52));
 }
@@ -305,10 +299,24 @@ vec2 woodEdgeUv(vec3 p) {
 vec2 woodEndUv(vec3 p) {
   float across = p.z / max(uWidth, 0.05) + 0.5;
   float up = p.y / max(uThick, 0.01);
-  if (uStyle > 0.5 && uStyle < 1.5) {
-    return vec2(fract(across * 10.0), up);
-  }
   return vec2(across, up);
+}
+
+// Butcher block keeps the solid face. Strips are only on the two ends.
+float woodIsButcher() {
+  return step(0.5, uStyle) * step(uStyle, 1.5);
+}
+
+vec2 woodButcherCell(vec3 p) {
+  float across = clamp(p.z / max(uWidth, 0.05) + 0.5, 0.0, 0.999);
+  float strips = clamp(floor(uWidth / 0.09144 + 0.5), 3.0, 4.0);
+  return vec2(floor(across * strips), fract(across * strips));
+}
+
+vec2 woodButcherUv(vec3 p) {
+  vec2 cell = woodButcherCell(p);
+  float up = p.y / max(uThick, 0.01);
+  return woodOrient(vec2(cell.y * 0.22 + cell.x * 0.31 + 0.04, up * 0.9 + cell.x * 0.23 + 0.16));
 }
 
 float woodEndMask(vec3 n) {
@@ -329,6 +337,19 @@ vec3 woodGrade(vec3 color) {
   return max(color, vec3(0.0)) * uTint;
 }
 
+vec4 woodButcherEnd(vec3 p) {
+  vec2 cell = woodButcherCell(p);
+  vec4 color = woodSample(map, woodButcherUv(p), -0.55);
+  color.rgb = woodGrade(woodLinear(color.rgb));
+  float tone = 0.88 + 0.18 * fract(sin(cell.x * 12.9898) * 43758.5453);
+  color.rgb *= tone;
+  float seam = min(cell.y, 1.0 - cell.y);
+  float line = 1.0 - smoothstep(0.01, 0.05, seam);
+  color.rgb *= 1.0 - line * 0.52;
+  color.a = 1.0;
+  return color;
+}
+
 vec4 woodAlbedo(vec3 p, vec3 n) {
   vec4 topColor = woodSample(map, woodFaceUv(p), -0.9);
   vec4 edgeColor = woodSample(map, woodEdgeUv(p), -1.35);
@@ -336,13 +357,9 @@ vec4 woodAlbedo(vec3 p, vec3 n) {
   topColor.rgb = woodGrade(woodLinear(topColor.rgb));
   edgeColor.rgb = woodGrade(woodLinear(edgeColor.rgb)) * vec3(0.94);
   endColor.rgb = woodLinear(endColor.rgb);
+  endColor = mix(endColor, woodButcherEnd(p), woodIsButcher());
   vec4 sideColor = mix(topColor, edgeColor, woodEdgeMask(n));
   vec4 color = mix(sideColor, endColor, woodEndMask(n));
-  if (uStyle > 0.5 && uStyle < 1.5) {
-    float seam = fract(p.z / max(uWidth, 0.05) * 10.0 + 0.5);
-    float line = smoothstep(0.045, 0.0, seam) + smoothstep(0.955, 1.0, seam);
-    color.rgb *= 1.0 - line * 0.42;
-  }
   if (uStripe > 0.5) {
     float band = 0.62 + 0.38 * smoothstep(-0.2, 0.85, sin(p.z * 78.0 + sin(p.x * 6.0)));
     color.rgb *= band;
@@ -354,10 +371,12 @@ vec3 woodPerturb(vec3 p, vec3 n) {
   vec3 topN = woodSample(normalMap, woodFaceUv(p), -0.2).xyz * 2.0 - 1.0;
   vec3 edgeN = woodSample(normalMap, woodEdgeUv(p), -0.8).xyz * 2.0 - 1.0;
   vec3 endN = texture2D(uEndNormal, woodEndUv(p)).xyz * 2.0 - 1.0;
+  vec3 stripN = woodSample(normalMap, woodButcherUv(p), -0.35).xyz * 2.0 - 1.0;
+  endN = mix(endN, stripN, woodIsButcher());
   vec3 tangentN = mix(topN, edgeN, woodEdgeMask(n));
   tangentN = mix(tangentN, endN, woodEndMask(n));
   float scale = mix(uNormalScale, uNormalScale * 0.42, woodEdgeMask(n));
-  scale = mix(scale, 0.16, woodEndMask(n));
+  scale = mix(scale, mix(0.16, 0.5, woodIsButcher()), woodEndMask(n));
   tangentN.xy *= scale;
   vec3 helper = abs(n.y) > 0.86 ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 1.0, 0.0);
   vec3 tangent = normalize(cross(helper, n));
@@ -378,12 +397,12 @@ float woodRough(vec3 p, vec3 n) {
 const bindWoodShader = (material: THREE.MeshPhysicalMaterial, uniforms: WoodUniforms) => {
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms)
-    shader.vertexShader = `varying vec3 vObjPos;\nvarying vec3 vObjNormal;\nvarying vec3 vGrainView;\n${shader.vertexShader}`
+    shader.vertexShader = `varying vec3 vObjPos;\nvarying vec3 vObjNormal;\nvarying vec3 vGrainView;\nvarying vec3 vGrainUp;\n${shader.vertexShader}`
     shader.vertexShader = shader.vertexShader.replace(
       "#include <project_vertex>",
-      "vObjPos = transformed;\nvObjNormal = objectNormal;\nvGrainView = normalize(mat3(modelViewMatrix) * vec3(1.0, 0.0, 0.0));\n#include <project_vertex>",
+      "vObjPos = transformed;\nvObjNormal = objectNormal;\nvGrainView = normalize(mat3(modelViewMatrix) * vec3(1.0, 0.0, 0.0));\nvGrainUp = normalize(mat3(modelViewMatrix) * vec3(0.0, 1.0, 0.0));\n#include <project_vertex>",
     )
-    shader.fragmentShader = `varying vec3 vObjPos;\nvarying vec3 vObjNormal;\nvarying vec3 vGrainView;\nuniform mat3 normalMatrix;\nuniform sampler2D uEndMap;\nuniform sampler2D uEndNormal;\nuniform float uWidth;\nuniform float uThick;\nuniform float uStyle;\nuniform float uStripe;\nuniform float uNormalScale;\nuniform float uGloss;\nuniform vec3 uTint;\nuniform float uFlip;\n${shader.fragmentShader}`
+    shader.fragmentShader = `varying vec3 vObjPos;\nvarying vec3 vObjNormal;\nvarying vec3 vGrainView;\nvarying vec3 vGrainUp;\nuniform mat3 normalMatrix;\nuniform sampler2D uEndMap;\nuniform sampler2D uEndNormal;\nuniform float uWidth;\nuniform float uThick;\nuniform float uStyle;\nuniform float uStripe;\nuniform float uNormalScale;\nuniform float uGloss;\nuniform vec3 uTint;\nuniform float uFlip;\n${shader.fragmentShader}`
     shader.fragmentShader = shader.fragmentShader.replace("void main() {", `${WOOD_SHADER}\nvoid main() {`)
     shader.fragmentShader = shader.fragmentShader.replace(
       "#include <map_fragment>",
@@ -402,12 +421,14 @@ const bindWoodShader = (material: THREE.MeshPhysicalMaterial, uniforms: WoodUnif
       `#include <lights_physical_fragment>
 #ifdef USE_ANISOTROPY
   {
-    vec3 grainT = vGrainView - normal * dot(normal, vGrainView);
+    vec3 objN = normalize(vObjNormal);
+    float butcherEnd = woodIsButcher() * woodEndMask(objN);
+    vec3 grainAxis = mix(vGrainView, vGrainUp, butcherEnd);
+    vec3 grainT = grainAxis - normal * dot(normal, grainAxis);
     float grainLen = length(grainT);
     if (grainLen > 0.05) {
       grainT /= grainLen;
-      vec3 objN = normalize(vObjNormal);
-      float along = (1.0 - woodEndMask(objN)) * mix(1.0, 0.15, woodEdgeMask(objN));
+      float along = (1.0 - woodEndMask(objN) * (1.0 - butcherEnd)) * mix(1.0, 0.15, woodEdgeMask(objN));
       material.anisotropy = saturate(material.anisotropy * along);
       material.alphaT = mix(pow2(material.roughness), 1.0, pow2(material.anisotropy));
       material.anisotropyT = grainT;
@@ -418,7 +439,7 @@ const bindWoodShader = (material: THREE.MeshPhysicalMaterial, uniforms: WoodUnif
     )
     material.userData.shader = shader
   }
-  material.customProgramCacheKey = () => "stairs4u-wood-v16"
+  material.customProgramCacheKey = () => "stairs4u-wood-v17"
 }
 
 type WoodMaps = {
