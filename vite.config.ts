@@ -2,7 +2,7 @@ import type { IncomingMessage, ServerResponse } from "node:http"
 import tailwindcss from "@tailwindcss/vite"
 import react from "@vitejs/plugin-react"
 import { defineConfig, type Plugin } from "vite"
-import { deliverContact, readContactPayload } from "./server/contact-webhook.ts"
+import { deliverContact, readContactPayload } from "./api/contact.ts"
 
 const readBody = async (req: IncomingMessage) => {
   const chunks: Buffer[] = []
