@@ -212,31 +212,39 @@ const blendByte = (from: number, to: number, amount: number) => Math.round(from 
 
 const END_COLUMNS = 6
 const END_ROWS = 2
-const blockTones = [0.94, 1, 0.9, 0.97, 0.88]
 
 const endBlock = (across: number, up: number) => {
   const column = Math.min(END_COLUMNS - 1, Math.floor(across * END_COLUMNS))
   const row = Math.min(END_ROWS - 1, Math.floor(up * END_ROWS))
   const localX = across * END_COLUMNS - column
   const localY = up * END_ROWS - row
-  const seam = 0.035
+  const seam = 0.028
   const glued = (column > 0 && localX < seam) || (row > 0 && localY < seam)
   return { localX, localY, toneIndex: row * END_COLUMNS + column, glued }
+}
+
+const unitRange = (value: number) => {
+  const wrapped = value - Math.floor(value)
+  return wrapped < 0 ? wrapped + 1 : wrapped
 }
 
 const createEndGrain = (faceHex: string, seed: number) => {
   const size = 1024
   const face = hexToRgb(faceHex)
-  const late: [number, number, number] = [
-    Math.round(face[0] * 0.62),
-    Math.round(face[1] * 0.55),
-    Math.round(face[2] * 0.48),
+  const pore: [number, number, number] = [
+    Math.round(face[0] * 0.55),
+    Math.round(face[1] * 0.48),
+    Math.round(face[2] * 0.38),
   ]
   const glue: [number, number, number] = [
-    Math.round(face[0] * 0.9),
-    Math.round(face[1] * 0.88),
+    Math.round(face[0] * 0.93),
+    Math.round(face[1] * 0.9),
     Math.round(face[2] * 0.84),
   ]
+  const hash = (a: number, b: number) => {
+    const n = Math.sin(a * 127.1 + b * 311.7 + seed * 19.2) * 43758.5453
+    return n - Math.floor(n)
+  }
   const color = new Uint8ClampedArray(size * size * 4)
   const height = new Float32Array(size * size)
 
@@ -245,23 +253,31 @@ const createEndGrain = (faceHex: string, seed: number) => {
       const across = x / (size - 1)
       const up = y / (size - 1)
       const block = endBlock(across, up)
-      const tone = blockTones[(block.toneIndex + seed) % blockTones.length]
-      const bow = Math.sin(block.localY * Math.PI + block.toneIndex * 0.6) * 0.1
-      const column = block.localX * 0.9 + bow + Math.sin(block.localY * 4.2 + seed + block.toneIndex) * 0.025
-      const phase = (column * (7 + ((seed + block.toneIndex) % 3))) % 1
-      const distance = Math.abs(phase - 0.9) / 0.045
-      const line = distance >= 1 ? 0 : (1 - distance) ** 2 * 0.55
+      const id = block.toneIndex + 1
+      const tone = 0.9 + hash(id, 1) * 0.12
+      const warmth = (hash(id, 2) - 0.5) * 16
+      const count = 14 + Math.floor(hash(id, 3) * 8)
+      const wave = Math.sin(block.localY * (2.4 + hash(id, 4) * 1.6) + hash(id, 5) * 6.2) * 0.018
+      const stripe = unitRange((block.localX + wave) * count)
+      const edge = Math.min(stripe, 1 - stripe)
+      const fiber = 0.72 + 0.28 * Math.sin(block.localY * 22 + block.localX * 5 + hash(id, 6) * 8)
+      const line = edge < 0.04 ? (1 - edge / 0.04) ** 1.2 * (0.62 + hash(id, 7) * 0.22) * fiber : 0
+      const soft = 0.5 + 0.5 * Math.sin((block.localX + wave) * Math.PI * (2 + (id % 3)))
+      const shade = 0.93 + soft * 0.07
       const index = y * size + x
-      height[index] = block.glued ? 0.48 : 0.5 - line * 0.08
+      height[index] = block.glued ? 0.492 : 0.5 - line * 0.035
       const pixel = index * 4
       if (block.glued) {
         color[pixel] = glue[0]
         color[pixel + 1] = glue[1]
         color[pixel + 2] = glue[2]
       } else {
-        color[pixel] = Math.min(255, Math.round(blendByte(face[0], late[0], line) * tone))
-        color[pixel + 1] = Math.min(255, Math.round(blendByte(face[1], late[1], line) * tone))
-        color[pixel + 2] = Math.min(255, Math.round(blendByte(face[2], late[2], line) * tone))
+        const red = Math.min(255, Math.max(0, face[0] + warmth))
+        const green = Math.min(255, Math.max(0, face[1] + warmth * 0.45))
+        const blue = Math.min(255, Math.max(0, face[2] - warmth * 0.15))
+        color[pixel] = Math.round(blendByte(red, pore[0], line) * tone * shade)
+        color[pixel + 1] = Math.round(blendByte(green, pore[1], line) * tone * shade)
+        color[pixel + 2] = Math.round(blendByte(blue, pore[2], line) * tone * shade)
       }
       color[pixel + 3] = 255
     }
