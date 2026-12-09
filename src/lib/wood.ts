@@ -343,28 +343,26 @@ float woodEndMask(vec3 n) {
 }
 
 vec2 woodBoardUv(vec3 p, vec3 n) {
-  // One straight run of grain for the top, the nose, and the long front.
-  // A short slice of the photo is stretched along the board so the lines
-  // stay continuous instead of mixing several grain directions.
-  float across = clamp(p.z / max(uWidth, 0.05) + 0.5, 0.0, 1.0);
-  float along = clamp(0.42 + p.x * 0.18, 0.22, 0.78);
-  return vec2(mix(0.16, 0.78, across), along);
+  // Grain runs the length of the board at the photo's own scale, so the lines
+  // stay sharp. The long front continues that same grain down the thickness.
+  float topT = clamp((uWidth * 0.5 - p.z) / max(uWidth, 0.05), 0.0, 1.0);
+  float dropT = clamp((uThick * 0.5 - p.y) / max(uThick, 0.01), 0.0, 1.0);
+  float front = smoothstep(0.4, 0.82, abs(n.z) / (abs(n.z) + abs(n.y) + 0.0001));
+  float across = mix(mix(0.05, 0.74, topT), mix(0.74, 0.96, dropT), front);
+  float along = clamp(p.x * 0.9 + 0.5, 0.02, 0.98);
+  return vec2(across, along);
 }
 
-vec3 woodBroad(sampler2D tex, vec2 uv) {
-  vec3 sum = woodSample(tex, uv, 0.0).rgb * 0.36;
-  sum += woodSample(tex, uv + vec2(0.06, 0.0), 0.0).rgb * 0.16;
-  sum += woodSample(tex, uv + vec2(-0.06, 0.0), 0.0).rgb * 0.16;
-  sum += woodSample(tex, uv + vec2(0.0, 0.06), 0.0).rgb * 0.16;
-  sum += woodSample(tex, uv + vec2(0.0, -0.06), 0.0).rgb * 0.16;
-  return sum;
-}
-
-vec3 woodSmoothGrain(sampler2D tex, vec2 uv) {
+vec3 woodSharpGrain(sampler2D tex, vec2 uv) {
   vec3 fine = woodSample(tex, uv, -1.0).rgb;
-  vec3 detail = clamp(fine / max(woodBroad(tex, uv), vec3(0.035)), vec3(0.84), vec3(1.16));
-  vec3 tone = woodSample(tex, vec2(0.4, 0.48), 7.0).rgb;
-  return tone * detail;
+  vec3 shade = (
+    woodSample(tex, uv + vec2(0.28, 0.14), 3.5).rgb +
+    woodSample(tex, uv + vec2(-0.28, 0.14), 3.5).rgb +
+    woodSample(tex, uv + vec2(0.28, -0.14), 3.5).rgb +
+    woodSample(tex, uv + vec2(-0.28, -0.14), 3.5).rgb
+  ) * 0.25;
+  vec3 tone = woodSample(tex, vec2(0.42, 0.5), 6.0).rgb;
+  return max(tone + (fine - shade), vec3(0.0));
 }
 
 float woodEdgeMask(vec3 n) {
@@ -384,7 +382,7 @@ vec3 woodGrade(vec3 color) {
 vec4 woodAlbedo(vec3 p, vec3 n) {
   vec2 faceUv = uStyle < 0.5 ? woodBoardUv(p, n) : woodFaceUv(p);
   vec4 topColor = woodSample(map, faceUv, -0.25);
-  if (uStyle < 0.5) topColor.rgb = woodSmoothGrain(map, faceUv);
+  if (uStyle < 0.5) topColor.rgb = woodSharpGrain(map, faceUv);
   vec4 edgeColor = woodSample(map, uStyle < 0.5 ? faceUv : woodEdgeUv(p), -0.45);
   if (uStyle < 0.5) edgeColor.rgb = topColor.rgb;
   vec4 endColor = texture2D(uEndMap, woodEndUv(p));
@@ -417,7 +415,7 @@ vec3 woodPerturb(vec3 p, vec3 n) {
   float edgeMix = uStyle < 0.5 ? 0.0 : woodEdgeMask(n);
   vec3 tangentN = mix(topN, edgeN, edgeMix);
   tangentN = mix(tangentN, endN, woodEndMask(n));
-  float scale = mix(uStyle < 0.5 ? 0.1 : uNormalScale, uNormalScale * 0.42, edgeMix);
+  float scale = mix(uStyle < 0.5 ? 0.34 : uNormalScale, uNormalScale * 0.42, edgeMix);
   scale = mix(scale, 0.16, woodEndMask(n));
   tangentN.xy *= scale;
   vec3 helper = abs(n.y) > 0.86 ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 1.0, 0.0);
@@ -479,7 +477,7 @@ const bindWoodShader = (material: THREE.MeshPhysicalMaterial, uniforms: WoodUnif
     )
     material.userData.shader = shader
   }
-  material.customProgramCacheKey = () => "stairs4u-wood-v21"
+  material.customProgramCacheKey = () => "stairs4u-wood-v22"
 }
 
 type WoodMaps = {
