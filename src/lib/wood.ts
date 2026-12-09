@@ -208,8 +208,6 @@ const prepareMap = (texture: THREE.Texture, colorSpace: THREE.ColorSpace, anisot
   texture.userData.prepared = true
 }
 
-const blendByte = (from: number, to: number, amount: number) => Math.round(from + (to - from) * amount)
-
 const END_COLUMNS = 6
 const END_ROWS = 2
 
@@ -223,19 +221,9 @@ const endBlock = (across: number, up: number) => {
   return { localX, localY, toneIndex: row * END_COLUMNS + column, glued }
 }
 
-const unitRange = (value: number) => {
-  const wrapped = value - Math.floor(value)
-  return wrapped < 0 ? wrapped + 1 : wrapped
-}
-
 const createEndGrain = (faceHex: string, seed: number) => {
   const size = 1024
   const face = hexToRgb(faceHex)
-  const pore: [number, number, number] = [
-    Math.round(face[0] * 0.55),
-    Math.round(face[1] * 0.48),
-    Math.round(face[2] * 0.38),
-  ]
   const glue: [number, number, number] = [
     Math.round(face[0] * 0.93),
     Math.round(face[1] * 0.9),
@@ -254,18 +242,11 @@ const createEndGrain = (faceHex: string, seed: number) => {
       const up = y / (size - 1)
       const block = endBlock(across, up)
       const id = block.toneIndex + 1
-      const tone = 0.9 + hash(id, 1) * 0.12
-      const warmth = (hash(id, 2) - 0.5) * 16
-      const count = 14 + Math.floor(hash(id, 3) * 8)
-      const wave = Math.sin(block.localY * (2.4 + hash(id, 4) * 1.6) + hash(id, 5) * 6.2) * 0.018
-      const stripe = unitRange((block.localX + wave) * count)
-      const edge = Math.min(stripe, 1 - stripe)
-      const fiber = 0.72 + 0.28 * Math.sin(block.localY * 22 + block.localX * 5 + hash(id, 6) * 8)
-      const line = edge < 0.04 ? (1 - edge / 0.04) ** 1.2 * (0.62 + hash(id, 7) * 0.22) * fiber : 0
-      const soft = 0.5 + 0.5 * Math.sin((block.localX + wave) * Math.PI * (2 + (id % 3)))
-      const shade = 0.93 + soft * 0.07
+      const tone = 0.94 + hash(id, 1) * 0.08
+      const warmth = (hash(id, 2) - 0.5) * 14
+      const shade = 0.985 + (hash(id, 3) - 0.5) * 0.03
       const index = y * size + x
-      height[index] = block.glued ? 0.492 : 0.5 - line * 0.035
+      height[index] = block.glued ? 0.498 : 0.5
       const pixel = index * 4
       if (block.glued) {
         color[pixel] = glue[0]
@@ -275,9 +256,9 @@ const createEndGrain = (faceHex: string, seed: number) => {
         const red = Math.min(255, Math.max(0, face[0] + warmth))
         const green = Math.min(255, Math.max(0, face[1] + warmth * 0.45))
         const blue = Math.min(255, Math.max(0, face[2] - warmth * 0.15))
-        color[pixel] = Math.round(blendByte(red, pore[0], line) * tone * shade)
-        color[pixel + 1] = Math.round(blendByte(green, pore[1], line) * tone * shade)
-        color[pixel + 2] = Math.round(blendByte(blue, pore[2], line) * tone * shade)
+        color[pixel] = Math.round(red * tone * shade)
+        color[pixel + 1] = Math.round(green * tone * shade)
+        color[pixel + 2] = Math.round(blue * tone * shade)
       }
       color[pixel + 3] = 255
     }
@@ -303,12 +284,18 @@ const createEndGrain = (faceHex: string, seed: number) => {
   colorTexture.colorSpace = THREE.NoColorSpace
   colorTexture.wrapS = THREE.ClampToEdgeWrapping
   colorTexture.wrapT = THREE.ClampToEdgeWrapping
+  colorTexture.magFilter = THREE.LinearFilter
+  colorTexture.minFilter = THREE.LinearFilter
+  colorTexture.generateMipmaps = false
   colorTexture.needsUpdate = true
 
   const normalTexture = new THREE.DataTexture(normal, size, size)
   normalTexture.colorSpace = THREE.NoColorSpace
   normalTexture.wrapS = THREE.ClampToEdgeWrapping
   normalTexture.wrapT = THREE.ClampToEdgeWrapping
+  normalTexture.magFilter = THREE.LinearFilter
+  normalTexture.minFilter = THREE.LinearFilter
+  normalTexture.generateMipmaps = false
   normalTexture.needsUpdate = true
 
   return { colorTexture, normalTexture }
