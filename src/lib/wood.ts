@@ -343,12 +343,12 @@ float woodEndMask(vec3 n) {
 }
 
 vec2 woodBoardUv(vec3 p, vec3 n) {
-  // Grain runs the length of the board at the photo's own scale, so the lines
-  // stay sharp. The long front continues that same grain down the thickness.
-  float topT = clamp((uWidth * 0.5 - p.z) / max(uWidth, 0.05), 0.0, 1.0);
-  float dropT = clamp((uThick * 0.5 - p.y) / max(uThick, 0.01), 0.0, 1.0);
-  float front = smoothstep(0.4, 0.82, abs(n.z) / (abs(n.z) + abs(n.y) + 0.0001));
-  float across = mix(mix(0.05, 0.74, topT), mix(0.74, 0.96, dropT), front);
+  // The tread sits on y = 0, so the drop runs from the top of the board to the
+  // bottom. The whole long face, including the upper half, uses that same grain.
+  float acrossTop = clamp((uWidth * 0.5 - p.z) / max(uWidth, 0.05), 0.0, 1.0);
+  float drop = clamp((uThick - p.y) / max(uThick, 0.01), 0.0, 1.0);
+  float atFront = smoothstep(0.86, 0.98, acrossTop);
+  float across = mix(mix(0.04, 0.72, acrossTop), mix(0.72, 0.96, drop), atFront);
   float along = clamp(p.x * 0.9 + 0.5, 0.02, 0.98);
   return vec2(across, along);
 }
@@ -477,7 +477,7 @@ const bindWoodShader = (material: THREE.MeshPhysicalMaterial, uniforms: WoodUnif
     )
     material.userData.shader = shader
   }
-  material.customProgramCacheKey = () => "stairs4u-wood-v22"
+  material.customProgramCacheKey = () => "stairs4u-wood-v23"
 }
 
 type WoodMaps = {
