@@ -5,7 +5,7 @@ import { cn } from "../lib/cn"
 import { useCurrencyCode, useMoney } from "../lib/region"
 import { usePageTitle } from "../lib/usePageTitle"
 import { Container } from "../components/layout/Container"
-import { FreightNote } from "../components/cart/FreightNote"
+import { FreeShippingMeter } from "../components/cart/FreeShippingMeter"
 import { PrimaryLink, focusRing } from "../components/ui/Buttons"
 import { TreadPhoto } from "../components/ui/TreadPhoto"
 
@@ -53,7 +53,7 @@ export const CartPage = () => {
                       >
                         <Minus size={16} weight="light" aria-hidden="true" />
                       </button>
-                      <span className="w-6 text-center font-medium tabular-nums" aria-live="polite">
+                      <span className="min-w-6 px-1 text-center font-medium tabular-nums" aria-live="polite">
                         {line.qty}
                       </span>
                       <button
@@ -76,7 +76,7 @@ export const CartPage = () => {
         </div>
         <aside className="store-summary h-fit lg:sticky lg:top-28 lg:col-span-5">
           <h2>Order summary</h2>
-          {lines.length > 0 && <FreightNote className="mt-4" />}
+          {lines.length > 0 && <FreeShippingMeter className="mt-4" />}
           <p className="mt-4 flex items-center justify-between text-sm">
             <span className="text-muted">Subtotal</span>
             <span className="store-price">{money(subtotal)}</span>

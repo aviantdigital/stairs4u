@@ -6,21 +6,21 @@ import { type FinishId, type SpeciesId, type StyleId, speciesById } from "../dat
 const INCH = 0.0254
 
 const WOOD_TEXTURE: Record<SpeciesId, string> = {
-  "white-oak": "white_oak_veneer",
-  walnut: "walnut_veneer",
-  "red-oak": "red_oak_veneer",
-  ash: "ash_veneer",
-  maple: "white_maple_veneer",
-  hickory: "oak_veneer_01",
-  mahogany: "rosewood_veneer1",
-  teak: "teak_veneer",
-  tigerwood: "teak_veneer",
-  "american-cherry": "cherry_veneer",
-  "brazilian-cherry": "sapele_veneer",
-  quartersawn: "white_oak_veneer",
-  birch: "white_maple_veneer",
-  sapele: "sapele_veneer_02",
-  cumaru: "teak_veneer",
+  "white-oak": "photo_white_oak",
+  walnut: "photo_walnut",
+  "red-oak": "photo_red_oak",
+  ash: "photo_ash",
+  maple: "photo_maple",
+  hickory: "photo_hickory",
+  mahogany: "photo_mahogany",
+  teak: "photo_teak",
+  tigerwood: "photo_tigerwood",
+  "american-cherry": "photo_american_cherry",
+  "brazilian-cherry": "photo_brazilian_cherry",
+  quartersawn: "photo_quartersawn",
+  birch: "photo_birch",
+  sapele: "photo_sapele",
+  cumaru: "photo_cumaru",
 }
 
 const FINISH_SURFACE: Record<
@@ -86,45 +86,42 @@ const hexToRgb = (hex: string) => {
 const styleValue = (style: StyleId) => (style === "butcher-block" ? 1 : style === "cascade" ? 2 : 0)
 
 const PHOTO_RGB: Record<string, [number, number, number]> = {
-  white_oak_veneer: [144, 121, 98],
-  red_oak_veneer: [195, 171, 145],
-  walnut_veneer: [138, 106, 81],
-  ash_veneer: [172, 149, 125],
-  white_maple_veneer: [227, 212, 185],
-  oak_veneer_01: [161, 126, 87],
-  rosewood_veneer1: [109, 50, 16],
-  teak_veneer: [176, 130, 87],
-  cherry_veneer: [224, 176, 132],
-  sapele_veneer: [198, 129, 89],
-  sapele_veneer_02: [178, 116, 88],
+  photo_white_oak: [222, 168, 113],
+  photo_walnut: [125, 94, 81],
+  photo_red_oak: [217, 163, 122],
+  photo_ash: [233, 213, 185],
+  photo_maple: [241, 232, 207],
+  photo_hickory: [188, 156, 121],
+  photo_mahogany: [144, 71, 41],
+  photo_teak: [191, 132, 68],
+  photo_tigerwood: [185, 123, 62],
+  photo_american_cherry: [184, 115, 78],
+  photo_brazilian_cherry: [170, 97, 47],
+  photo_quartersawn: [212, 167, 101],
+  photo_birch: [244, 234, 216],
+  photo_sapele: [155, 90, 56],
+  photo_cumaru: [178, 123, 65],
 }
 
 const FACE_COLOR: Record<SpeciesId, string> = {
-  "white-oak": "#c4a06c",
-  walnut: "#8d6348",
-  "red-oak": "#c47a58",
-  ash: "#e6d4b6",
-  maple: "#ead9be",
-  hickory: "#c9a06e",
-  mahogany: "#8f4a30",
-  teak: "#c4a06c",
-  tigerwood: "#b8733a",
-  "american-cherry": "#a85c3c",
-  "brazilian-cherry": "#8a3828",
-  quartersawn: "#dcc9a6",
-  birch: "#f2e6d4",
-  sapele: "#a45a38",
-  cumaru: "#8d6434",
+  "white-oak": "#dea871",
+  walnut: "#7d5e51",
+  "red-oak": "#d9a37a",
+  ash: "#e9d5b9",
+  maple: "#f1e8cf",
+  hickory: "#bc9c79",
+  mahogany: "#904729",
+  teak: "#bf8444",
+  tigerwood: "#b97b3e",
+  "american-cherry": "#b8734e",
+  "brazilian-cherry": "#aa612f",
+  quartersawn: "#d4a765",
+  birch: "#f4ead8",
+  sapele: "#9b5a38",
+  cumaru: "#b27b41",
 }
 
-const GRAIN_ALONG_U = new Set([
-  "red_oak_veneer",
-  "ash_veneer",
-  "white_maple_veneer",
-  "teak_veneer",
-  "cherry_veneer",
-  "sapele_veneer_02",
-])
+const GRAIN_ALONG_U = new Set<string>()
 
 const linearByte = (value: number) => Math.pow(value / 255, 2.2)
 
@@ -211,18 +208,31 @@ const prepareMap = (texture: THREE.Texture, colorSpace: THREE.ColorSpace, anisot
   texture.userData.prepared = true
 }
 
-const blendByte = (from: number, to: number, amount: number) => Math.round(from + (to - from) * amount)
+const END_COLUMNS = 6
+const END_ROWS = 2
+
+const endBlock = (across: number, up: number) => {
+  const column = Math.min(END_COLUMNS - 1, Math.floor(across * END_COLUMNS))
+  const row = Math.min(END_ROWS - 1, Math.floor(up * END_ROWS))
+  const localX = across * END_COLUMNS - column
+  const localY = up * END_ROWS - row
+  const seam = 0.028
+  const glued = (column > 0 && localX < seam) || (row > 0 && localY < seam)
+  return { localX, localY, toneIndex: row * END_COLUMNS + column, glued }
+}
 
 const createEndGrain = (faceHex: string, seed: number) => {
   const size = 1024
   const face = hexToRgb(faceHex)
-  const early: [number, number, number] = [face[0], face[1], face[2]]
-  const late: [number, number, number] = [
-    Math.round(face[0] * 0.74),
-    Math.round(face[1] * 0.7),
-    Math.round(face[2] * 0.66),
+  const glue: [number, number, number] = [
+    Math.round(face[0] * 0.93),
+    Math.round(face[1] * 0.9),
+    Math.round(face[2] * 0.84),
   ]
-  const rings = 7 + (seed % 3)
+  const hash = (a: number, b: number) => {
+    const n = Math.sin(a * 127.1 + b * 311.7 + seed * 19.2) * 43758.5453
+    return n - Math.floor(n)
+  }
   const color = new Uint8ClampedArray(size * size * 4)
   const height = new Float32Array(size * size)
 
@@ -230,16 +240,26 @@ const createEndGrain = (faceHex: string, seed: number) => {
     for (let x = 0; x < size; x += 1) {
       const across = x / (size - 1)
       const up = y / (size - 1)
-      const bow = Math.sin(across * Math.PI) * 0.06
-      const drift = Math.sin(across * 11 + seed) * 0.015 + Math.sin(up * 7 + seed * 0.2) * 0.01
-      const wave = Math.sin((up + bow + drift) * rings * Math.PI * 2)
-      const line = Math.pow(Math.max(0, wave), 8)
+      const block = endBlock(across, up)
+      const id = block.toneIndex + 1
+      const tone = 0.94 + hash(id, 1) * 0.08
+      const warmth = (hash(id, 2) - 0.5) * 14
+      const shade = 0.985 + (hash(id, 3) - 0.5) * 0.03
       const index = y * size + x
-      height[index] = 0.5 - line * 0.06
+      height[index] = block.glued ? 0.498 : 0.5
       const pixel = index * 4
-      color[pixel] = blendByte(early[0], late[0], line)
-      color[pixel + 1] = blendByte(early[1], late[1], line)
-      color[pixel + 2] = blendByte(early[2], late[2], line)
+      if (block.glued) {
+        color[pixel] = glue[0]
+        color[pixel + 1] = glue[1]
+        color[pixel + 2] = glue[2]
+      } else {
+        const red = Math.min(255, Math.max(0, face[0] + warmth))
+        const green = Math.min(255, Math.max(0, face[1] + warmth * 0.45))
+        const blue = Math.min(255, Math.max(0, face[2] - warmth * 0.15))
+        color[pixel] = Math.round(red * tone * shade)
+        color[pixel + 1] = Math.round(green * tone * shade)
+        color[pixel + 2] = Math.round(blue * tone * shade)
+      }
       color[pixel + 3] = 255
     }
   }
@@ -264,12 +284,18 @@ const createEndGrain = (faceHex: string, seed: number) => {
   colorTexture.colorSpace = THREE.NoColorSpace
   colorTexture.wrapS = THREE.ClampToEdgeWrapping
   colorTexture.wrapT = THREE.ClampToEdgeWrapping
+  colorTexture.magFilter = THREE.LinearFilter
+  colorTexture.minFilter = THREE.LinearFilter
+  colorTexture.generateMipmaps = false
   colorTexture.needsUpdate = true
 
   const normalTexture = new THREE.DataTexture(normal, size, size)
   normalTexture.colorSpace = THREE.NoColorSpace
   normalTexture.wrapS = THREE.ClampToEdgeWrapping
   normalTexture.wrapT = THREE.ClampToEdgeWrapping
+  normalTexture.magFilter = THREE.LinearFilter
+  normalTexture.minFilter = THREE.LinearFilter
+  normalTexture.generateMipmaps = false
   normalTexture.needsUpdate = true
 
   return { colorTexture, normalTexture }
@@ -294,8 +320,9 @@ vec2 woodFaceUv(vec3 p) {
     float local = fract(across * 10.0);
     return woodOrient(vec2(local * 0.16 + strip * 0.083, p.x * 0.28 + strip * 0.17 + 0.2));
   }
-  float cathedral = sin(p.x * 4.2) * 0.016 + sin(p.x * 10.5 + 0.7) * 0.005;
-  return woodOrient(vec2(p.z * 0.58 + cathedral + 0.36, p.x * 0.26 + 0.52));
+  float across = clamp(p.z / max(uWidth, 0.05) + 0.5, 0.0, 1.0);
+  float along = clamp(p.x * 0.85 + 0.5, 0.03, 0.97);
+  return vec2(across * 0.9 + 0.05, along);
 }
 
 vec2 woodEdgeUv(vec3 p) {
@@ -303,16 +330,46 @@ vec2 woodEdgeUv(vec3 p) {
 }
 
 vec2 woodEndUv(vec3 p) {
-  float across = p.z / max(uWidth, 0.05) + 0.5;
-  float up = p.y / max(uThick, 0.01);
+  float across = clamp(p.z / max(uWidth, 0.05) + 0.5, 0.0, 1.0);
+  float up = clamp(p.y / max(uThick, 0.01), 0.0, 1.0);
   if (uStyle > 0.5 && uStyle < 1.5) {
-    return vec2(fract(across * 10.0), up);
+    float local = fract(across * 10.0);
+    return vec2(local * 0.30 + 0.015, clamp(up, 0.02, 0.98));
   }
   return vec2(across, up);
 }
 
 float woodEndMask(vec3 n) {
-  return smoothstep(0.58, 0.9, abs(n.x));
+  float along = abs(n.x);
+  float longFace = max(abs(n.y), abs(n.z));
+  return smoothstep(0.88, 0.98, along) * (1.0 - smoothstep(0.22, 0.5, longFace));
+}
+
+vec2 woodBoardUv(vec3 p, vec3 n) {
+  // The tread sits on y = 0, so the drop runs from the top of the board to the
+  // bottom. The whole long face, including the upper half, uses that same grain.
+  float acrossTop = clamp((uWidth * 0.5 - p.z) / max(uWidth, 0.05), 0.0, 1.0);
+  float drop = clamp((uThick - p.y) / max(uThick, 0.01), 0.0, 1.0);
+  float atFront = smoothstep(0.86, 0.98, acrossTop);
+  float atBack = 1.0 - smoothstep(0.0, 0.1, acrossTop);
+  float topU = mix(0.04, 0.72, acrossTop);
+  float frontU = mix(0.72, 0.96, drop);
+  float backU = mix(0.04, 0.28, drop);
+  float across = mix(mix(topU, frontU, atFront), backU, atBack);
+  float along = clamp(p.x * 0.9 + 0.5, 0.02, 0.98);
+  return vec2(across, along);
+}
+
+vec3 woodSharpGrain(sampler2D tex, vec2 uv) {
+  vec3 fine = woodSample(tex, uv, -1.0).rgb;
+  vec3 shade = (
+    woodSample(tex, uv + vec2(0.28, 0.14), 3.5).rgb +
+    woodSample(tex, uv + vec2(-0.28, 0.14), 3.5).rgb +
+    woodSample(tex, uv + vec2(0.28, -0.14), 3.5).rgb +
+    woodSample(tex, uv + vec2(-0.28, -0.14), 3.5).rgb
+  ) * 0.25;
+  vec3 tone = woodSample(tex, vec2(0.42, 0.5), 6.0).rgb;
+  return max(tone + (fine - shade), vec3(0.0));
 }
 
 float woodEdgeMask(vec3 n) {
@@ -330,13 +387,20 @@ vec3 woodGrade(vec3 color) {
 }
 
 vec4 woodAlbedo(vec3 p, vec3 n) {
-  vec4 topColor = woodSample(map, woodFaceUv(p), -0.9);
-  vec4 edgeColor = woodSample(map, woodEdgeUv(p), -1.35);
+  vec2 faceUv = uStyle < 0.5 ? woodBoardUv(p, n) : woodFaceUv(p);
+  vec4 topColor = woodSample(map, faceUv, -0.25);
+  if (uStyle < 0.5) topColor.rgb = woodSharpGrain(map, faceUv);
+  vec4 edgeColor = woodSample(map, uStyle < 0.5 ? faceUv : woodEdgeUv(p), -0.45);
+  if (uStyle < 0.5) edgeColor.rgb = topColor.rgb;
   vec4 endColor = texture2D(uEndMap, woodEndUv(p));
-  topColor.rgb = woodGrade(woodLinear(topColor.rgb));
-  edgeColor.rgb = woodGrade(woodLinear(edgeColor.rgb)) * vec3(0.94);
-  endColor.rgb = woodLinear(endColor.rgb);
-  vec4 sideColor = mix(topColor, edgeColor, woodEdgeMask(n));
+  // The photo already includes studio light. Pull the albedo down so the
+  // stage lights land on that same color instead of washing it out.
+  float woodGain = 0.58;
+  topColor.rgb = woodGrade(woodLinear(topColor.rgb)) * woodGain;
+  edgeColor.rgb = woodGrade(woodLinear(edgeColor.rgb)) * vec3(0.94) * woodGain;
+  endColor.rgb = woodGrade(woodLinear(endColor.rgb)) * woodGain;
+  float edgeMix = uStyle < 0.5 ? 0.0 : woodEdgeMask(n);
+  vec4 sideColor = mix(topColor, edgeColor, edgeMix);
   vec4 color = mix(sideColor, endColor, woodEndMask(n));
   if (uStyle > 0.5 && uStyle < 1.5) {
     float seam = fract(p.z / max(uWidth, 0.05) * 10.0 + 0.5);
@@ -351,12 +415,14 @@ vec4 woodAlbedo(vec3 p, vec3 n) {
 }
 
 vec3 woodPerturb(vec3 p, vec3 n) {
-  vec3 topN = woodSample(normalMap, woodFaceUv(p), -0.2).xyz * 2.0 - 1.0;
-  vec3 edgeN = woodSample(normalMap, woodEdgeUv(p), -0.8).xyz * 2.0 - 1.0;
+  vec2 faceUv = uStyle < 0.5 ? woodBoardUv(p, n) : woodFaceUv(p);
+  vec3 topN = woodSample(normalMap, faceUv, 0.0).xyz * 2.0 - 1.0;
+  vec3 edgeN = woodSample(normalMap, uStyle < 0.5 ? faceUv : woodEdgeUv(p), 0.0).xyz * 2.0 - 1.0;
   vec3 endN = texture2D(uEndNormal, woodEndUv(p)).xyz * 2.0 - 1.0;
-  vec3 tangentN = mix(topN, edgeN, woodEdgeMask(n));
+  float edgeMix = uStyle < 0.5 ? 0.0 : woodEdgeMask(n);
+  vec3 tangentN = mix(topN, edgeN, edgeMix);
   tangentN = mix(tangentN, endN, woodEndMask(n));
-  float scale = mix(uNormalScale, uNormalScale * 0.42, woodEdgeMask(n));
+  float scale = mix(uStyle < 0.5 ? 0.34 : uNormalScale, uNormalScale * 0.42, edgeMix);
   scale = mix(scale, 0.16, woodEndMask(n));
   tangentN.xy *= scale;
   vec3 helper = abs(n.y) > 0.86 ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 1.0, 0.0);
@@ -418,7 +484,7 @@ const bindWoodShader = (material: THREE.MeshPhysicalMaterial, uniforms: WoodUnif
     )
     material.userData.shader = shader
   }
-  material.customProgramCacheKey = () => "stairs4u-wood-v16"
+  material.customProgramCacheKey = () => "stairs4u-wood-v24"
 }
 
 type WoodMaps = {
@@ -580,7 +646,7 @@ const createWoodMaterial = (
     uWidth: { value: width * INCH },
     uThick: { value: Math.max(0.012, thickness * INCH) },
     uStyle: { value: styleValue(style) },
-    uStripe: { value: speciesId === "tigerwood" ? 1 : 0 },
+    uStripe: { value: 0 },
     uNormalScale: { value: surface.normalScale },
     uGloss: { value: surface.gloss },
     uTint: { value: tintFor(speciesId) },
@@ -635,7 +701,7 @@ const applyWoodMaterial = (
   uniforms.uWidth.value = width * INCH
   uniforms.uThick.value = Math.max(0.012, thickness * INCH)
   uniforms.uStyle.value = styleValue(style)
-  uniforms.uStripe.value = speciesId === "tigerwood" ? 1 : 0
+  uniforms.uStripe.value = 0
   uniforms.uNormalScale.value = surface.normalScale
   uniforms.uGloss.value = surface.gloss
   uniforms.uTint.value.copy(tintFor(speciesId))

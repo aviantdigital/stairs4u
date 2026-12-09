@@ -57,6 +57,8 @@ function Field({
 export function ContactPage() {
   const { region } = useRegion()
   const [sent, setSent] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [submitError, setSubmitError] = useState<string | null>(null)
   const [reference, setReference] = useState<string | null>(null)
   const [errors, setErrors] = useState<Record<string, string>>({})
 
@@ -105,19 +107,49 @@ export function ContactPage() {
     },
   ]
 
-  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    const data = new FormData(e.currentTarget)
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const data = new FormData(event.currentTarget)
     const next: Record<string, string> = {}
-    if (!data.get("name")) next.name = "Please tell us your name."
-    if (!data.get("email")) next.email = "Please add an email so we can reply."
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(data.get("email"))))
-      next.email = "That email address doesn't look right."
-    if (!data.get("message")) next.message = "A sentence or two about your project helps us reply faster."
+    const name = String(data.get("name") ?? "").trim()
+    const email = String(data.get("email") ?? "").trim()
+    const message = String(data.get("message") ?? "").trim()
+    if (!name) next.name = "Please tell us your name."
+    if (!email) next.email = "Please add an email so we can reply."
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) next.email = "That email address doesn't look right."
+    if (!message) next.message = "A sentence or two about your project helps us reply faster."
     setErrors(next)
-    if (Object.keys(next).length === 0) {
-      setReference(`S4U-${crypto.randomUUID().slice(0, 4).toUpperCase()}`)
+    setSubmitError(null)
+    if (Object.keys(next).length > 0) return
+
+    const payload = {
+      reference: `S4U-${crypto.randomUUID().slice(0, 4).toUpperCase()}`,
+      name,
+      email,
+      phone: String(data.get("phone") ?? "").trim(),
+      market: String(data.get("market") ?? "").trim(),
+      project: String(data.get("project") ?? "").trim(),
+      design: String(data.get("design") ?? "").trim(),
+      message,
+      submittedAt: new Date().toISOString(),
+    }
+    setSending(true)
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(payload),
+      })
+      if (!response.ok) {
+        setSubmitError("We couldn't send that just now. Please try again, or call the shop.")
+        return
+      }
+      setReference(payload.reference)
       setSent(true)
+    } catch {
+      setSubmitError("We couldn't send that just now. Please try again, or call the shop.")
+    } finally {
+      setSending(false)
     }
   }
 
@@ -189,7 +221,7 @@ export function ContactPage() {
                   <p className="mt-1.5 max-w-[42ch] text-sm leading-relaxed text-muted">
                     The stair, the address, and when you want it. We'll reply within one business day.
                   </p>
-                  <form className="mt-6 space-y-5" onSubmit={onSubmit} noValidate>
+                  <form className="mt-6 space-y-5" onSubmit={handleSubmit} noValidate aria-busy={sending}>
                     <div className="grid gap-5 sm:grid-cols-2">
                       <Field id="name" label="Name" required error={errors.name}>
                         <input
@@ -277,7 +309,14 @@ export function ContactPage() {
                         aria-invalid={!!errors.message}
                       />
                     </Field>
-                    <PrimaryButton type="submit">Send request</PrimaryButton>
+                    {submitError && (
+                      <p role="alert" className="text-sm text-danger">
+                        {submitError}
+                      </p>
+                    )}
+                    <PrimaryButton type="submit" disabled={sending}>
+                      {sending ? "Sending…" : "Send request"}
+                    </PrimaryButton>
                   </form>
                 </>
               )}

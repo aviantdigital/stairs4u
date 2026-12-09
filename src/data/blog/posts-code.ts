@@ -162,8 +162,8 @@ export const codePosts: BlogPost[] = [
     published: "2026-10-21",
     readMinutes: 7,
     hero: {
-      src: "/photos/treads/red-oak.jpg",
-      alt: "Thick solid red oak stair tread with a rounded nosing",
+      src: "/photos/treads/white-oak.jpg",
+      alt: "Solid white oak stair tread with a continuous face and a rounded nosing",
     },
     intro:
       "Thickness is the one spec that changes a stair's price, its stiffness and its silhouette all at once. A 2 in tread on a mono stringer looks like a shelf. The same species at 3 in looks like it was milled into the house. How we choose, from the code floor up to the thick slab look.",

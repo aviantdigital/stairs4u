@@ -15,53 +15,57 @@ const INCH = 0.0254
 const SIZE = 260
 
 const TEXTURE = {
-  "white-oak": "white_oak_veneer",
-  walnut: "walnut_veneer",
-  "red-oak": "red_oak_veneer",
-  ash: "ash_veneer",
-  maple: "white_maple_veneer",
-  hickory: "oak_veneer_01",
-  mahogany: "rosewood_veneer1",
-  teak: "teak_veneer",
-  tigerwood: "teak_veneer",
-  "american-cherry": "cherry_veneer",
-  "brazilian-cherry": "sapele_veneer",
-  quartersawn: "white_oak_veneer",
-  birch: "white_maple_veneer",
-  sapele: "sapele_veneer_02",
-  cumaru: "teak_veneer",
+  "white-oak": "photo_white_oak",
+  walnut: "photo_walnut",
+  "red-oak": "photo_red_oak",
+  ash: "photo_ash",
+  maple: "photo_maple",
+  hickory: "photo_hickory",
+  mahogany: "photo_mahogany",
+  teak: "photo_teak",
+  tigerwood: "photo_tigerwood",
+  "american-cherry": "photo_american_cherry",
+  "brazilian-cherry": "photo_brazilian_cherry",
+  quartersawn: "photo_quartersawn",
+  birch: "photo_birch",
+  sapele: "photo_sapele",
+  cumaru: "photo_cumaru",
 }
 
 const PHOTO_RGB = {
-  white_oak_veneer: [144, 121, 98],
-  red_oak_veneer: [195, 171, 145],
-  walnut_veneer: [138, 106, 81],
-  ash_veneer: [172, 149, 125],
-  white_maple_veneer: [227, 212, 185],
-  oak_veneer_01: [161, 126, 87],
-  rosewood_veneer1: [109, 50, 16],
-  teak_veneer: [176, 130, 87],
-  cherry_veneer: [224, 176, 132],
-  sapele_veneer: [198, 129, 89],
-  sapele_veneer_02: [178, 116, 88],
+  photo_white_oak: [222, 168, 113],
+  photo_walnut: [125, 94, 81],
+  photo_red_oak: [217, 163, 122],
+  photo_ash: [233, 213, 185],
+  photo_maple: [241, 232, 207],
+  photo_hickory: [188, 156, 121],
+  photo_mahogany: [144, 71, 41],
+  photo_teak: [191, 132, 68],
+  photo_tigerwood: [185, 123, 62],
+  photo_american_cherry: [184, 115, 78],
+  photo_brazilian_cherry: [170, 97, 47],
+  photo_quartersawn: [212, 167, 101],
+  photo_birch: [244, 234, 216],
+  photo_sapele: [155, 90, 56],
+  photo_cumaru: [178, 123, 65],
 }
 
 const FACE_COLOR = {
-  "white-oak": "#c4a06c",
-  walnut: "#8d6348",
-  "red-oak": "#c47a58",
-  ash: "#e6d4b6",
-  maple: "#ead9be",
-  hickory: "#c9a06e",
-  mahogany: "#8f4a30",
-  teak: "#c4a06c",
-  tigerwood: "#b8733a",
-  "american-cherry": "#a85c3c",
-  "brazilian-cherry": "#8a3828",
-  quartersawn: "#dcc9a6",
-  birch: "#f2e6d4",
-  sapele: "#a45a38",
-  cumaru: "#8d6434",
+  "white-oak": "#dea871",
+  walnut: "#7d5e51",
+  "red-oak": "#d9a37a",
+  ash: "#e9d5b9",
+  maple: "#f1e8cf",
+  hickory: "#bc9c79",
+  mahogany: "#904729",
+  teak: "#bf8444",
+  tigerwood: "#b97b3e",
+  "american-cherry": "#b8734e",
+  "brazilian-cherry": "#aa612f",
+  quartersawn: "#d4a765",
+  birch: "#f4ead8",
+  sapele: "#9b5a38",
+  cumaru: "#b27b41",
 }
 
 const hexToRgb = (hex) => {
@@ -142,7 +146,7 @@ for (const speciesId of Object.keys(TEXTURE)) {
   )
 
   const scale = tintFor(speciesId)
-  const striped = speciesId === "tigerwood"
+  const striped = false
 
   for (let pixel = 0; pixel < SIZE * SIZE; pixel += 1) {
     const index = pixel * 3

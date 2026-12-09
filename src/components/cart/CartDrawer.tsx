@@ -5,7 +5,7 @@ import { useNavigate } from "react-router"
 import { lineSummary, useCart } from "../../lib/cart"
 import { cn } from "../../lib/cn"
 import { useCurrencyCode, useMoney } from "../../lib/region"
-import { FreightNote } from "./FreightNote"
+import { FreeShippingMeter } from "./FreeShippingMeter"
 import { PrimaryButton, PrimaryLink, focusRing } from "../ui/Buttons"
 import { TreadPhoto } from "../ui/TreadPhoto"
 
@@ -185,7 +185,7 @@ export const CartDrawer = () => {
 
             {lines.length > 0 && (
               <div className="border-t border-line px-5 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
-                <FreightNote className="mb-4" />
+                <FreeShippingMeter className="mb-4" />
                 <p className="text-sm text-muted">
                   Subtotal in {currency}. Shipping is calculated at checkout. Nothing is charged.
                 </p>
@@ -204,8 +204,6 @@ export const CartDrawer = () => {
   )
 }
 
-const MAX_QTY = 24
-
 const CartQtyField = ({
   qty,
   name,
@@ -219,7 +217,7 @@ const CartQtyField = ({
   const value = draft ?? String(qty)
 
   const handleChange = (next: string) => {
-    setDraft(next.replace(/\D/g, "").slice(0, 2))
+    setDraft(next.replace(/\D/g, ""))
   }
 
   const handleCommit = () => {
@@ -233,7 +231,7 @@ const CartQtyField = ({
       setDraft(null)
       return
     }
-    onCommit(Math.min(MAX_QTY, parsed))
+    onCommit(parsed)
     setDraft(null)
   }
 
@@ -253,8 +251,9 @@ const CartQtyField = ({
       onChange={(event) => handleChange(event.target.value)}
       onBlur={handleCommit}
       onKeyDown={handleKeyDown}
+      style={{ width: `calc(${Math.max(2, value.length)}ch + 1.25rem)` }}
       className={cn(
-        "h-11 w-12 rounded-full border border-line bg-elev text-center text-sm font-medium tabular-nums text-ink",
+        "h-11 min-w-12 rounded-full border border-line bg-elev px-2 text-center text-sm font-medium tabular-nums text-ink",
         focusRing,
       )}
     />

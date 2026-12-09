@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { type SpeciesId } from "../../data/catalog"
 import { cn } from "../../lib/cn"
-import { gradeWoodPixel, tigerStripe, woodDiffuseUrl, woodGradeScale, woodPreviewColor } from "../../lib/wood"
+import { gradeWoodPixel, woodDiffuseUrl, woodGradeScale, woodPreviewColor } from "../../lib/wood"
 
 const graded = new Map<SpeciesId, string>()
 const pending = new Map<SpeciesId, Promise<string>>()
@@ -28,13 +28,8 @@ const gradeUrl = (speciesId: SpeciesId) => {
       const frame = context.getImageData(0, 0, size, size)
       const scale = woodGradeScale(speciesId)
       const pixels = frame.data
-      const striped = speciesId === "tigerwood"
       for (let index = 0; index < pixels.length; index += 4) {
-        const pixel = index / 4
-        const x = pixel % size
-        const y = Math.floor(pixel / size)
-        const band = striped ? tigerStripe(y / (size - 1), x / (size - 1)) : 1
-        const [red, green, blue] = gradeWoodPixel(pixels[index], pixels[index + 1], pixels[index + 2], scale, band)
+        const [red, green, blue] = gradeWoodPixel(pixels[index], pixels[index + 1], pixels[index + 2], scale)
         pixels[index] = red
         pixels[index + 1] = green
         pixels[index + 2] = blue
