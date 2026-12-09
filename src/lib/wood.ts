@@ -337,7 +337,18 @@ vec2 woodEndUv(vec3 p) {
 }
 
 float woodEndMask(vec3 n) {
-  return smoothstep(0.58, 0.9, abs(n.x));
+  float along = abs(n.x);
+  float longFace = max(abs(n.y), abs(n.z));
+  return smoothstep(0.88, 0.98, along) * (1.0 - smoothstep(0.22, 0.5, longFace));
+}
+
+vec2 woodBoardUv(vec3 p, vec3 n) {
+  float along = clamp(p.x * 0.85 + 0.5, 0.03, 0.97);
+  float across = clamp(p.z / max(uWidth, 0.05) + 0.5, 0.0, 1.0);
+  float front = smoothstep(0.55, 0.92, abs(n.z) / (abs(n.z) + abs(n.y) + 0.0001));
+  float drop = clamp((uThick - p.y) / max(uThick, 0.01), 0.0, 1.0);
+  across = clamp(across + front * drop * 0.08, 0.0, 1.0);
+  return vec2(across * 0.9 + 0.05, along);
 }
 
 float woodEdgeMask(vec3 n) {
@@ -355,8 +366,9 @@ vec3 woodGrade(vec3 color) {
 }
 
 vec4 woodAlbedo(vec3 p, vec3 n) {
-  vec4 topColor = woodSample(map, woodFaceUv(p), -0.25);
-  vec4 edgeColor = woodSample(map, woodEdgeUv(p), -0.45);
+  vec2 faceUv = uStyle < 0.5 ? woodBoardUv(p, n) : woodFaceUv(p);
+  vec4 topColor = woodSample(map, faceUv, -0.25);
+  vec4 edgeColor = woodSample(map, uStyle < 0.5 ? faceUv : woodEdgeUv(p), -0.45);
   vec4 endColor = texture2D(uEndMap, woodEndUv(p));
   // The photo already includes studio light. Pull the albedo down so the
   // stage lights land on that same color instead of washing it out.
@@ -364,7 +376,8 @@ vec4 woodAlbedo(vec3 p, vec3 n) {
   topColor.rgb = woodGrade(woodLinear(topColor.rgb)) * woodGain;
   edgeColor.rgb = woodGrade(woodLinear(edgeColor.rgb)) * vec3(0.94) * woodGain;
   endColor.rgb = woodGrade(woodLinear(endColor.rgb)) * woodGain;
-  vec4 sideColor = mix(topColor, edgeColor, woodEdgeMask(n));
+  float edgeMix = uStyle < 0.5 ? 0.0 : woodEdgeMask(n);
+  vec4 sideColor = mix(topColor, edgeColor, edgeMix);
   vec4 color = mix(sideColor, endColor, woodEndMask(n));
   if (uStyle > 0.5 && uStyle < 1.5) {
     float seam = fract(p.z / max(uWidth, 0.05) * 10.0 + 0.5);
@@ -379,12 +392,14 @@ vec4 woodAlbedo(vec3 p, vec3 n) {
 }
 
 vec3 woodPerturb(vec3 p, vec3 n) {
-  vec3 topN = woodSample(normalMap, woodFaceUv(p), 0.0).xyz * 2.0 - 1.0;
-  vec3 edgeN = woodSample(normalMap, woodEdgeUv(p), 0.0).xyz * 2.0 - 1.0;
+  vec2 faceUv = uStyle < 0.5 ? woodBoardUv(p, n) : woodFaceUv(p);
+  vec3 topN = woodSample(normalMap, faceUv, 0.0).xyz * 2.0 - 1.0;
+  vec3 edgeN = woodSample(normalMap, uStyle < 0.5 ? faceUv : woodEdgeUv(p), 0.0).xyz * 2.0 - 1.0;
   vec3 endN = texture2D(uEndNormal, woodEndUv(p)).xyz * 2.0 - 1.0;
-  vec3 tangentN = mix(topN, edgeN, woodEdgeMask(n));
+  float edgeMix = uStyle < 0.5 ? 0.0 : woodEdgeMask(n);
+  vec3 tangentN = mix(topN, edgeN, edgeMix);
   tangentN = mix(tangentN, endN, woodEndMask(n));
-  float scale = mix(uNormalScale, uNormalScale * 0.42, woodEdgeMask(n));
+  float scale = mix(uNormalScale, uNormalScale * 0.42, edgeMix);
   scale = mix(scale, 0.16, woodEndMask(n));
   tangentN.xy *= scale;
   vec3 helper = abs(n.y) > 0.86 ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 1.0, 0.0);
@@ -446,7 +461,7 @@ const bindWoodShader = (material: THREE.MeshPhysicalMaterial, uniforms: WoodUnif
     )
     material.userData.shader = shader
   }
-  material.customProgramCacheKey = () => "stairs4u-wood-v19"
+  material.customProgramCacheKey = () => "stairs4u-wood-v20"
 }
 
 type WoodMaps = {
