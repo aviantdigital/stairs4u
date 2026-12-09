@@ -348,7 +348,11 @@ vec2 woodBoardUv(vec3 p, vec3 n) {
   float acrossTop = clamp((uWidth * 0.5 - p.z) / max(uWidth, 0.05), 0.0, 1.0);
   float drop = clamp((uThick - p.y) / max(uThick, 0.01), 0.0, 1.0);
   float atFront = smoothstep(0.86, 0.98, acrossTop);
-  float across = mix(mix(0.04, 0.72, acrossTop), mix(0.72, 0.96, drop), atFront);
+  float atBack = 1.0 - smoothstep(0.0, 0.1, acrossTop);
+  float topU = mix(0.04, 0.72, acrossTop);
+  float frontU = mix(0.72, 0.96, drop);
+  float backU = mix(0.04, 0.28, drop);
+  float across = mix(mix(topU, frontU, atFront), backU, atBack);
   float along = clamp(p.x * 0.9 + 0.5, 0.02, 0.98);
   return vec2(across, along);
 }
@@ -477,7 +481,7 @@ const bindWoodShader = (material: THREE.MeshPhysicalMaterial, uniforms: WoodUnif
     )
     material.userData.shader = shader
   }
-  material.customProgramCacheKey = () => "stairs4u-wood-v23"
+  material.customProgramCacheKey = () => "stairs4u-wood-v24"
 }
 
 type WoodMaps = {
