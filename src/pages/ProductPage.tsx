@@ -5,7 +5,6 @@ import {
   FINISHES,
   LENGTHS,
   SPECIES,
-  STYLES,
   THICKNESSES,
   WIDTHS,
   finishLabel,
@@ -448,16 +447,6 @@ export const ProductPage = () => {
                 value={config.width}
                 onChange={(inches) => setCut((current) => ({ ...current, width: inches }))}
                 format={(inches) => widthLabel(inches)}
-              />
-            </OptionGroup>
-
-            <OptionGroup title="Style" value={styleLabel(config.style)}>
-              <ChipGroup
-                label="Style"
-                options={STYLES.map((s) => s.id)}
-                value={config.style}
-                onChange={(style) => setCut((current) => ({ ...current, style }))}
-                format={(id) => styleLabel(id)}
               />
             </OptionGroup>
 
